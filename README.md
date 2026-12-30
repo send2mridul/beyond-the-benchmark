@@ -20,12 +20,11 @@ No. The inventory alert belongs to M-18. The order was queued as M-17. The trace
 
 </details>
 
-[Run the experiment](experiments/001-missing-line/) · [Inspect the baseline](experiments/001-missing-line/baseline.json) · [Interactive puzzle source](docs/index.html)
+[Run the experiment](experiments/001-missing-line/) · [Local model results](experiments/001-missing-line/MODEL-RESULTS.md) · [Model comparison charts](docs/001-model.html) · [Conflict instruction follow-up](experiments/001-missing-line/CONFLICT-FOLLOWUP.md) · [Interactive puzzle source](docs/index.html)
 
-With Python 3.10+ from the repository root:
+With Python 3.10+ from the repository root, run the offline baseline in one command:
 
 ```sh
-python experiments/001-missing-line/incident.py --show
 python experiments/001-missing-line/incident.py
 ```
 
@@ -33,4 +32,6 @@ Or open `docs/index.html` locally for two rounds in a browser. No installation o
 
 **First finding.** A deliberately simple keyword checker got 9 of 36 answerable cases right in both views. When the decisive line was removed, it repeated 6 of those 9 correct labels with no evidence for that order in the unfiltered logs. Filtering by linked message IDs eliminated those unsupported guesses in this sample. A correct answer alone can hide a bad debugging method.
 
-The fixtures are synthetic. The optional local AI comparison has no published results yet. The experiment sends no telemetry. See the [method and limitations](experiments/001-missing-line/README.md) before drawing conclusions.
+In the [equal-line-count model run](experiments/001-missing-line/MODEL-RESULTS.md#v2--equal-line-counts-within-each-view), D3.1 Nano went from 24/36 to 27/36 correct diagnoses after message-ID filtering. Its unsupported guesses on missing evidence fell from 7/12 to 0/12. It still picked a single cause in all 12 conflicting cases in each view. A Python rule that matched IDs before checking phrases got 30/36 clean cases right and abstained on all 12 missing and all 12 conflicting cases. These counts describe synthetic fixtures. The practical rule is to follow the message ID, then check that the matching outcomes agree before assigning one cause.
+
+In the separate [001-F1 follow-up](experiments/001-missing-line/CONFLICT-FOLLOWUP.md), adding an explicit conflict instruction changed 0 of 18 paired decisions. Both prompts chose a cause on all six new unresolved conflicts.
