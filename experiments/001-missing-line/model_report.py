@@ -262,7 +262,7 @@ figcaption {{margin-top:1rem;border-top:1px solid #cad5cb;padding-top:.8rem;max-
 <main>
 <nav aria-label="Experiment pages"><a data-analytics-nav href="index.html">Try the two-round puzzle</a>
 <a data-analytics-nav href="001-results.html">Original keyword baseline</a>
-<a data-source-code href="https://github.com/send2mridul/beyond-the-benchmark/tree/main/experiments/001-missing-line">Source code and methods</a></nav>
+<a data-source-code target="_blank" rel="noopener noreferrer" href="https://github.com/send2mridul/beyond-the-benchmark/tree/main/experiments/001-missing-line">Source code and methods ↗</a></nav>
 <h1>Which diagnoses do the logs support?</h1>
 <p>Experiment 001 · Original V2 · Equal-line-count comparison on 60 synthetic cases per view.</p>
 <figure>
