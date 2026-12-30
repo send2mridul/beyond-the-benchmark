@@ -11,7 +11,9 @@
 
   const prefix = 'btb.analytics.v1.';
   const preferenceKey = prefix + 'preference';
+  const browserPreferenceKey = prefix + 'browser-preference';
   const activityKey = prefix + 'activity';
+  const preferenceLifetime = 180 * 24 * 60 * 60 * 1000;
   const media = new Map([['linkedin', 'social'], ['medium', 'article']]);
   const query = new URLSearchParams(location.search);
   const source = query.get('utm_source');
@@ -28,8 +30,30 @@
   let choice = 0;
   let roundOne = false;
 
+  function browserPreference() {
+    try {
+      return localStorage.getItem(browserPreferenceKey);
+    } catch {
+      return null;
+    }
+  }
+
+  function readPreference() {
+    try {
+      const tab = sessionStorage.getItem(preferenceKey);
+      if (tab === 'no') return 'no';
+      const saved = browserPreference();
+      if (saved === null) return tab === 'yes' ? 'yes' : null;
+      const { value, expires } = JSON.parse(saved) || {};
+      return Number.isFinite(expires) && expires > Date.now() &&
+        (value === 'yes' || value === 'no') ? value : null;
+    } catch {
+      return null;
+    }
+  }
+
   try {
-    preference = sessionStorage.getItem(preferenceKey);
+    preference = readPreference();
     const saved = JSON.parse(sessionStorage.getItem(activityKey));
     if (preference === 'yes' && saved && Array.isArray(saved.sent) && saved.campaigns) activity = saved;
   } catch {
@@ -47,7 +71,7 @@
   }
 
   function permitted() {
-    return canStore && !restrictions && preference === 'yes';
+    return canStore && !restrictions && preference === 'yes' && readPreference() === 'yes';
   }
 
   function campaignQuery() {
@@ -122,7 +146,8 @@
   preferences.open = preference === null && !restrictions;
   preferences.innerHTML = `<summary>Analytics preferences</summary>
     <div>
-      <p>If you opt in, Umami counts page views, puzzle starts and completions, results views and source clicks. It uses a rotating hash of your IP address and browser information to estimate visitors. We send campaign labels, never your answers or a user ID. Your choice applies to this tab. <a href="https://umami.is/privacy" referrerpolicy="no-referrer">Umami privacy policy</a></p>
+      <p>If you opt in, Umami counts page views, puzzle starts and completions, results views and source clicks. It uses a rotating hash of your IP address and browser information to estimate visitors. We send campaign labels, never your answers or a user ID. Analytics uses no cookies.</p>
+      <p>This browser can remember your choice for up to 180 days. Turn analytics off here at any time. <a href="https://umami.is/privacy" referrerpolicy="no-referrer">Umami privacy policy</a></p>
       <div class="analytics-actions">
         <button type="button" data-allow>Allow analytics</button>
         <button type="button" data-decline>Keep analytics off</button>
@@ -139,23 +164,40 @@
     decline.textContent = permitted() ? 'Turn analytics off' : 'Keep analytics off';
     status.textContent = restrictions ? 'Analytics is off because of your browser privacy preference.' :
       !canStore ? 'Analytics is off because this tab cannot save your choice.' :
-      permitted() ? 'Analytics is on for this tab.' : 'Analytics is off.';
+      permitted() ? 'Analytics is on.' : 'Analytics is off.';
   }
 
-  function setChoice(value) {
+  function resetChoiceState() {
     choice += 1;
     roundOne = false;
     pending.clear();
-    preference = value;
+  }
+
+  function clearActivity() {
+    activity = { sent: [], campaigns: {} };
     try {
+      sessionStorage.removeItem(activityKey);
+    } catch {
+      canStore = false;
+    }
+  }
+
+  function setChoice(value) {
+    if (!permitted() || value === 'no') clearActivity();
+    resetChoiceState();
+    try {
+      // Record the decision in the tab first, so a failed browser write still respects a decline.
       sessionStorage.setItem(preferenceKey, value);
-      if (value === 'no') {
-        activity = { sent: [], campaigns: {} };
-        sessionStorage.removeItem(activityKey);
+      try {
+        localStorage.setItem(browserPreferenceKey, JSON.stringify({ value, expires: Date.now() + preferenceLifetime }));
+        sessionStorage.removeItem(preferenceKey);
+      } catch {
+        // A browser that blocks durable storage can still make a choice for this tab.
       }
     } catch {
       canStore = false;
     }
+    preference = readPreference();
     collectPage();
     linkCampaign();
     showChoice();
@@ -167,6 +209,29 @@
   decline.addEventListener('click', click => {
     if (click.isTrusted) setChoice('no');
   });
+  preferences.addEventListener('toggle', showChoice);
+
+  function syncPreference() {
+    const next = readPreference();
+    if (next === preference) return;
+    preference = next;
+    resetChoiceState();
+    if (!permitted()) clearActivity();
+    linkCampaign();
+    showChoice();
+  }
+
+  window.addEventListener('storage', ({ key, storageArea }) => {
+    if (storageArea !== localStorage || (key !== browserPreferenceKey && key !== null)) return;
+    try {
+      // A browser-wide change supersedes any older tab opt-in, but preserves a tab decline.
+      if (sessionStorage.getItem(preferenceKey) === 'yes') sessionStorage.removeItem(preferenceKey);
+    } catch {
+      canStore = false;
+    }
+    syncPreference();
+  });
+  window.addEventListener('focus', syncPreference);
 
   document.addEventListener('btb:puzzle-answer', ({ detail }) => {
     if (!permitted()) return;
@@ -191,13 +256,13 @@
   window.addEventListener('pageshow', ({ persisted }) => {
     if (!persisted) return;
     try {
-      preference = sessionStorage.getItem(preferenceKey);
-      activity = JSON.parse(sessionStorage.getItem(activityKey)) || { sent: [], campaigns: {} };
+      preference = readPreference();
+      if (permitted()) activity = JSON.parse(sessionStorage.getItem(activityKey)) || { sent: [], campaigns: {} };
+      else clearActivity();
     } catch {
       canStore = false;
     }
-    choice += 1;
-    roundOne = false;
+    resetChoiceState();
     linkCampaign();
     showChoice();
   });

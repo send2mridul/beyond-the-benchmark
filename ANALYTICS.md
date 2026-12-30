@@ -1,8 +1,12 @@
 # Website analytics
 
-The GitHub Pages site uses Umami Cloud for optional measurement. The analytics script is loaded only after someone selects **Allow analytics**. **Keep analytics off** and **Turn analytics off** leave the puzzle, results and GitHub links usable. The choice lasts for the browser tab. A browser-level opt-out also keeps analytics off.
+The GitHub Pages site uses Umami Cloud Hobby for optional, cookie-free measurement. On a first visit, the analytics script loads only after someone selects **Allow analytics**. The site remembers either choice in this browser for up to 180 days. After an opt-in, measurement starts automatically on later visits in that browser while the choice is valid. The saved choice contains only the answer and its expiration. When browser storage is unavailable, a choice can still apply to the current tab. Earlier tab-only choices stay tab-only.
 
-The site sends the page path, approved campaign labels and event name. A custom event carries the experiment ID. It sends no user IDs, answer choices, log lines, referrers or arbitrary query parameters. Umami uses a rotating salted hash of IP address and browser User-Agent to estimate visitors. An estimate can merge visitors on shared connections or split visitors across devices, network changes or salt rotations. The Python experiments run independently of this website. [Umami metric definitions](https://docs.umami.is/docs/metric-definitions)
+**Keep analytics off** and **Turn analytics off** leave the puzzle, results and GitHub links usable. Turning it off saves a refusal and stops new tracking in open site tabs. An expired choice leaves collection off until a visitor opts in again. Global Privacy Control and Do Not Track also keep analytics off.
+
+The public site uses the same consent controls everywhere. Cookie-free collection alone does not establish that a particular analytics setup qualifies for a consent exemption. [CNIL audience-measurement guidance](https://www.cnil.fr/fr/cookies-solutions-pour-les-outils-de-mesure-daudience) · [EDPB ePrivacy guidance](https://www.edpb.europa.eu/documents/guideline/guidelines-22023-on-technical-scope-of-art-53-of-eprivacy-directive_en)
+
+The site sends the page path, approved campaign labels and event name. A custom event carries the experiment ID. It sends no user IDs, answer choices, log lines, referrers or arbitrary query parameters. Umami uses a rotating salted hash of IP address and browser User-Agent to estimate visitors. An estimate can merge visitors on shared connections or split visitors across devices, network changes or salt rotations. Session recordings are disabled. The Python experiments run independently of this website. [Umami metric definitions](https://docs.umami.is/docs/metric-definitions)
 
 ## What counts
 
