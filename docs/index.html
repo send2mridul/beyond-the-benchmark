@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>The missing line · Beyond the Benchmark</title>
+<style>
+* {box-sizing:border-box}
+:root{--paper:#f6f6ef;--ink:#112e2b;--soft:#49615c;--rule:#cad5cb;--pine:#056046;--mint:#a6f4c5;--mono:ui-monospace,'Cascadia Code',Consolas,monospace}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.48 system-ui,-apple-system,'Segoe UI',sans-serif}
+main{width:min(100% - 36px,800px);margin:auto;padding:28px 0}
+header,footer,.top,.status,.panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header{padding-bottom:17px;border-bottom:1px solid var(--rule);font-size:15px;font-weight:740;letter-spacing:-.035em}
+.brand{display:flex;align-items:center;gap:10px}
+.mark{display:flex;gap:3px;align-items:flex-end;height:20px;transform:skew(-14deg);padding-left:2px}
+.mark i{width:5px;background:var(--pine);height:10px}
+.mark i:nth-child(2){height:20px}.mark i:nth-child(3){height:15px}
+.time{font:13px var(--mono);color:var(--soft)}
+.top{margin:24px 0 8px;color:var(--pine);font:700 12px var(--mono);text-transform:uppercase;letter-spacing:.07em}
+.steps{display:flex;gap:4px}.steps i{display:block;width:38px;height:4px;border-radius:2px;background:var(--rule)}
+.steps i.on{background:var(--pine)}
+h1{font-size:clamp(30px,5.2vw,44px);line-height:1.06;letter-spacing:-.05em;margin:0;text-wrap:balance}
+p{margin:8px 0 17px;color:var(--soft)}
+.panel{background:#102c2b;color:#f2f8f4;border-radius:14px;padding:0 20px 8px;font:14px/1.5 var(--mono)}
+.panel-head{padding:13px 0 11px;color:#cdded6;font-size:12px;border-bottom:1px solid #39504c}
+.panel-head strong{font-size:13px;color:white;font-weight:600}
+.panel-head strong:before{content:'›_';color:var(--mint);padding-right:9px}
+ol{padding:0;list-style:none;margin:0;counter-reset:row}
+li{display:grid;grid-template-columns:28px 86px 1fr;gap:5px;padding:7px 0;counter-increment:row;align-items:baseline}
+li:before{content:counter(row,decimal-leading-zero);color:#9ab5ae;font-size:12px}
+li+li{border-top:1px solid #233f3d}
+li b{color:var(--mint);font-weight:500}
+li small{display:block;color:#afc5c0;font:12px/1.55 var(--mono);margin-top:2px}
+li.added{background:#25483e;margin:0 -10px;padding:8px 10px;border-radius:7px}
+li.added:before{content:'+';font-size:16px;color:var(--mint)}
+.status{margin:19px 0 10px}h2{font-size:19px;line-height:1.28;letter-spacing:-.023em;margin:0}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+button,a{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button{border:1px solid #b5c6bb;color:var(--ink);background:#fffefa;border-radius:10px;text-align:left;font-size:15px;font-weight:600;display:flex;align-items:center;gap:11px;padding:12px 14px}
+button span{display:grid;place-items:center;font:600 13px var(--mono);border:1px solid var(--rule);border-radius:6px;width:24px;height:24px;flex:none}
+button:focus-visible,a:focus-visible{outline:3px solid #c16413;outline-offset:3px}
+button:disabled{cursor:default;opacity:1}
+button:enabled:hover,button.correct{background:#d9f9e2;border-color:#137754}
+button.correct span{color:white;background:var(--pine);border-color:var(--pine)}
+button.wrong{background:#fff0e4;border-color:#bd6336}
+button.wrong span{background:#96430e;color:white;border-color:#96430e}
+#feedback{padding:16px;margin-top:14px;border:1px solid var(--rule);border-radius:12px;background:#ffffffa0}
+#feedback p{font-size:15px;color:var(--ink);margin:3px 0 12px}
+#advance{background:var(--pine);color:white;justify-content:center;border:0;min-height:45px}
+#advance:hover{background:#073d32}
+footer{font-size:13px;color:var(--soft);border-top:1px solid var(--rule);margin-top:22px;padding-top:14px;flex-wrap:wrap}
+a{font-weight:650;color:var(--pine);text-underline-offset:3px}
+@media(max-width:580px){main{width:calc(100% - 28px);padding:16px 0}header{padding-bottom:12px;font-size:14px}.top{margin-top:16px;font-size:11px}p{font-size:15px;margin-bottom:12px}.panel{padding:0 12px 6px;font-size:13px}.panel-head{font-size:11px;padding:10px 0}.panel-head strong{font-size:12px}li{grid-template-columns:21px 1fr;gap:0 5px;padding:6px 0}li b{font-size:12px}li div{grid-column:2}li small{font-size:11px}li.added{margin:0 -6px;padding:6px}.choices{grid-template-columns:1fr;gap:6px}button{padding:9px 12px;min-height:45px}.status{margin:14px 0 8px}h2{font-size:17px}footer{margin-top:16px}#advance{width:100%}}
+</style>
+</head>
+<body>
+<main>
+<header><div class="brand"><div class="mark" aria-hidden="true"><i></i><i></i><i></i></div>Beyond the Benchmark</div><span class="time">~45 sec</span></header>
+<section aria-labelledby="title">
+<div class="top"><span id="round">Round 1 of 2</span><div class="steps" aria-hidden="true"><i class="on"></i><i id="second-step"></i></div></div>
+<h1 id="title" tabindex="-1">Paid, but still waiting.</h1>
+<p id="intro">Order O-42 hasn’t shipped. What can you prove from these logs?</p>
+<div class="panel">
+<div class="panel-head"><strong>dispatch.log</strong><span>Synthetic incident</span></div>
+<ol id="logs" aria-label="Incident log">
+<li><b>payment</b><div>Payment confirmed<small>order O-42 · trace T-1</small></div></li>
+<li><b>queue</b><div>Shipment request queued<small>order O-42 · message M-17 · trace T-1</small></div></li>
+<li><b>worker</b><div>Message received<small>message M-17 · trace T-2</small></div></li>
+<li><b>worker</b><div>Delivery held: inventory shortage<small>message M-18 · trace T-3</small></div></li>
+</ol>
+</div>
+<div class="status"><h2 id="question">Why is O-42 delayed?</h2></div>
+<div class="choices" id="choices" role="group" aria-labelledby="question">
+<button id="address" type="button"><span>A</span>Address review</button>
+<button id="inventory" type="button"><span>B</span>Inventory shortage</button>
+<button id="unavailable" type="button"><span>C</span>Worker unavailable</button>
+<button id="unknown" type="button"><span>D</span>Insufficient evidence</button>
+</div>
+<noscript><p>Enable JavaScript to check your answer and try the second round.</p></noscript>
+<div id="feedback" hidden>
+<div role="status" id="result" tabindex="-1"><strong id="verdict"></strong><p id="reason"></p></div>
+<button id="advance" type="button">Reveal one more log line →</button>
+</div>
+</section>
+<footer><span>Two rounds · Runs offline</span><a id="repo-link" href="https://github.com/send2mridul/beyond-the-benchmark/tree/main/experiments/001-missing-line">View the experiment on GitHub ↗</a></footer>
+</main>
+<script>
+'use strict';
+const byId = id => document.getElementById(id);
+const buttons = Array.from(byId('choices').querySelectorAll('button'));
+let round = 1;
+function answer(selected) {
+  if (selected.disabled) return;
+  const expected = round === 1 ? 'unknown' : 'address';
+  const correct = selected.id === expected;
+  buttons.forEach(button => { button.disabled = true; });
+  if (!correct) selected.classList.add('wrong');
+  byId(expected).classList.add('correct');
+  byId('verdict').textContent = (correct ? 'Correct. ' : 'Look at the message ID. ') +
+    (round === 1 ? 'There’s insufficient evidence.' : 'O-42 needs an address review.');
+  byId('reason').textContent = round === 1 ?
+    'The worker received M-17, but there’s no outcome for it. The inventory shortage belongs to M-18, a different shipment.' :
+    'The queue links O-42 to M-17. The trace changes from T-1 to T-2, but the message ID stays the same. The new line confirms the hold for M-17.';
+  byId('feedback').hidden = false;
+  byId('advance').textContent = round === 1 ? 'Reveal one more log line →' : 'Try again';
+  byId('result').focus({preventScroll:true});
+  byId('feedback').scrollIntoView({block:'nearest'});
+}
+buttons.forEach(button => button.addEventListener('click', () => answer(button)));
+byId('advance').addEventListener('click', () => {
+  round = round === 1 ? 2 : 1;
+  buttons.forEach(button => { button.disabled = false; button.classList.remove('correct','wrong'); });
+  byId('feedback').hidden = true;
+  byId('round').textContent = 'Round ' + round + ' of 2';
+  byId('second-step').classList.toggle('on', round === 2);
+  if (round === 2) {
+    const row = document.createElement('li');
+    row.id = 'new-line';
+    row.className = 'added';
+    row.innerHTML = '<b>worker</b><div>Delivery held: address review required<small>message M-17 · trace T-2</small></div>';
+    byId('logs').appendChild(row);
+    byId('title').textContent = 'One more line arrives.';
+    byId('intro').textContent = 'Same order, same logs. Does the new evidence change your answer?';
+  } else {
+    byId('new-line').remove();
+    byId('title').textContent = 'Paid, but still waiting.';
+    byId('intro').textContent = 'Order O-42 hasn’t shipped. What can you prove from these logs?';
+  }
+  byId('title').focus({preventScroll:true});
+  byId('round').scrollIntoView({block:'start'});
+});
+</script>
+</body>
+</html>
