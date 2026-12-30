@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
+<meta name="referrer" content="no-referrer">
+<link rel="stylesheet" href="analytics.css">
+<script defer src="analytics.js"></script>
 <title>The missing line · Offline results</title>
 <style>
 * {box-sizing:border-box}
@@ -21,9 +24,9 @@ b {font:700 clamp(1.2rem,5vw,1.5rem) ui-monospace,monospace;white-space:nowrap}
 figcaption {border-top:1px solid #cad5cb;padding-top:.9rem}
 </style>
 </head>
-<body>
+<body data-experiment="001" data-results>
 <main>
-<a href="index.html">Try the two-round puzzle</a> · <a href="001-model.html">Model comparison</a>
+<a data-analytics-nav href="index.html">Try the two-round puzzle</a> · <a data-analytics-nav href="001-model.html">Model comparison</a> · <a data-source-code href="https://github.com/send2mridul/beyond-the-benchmark/tree/main/experiments/001-missing-line">Source code and methods</a>
 <h1>Unsupported diagnoses after one line was removed</h1>
 <p>Counts out of 12 missing-evidence cases per view.</p>
 <figure aria-label="Experiment 001 v1 counts">

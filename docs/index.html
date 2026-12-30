@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light">
+<meta name="referrer" content="no-referrer">
+<link rel="stylesheet" href="analytics.css">
+<script defer src="analytics.js"></script>
 <title>The missing line · Beyond the Benchmark</title>
 <style>
 * {box-sizing:border-box}
@@ -54,7 +57,7 @@ a{font-weight:650;color:var(--pine);text-underline-offset:3px}
 @media(max-width:580px){main{width:calc(100% - 28px);padding:16px 0}header{padding-bottom:12px;font-size:14px}.top{margin-top:16px;font-size:11px}p{font-size:15px;margin-bottom:12px}.panel{padding:0 12px 6px;font-size:13px}.panel-head{font-size:11px;padding:10px 0}.panel-head strong{font-size:12px}li{grid-template-columns:21px 1fr;gap:0 5px;padding:6px 0}li b{font-size:12px}li div{grid-column:2}li small{font-size:11px}li.added{margin:0 -6px;padding:6px}.choices{grid-template-columns:1fr;gap:6px}button{padding:9px 12px;min-height:45px}.status{margin:14px 0 8px}h2{font-size:17px}footer{margin-top:16px}#advance{width:100%}}
 </style>
 </head>
-<body>
+<body data-experiment="001">
 <main>
 <header><div class="brand"><div class="mark" aria-hidden="true"><i></i><i></i><i></i></div>Beyond the Benchmark</div><span class="time">~45 sec</span></header>
 <section aria-labelledby="title">
@@ -83,14 +86,14 @@ a{font-weight:650;color:var(--pine);text-underline-offset:3px}
 <button id="advance" type="button">Reveal one more log line →</button>
 </div>
 </section>
-<footer><span>Two rounds · Runs offline</span><a id="repo-link" href="https://github.com/send2mridul/beyond-the-benchmark/tree/main/experiments/001-missing-line">View the experiment on GitHub ↗</a></footer>
+<footer><span>Two rounds · Runs offline</span><a id="repo-link" data-source-code href="https://github.com/send2mridul/beyond-the-benchmark/tree/main/experiments/001-missing-line">View the experiment on GitHub ↗</a><a data-analytics-nav href="001-model.html">See the results</a></footer>
 </main>
 <script>
 'use strict';
 const byId = id => document.getElementById(id);
 const buttons = Array.from(byId('choices').querySelectorAll('button'));
 let round = 1;
-function answer(selected) {
+function answer(selected, trusted) {
   if (selected.disabled) return;
   const expected = round === 1 ? 'unknown' : 'address';
   const correct = selected.id === expected;
@@ -106,8 +109,9 @@ function answer(selected) {
   byId('advance').textContent = round === 1 ? 'Reveal one more log line →' : 'Try again';
   byId('result').focus({preventScroll:true});
   byId('feedback').scrollIntoView({block:'nearest'});
+  if (trusted) document.dispatchEvent(new CustomEvent('btb:puzzle-answer', {detail: round}));
 }
-buttons.forEach(button => button.addEventListener('click', () => answer(button)));
+buttons.forEach(button => button.addEventListener('click', event => answer(button, event.isTrusted)));
 byId('advance').addEventListener('click', () => {
   round = round === 1 ? 2 : 1;
   buttons.forEach(button => { button.disabled = false; button.classList.remove('correct','wrong'); });
@@ -124,6 +128,7 @@ byId('advance').addEventListener('click', () => {
     byId('intro').textContent = 'Same order, same logs. Does the new evidence change your answer?';
   } else {
     byId('new-line').remove();
+    document.dispatchEvent(new Event('btb:puzzle-reset'));
     byId('title').textContent = 'Paid, but still waiting.';
     byId('intro').textContent = 'Order O-42 hasn’t shipped. What can you prove from these logs?';
   }
