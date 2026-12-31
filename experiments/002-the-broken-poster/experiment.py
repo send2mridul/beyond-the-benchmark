@@ -5,6 +5,7 @@ from io import BytesIO
 import json
 from pathlib import Path
 import platform
+import sys
 
 from PIL import Image
 from rich.console import Console
@@ -183,6 +184,13 @@ def setup_environment():
 
 
 def main():
+    routed = {"list-models", "validate", "pilot", "run", "compare", "resume"}
+    arguments = sys.argv[1:]
+    if arguments and (arguments[0] in routed or (arguments[0] == "evaluate" and (
+            not arguments[1:] or arguments[1].startswith("--")))):
+        from benchmark_cli import command_line
+
+        return command_line(arguments)
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("task", choices=("inspect", "qr", "ocr", "controls", "preflight", "evaluate", "environment", "archive-views"))
     parser.add_argument("image", type=Path, nargs="?")

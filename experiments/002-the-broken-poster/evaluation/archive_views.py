@@ -79,7 +79,7 @@ def video_frames(stores, reference, labels, rounds):
         yield comparison(images, labels, f"Edit {number:03}", descriptor)[0]
 
 
-def build_archive_views(raw, out, kind, *, timelapses=False):
+def build_archive_views(raw, out, kind, *, timelapses=False, models=None, include_incomplete=False):
     """Run repeatedly as rounds complete. Only render genuine, hash-verified outputs."""
     source = verify_original()
     reference, truth = Image.open(ORIGINAL).convert("RGB"), ground_truth()
@@ -91,10 +91,11 @@ def build_archive_views(raw, out, kind, *, timelapses=False):
     else:
         immutable_write(original_path, original_bytes)
 
-    stores = [RoundStore(raw, kind, model) for model in MODELS]
+    models = models or [{"slug": slug, "name": name} for slug, name in zip(MODELS, MODEL_NAMES)]
+    stores = [RoundStore(raw, kind, spec["slug"]) for spec in models]
     chains = [store.verify_chain(source["sha256"]) for store in stores]
     completed = [sum(state == "complete" for state in chain) for chain in chains]
-    labels = [*MODEL_NAMES]
+    labels = [spec["name"] for spec in models]
     publication = out / "publication-assets"
     publish_png(publication / "full-resolution-evidence" / "original.png", reference)
     confirmed = set()
@@ -135,22 +136,39 @@ def build_archive_views(raw, out, kind, *, timelapses=False):
                         publish_png(folder / f"{name}-confirmed.png", zoom(reference, normalized, boxes[name],
                                     f"{name.replace('_', ' ')} · {finding.strip()[:56]}"))
         if count:
+            last = store.completed(count)
+            image = Image.open(store.path_for(count) / last["output"]).convert("RGB")
+            final, _ = comparison([reference, image], ["Original", model], model,
+                                  f"Original and last available edit ({count})")
+            publish_png(out / "comparisons" / kind / store.model / f"original-vs-{count:03}.png", final)
             for audience, columns in (("linkedin-carousel", 3), ("medium-illustrations", 2)):
                 snapshot, _ = comparison(images_for_progression, rounds_for_progression, model,
                                          f"Progression through edit {count}", columns=columns)
                 target = publication / audience / kind / store.model / f"progression-through-{count:03}.png"
                 publish_png(target, snapshot)
 
-    matched = min(completed)
-    for number in range(1, matched + 1):
-        images = [Image.open(store.path_for(number) / store.completed(number)["output"]).convert("RGB") for store in stores]
-        for mode, specimens, captions in (("three", images, labels), ("four", [reference, *images], ["Original", *labels])):
-            page, _ = comparison(specimens, captions, f"Edit {number:03}", "Pixel Pier Coffee Club")
-            path = out / "comparisons" / kind / f"round-{number:03}-{mode}.png"
+    cohort = [(store, label, count) for store, label, count in zip(stores, labels, completed)
+              if count or include_incomplete]
+    matched = min((count for _, _, count in cohort), default=0)
+    max_round = max(completed, default=0) if include_incomplete else matched
+    pilot = raw.name == "pilot-v1"
+    cohort_path = Path() if tuple(store.model for store, _, _ in cohort) == MODELS else Path(
+        sha256("|".join(store.model for store, _, _ in cohort).encode())[:12])
+    for number in range(1, max_round + 1):
+        images = [Image.open(store.path_for(number) / store.completed(number)["output"]).convert("RGB")
+                  if count >= number else None for store, _, count in cohort]
+        captions = [label for _, label, _ in cohort]
+        plain_mode = "three" if len(images) == 3 else f"{len(images)}-models"
+        reference_mode = "four" if len(images) == 3 else f"{len(images)}-models-with-original"
+        for mode, specimens, names in ((plain_mode, images, captions),
+                                       (reference_mode, [reference, *images], ["Original", *captions])):
+            page, _ = comparison(specimens, names, f'{"Pilot round" if pilot else "Edit"} {number:03}',
+                                 "Pixel Pier Coffee Club")
+            path = out / "comparisons" / kind / cohort_path / f"round-{number:03}-{mode}.png"
             publish_png(path, page)
             if number in MILESTONES or number in confirmed:
-                audience = "linkedin-comparisons" if mode == "three" else "github-documentation"
-                publish_png(publication / audience / kind / f"round-{number:03}-{mode}.png", page)
+                audience = "linkedin-comparisons" if mode == plain_mode else "github-documentation"
+                publish_png(publication / audience / kind / cohort_path / f"round-{number:03}-{mode}.png", page)
     if timelapses:
         for store, count, label in zip(stores, completed, labels):
             if not count:
@@ -162,7 +180,7 @@ def build_archive_views(raw, out, kind, *, timelapses=False):
                     write_timelapse(path, frames, count=count + 1, seconds=seconds)
         if matched:
             for tag, seconds in (("short", 20), ("review", 60)):
-                frames = video_frames(stores, reference, labels, matched)
+                frames = video_frames([store for store, _, _ in cohort], reference, [label for _, label, _ in cohort], matched)
                 path = publication / "timelapse-videos" / kind / f"synchronized-through-{matched:03}-{tag}.mp4"
                 if not path.exists():
                     write_timelapse(path, frames, count=matched + 1, seconds=seconds)
@@ -191,4 +209,4 @@ def build_archive_views(raw, out, kind, *, timelapses=False):
         index_file.replace(publication / "VISUAL-ASSET-INDEX.md")
     finally:
         index_file.unlink(missing_ok=True)
-    return dict(zip(MODELS, completed))
+    return dict(zip((store.model for store in stores), completed))

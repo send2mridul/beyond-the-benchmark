@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "models": [
+    {
+      "slug": "qwen-image-3.5",
+      "name": "Qwen-Image-3.5",
+      "provider": "WaveSpeedAI",
+      "adapter": "wavespeed",
+      "model": "alibaba/qwen-image-3.5/edit",
+      "credential": "WAVESPEED_API_KEY",
+      "settings": {
+        "resolution": "1k",
+        "aspect_ratio": "9:16",
+        "consistent_edit": true,
+        "enable_prompt_expansion": false
+      },
+      "reserve_micro_usd": 20000,
+      "cap_micro_usd": 150000
+    },
+    {
+      "slug": "nano-banana-2",
+      "name": "Nano Banana 2",
+      "provider": "Google Express Mode",
+      "adapter": "gemini",
+      "model": "gemini-3.1-flash-image",
+      "credential": "GOOGLE_EXPRESS_API_KEY",
+      "settings": {
+        "image_size": "1K",
+        "aspect_ratio": "9:16",
+        "free_only": true
+      },
+      "reserve_micro_usd": 0,
+      "cap_micro_usd": 0
+    },
+    {
+      "slug": "gpt-image-2",
+      "name": "GPT Image 2",
+      "provider": "OpenAI",
+      "adapter": "openai",
+      "model": "gpt-image-2",
+      "credential": "OPENAI_API_KEY",
+      "settings": {
+        "size": "720x1280",
+        "quality": "medium",
+        "output_format": "png"
+      },
+      "reserve_micro_usd": 120000,
+      "cap_micro_usd": 400000
+    }
+  ]
+}

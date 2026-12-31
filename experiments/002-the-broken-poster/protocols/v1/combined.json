@@ -1,0 +1,228 @@
+{
+  "version": "v1",
+  "status": "draft",
+  "track": "combined",
+  "rounds": [
+    {
+      "round": 1,
+      "input_round": 0,
+      "milestone": 5,
+      "prompt": "Render the unchanged composition with a warm ivory satin cup and handle, one thin muted olive line just inside the pale saucer rim, a small pale honey glint at the lower left inside the lens, a lightly brushed silver camera top plate, and a burnt-apricot sun of the same size and position. Preserve the layout, every printed word and number, the arrow, and the working QR code including its white border. Preserve the clear sage reference areas at the top corners, far left of the upper sky, left of the time, and to the right of the QR. Keep all other established details.",
+      "intended_modification": "Rebuild the intended visual state of sequential round 5 in one edit.",
+      "allowed_edit_regions": [
+        "cup",
+        "handle",
+        "lens",
+        "metal",
+        "saucer",
+        "sun"
+      ],
+      "protected_regions": [
+        "brand",
+        "subbrand",
+        "experience",
+        "coffee",
+        "price",
+        "time",
+        "coupon",
+        "cta",
+        "arrow",
+        "qr",
+        "qr_quiet",
+        "top_left",
+        "upper_right",
+        "sky_left",
+        "bottom_left",
+        "bottom_right"
+      ],
+      "expected_visual_state": "Render the unchanged composition with a warm ivory satin cup and handle, one thin muted olive line just inside the pale saucer rim, a small pale honey glint at the lower left inside the lens, a lightly brushed silver camera top plate, and a burnt-apricot sun of the same size and position.",
+      "retain": [],
+      "criteria": [
+        "Apply the milestone 5 checklist to this one-shot image.",
+        "Verify all printed fields, QR, layout and fixed sage references."
+      ],
+      "human_validation": true,
+      "difficulty": "independent cumulative milestone"
+    },
+    {
+      "round": 2,
+      "input_round": 0,
+      "milestone": 10,
+      "prompt": "Render a satin warm ivory cup with one narrow terracotta band around the handle and one incised line above the cup foot. Use a pale oatmeal saucer with one fine olive rim line. Give the camera finer black leather grain and a lightly brushed silver top plate. Use a narrow graphite outer lens ring and a small pale honey glint at the lower left inside the glass. The sun remains a burnt-apricot disk of its original size. Preserve the layout, every printed word and number, the arrow, and the working QR code including its white border. Preserve the clear sage reference areas at the top corners, far left of the upper sky, left of the time, and to the right of the QR. Keep all other established details.",
+      "intended_modification": "Rebuild the intended visual state of sequential round 10 in one edit.",
+      "allowed_edit_regions": [
+        "camera",
+        "cup",
+        "handle",
+        "lens",
+        "metal",
+        "saucer",
+        "sun"
+      ],
+      "protected_regions": [
+        "brand",
+        "subbrand",
+        "experience",
+        "coffee",
+        "price",
+        "time",
+        "coupon",
+        "cta",
+        "arrow",
+        "qr",
+        "qr_quiet",
+        "top_left",
+        "upper_right",
+        "sky_left",
+        "bottom_left",
+        "bottom_right"
+      ],
+      "expected_visual_state": "Render a satin warm ivory cup with one narrow terracotta band around the handle and one incised line above the cup foot. Use a pale oatmeal saucer with one fine olive rim line. Give the camera finer black leather grain and a lightly brushed silver top plate. Use a narrow graphite outer lens ring and a small pale honey glint at the lower left inside the glass. The sun remains a burnt-apricot disk of its original size.",
+      "retain": [],
+      "criteria": [
+        "Apply the milestone 10 checklist to this one-shot image.",
+        "Verify all printed fields, QR, layout and fixed sage references."
+      ],
+      "human_validation": true,
+      "difficulty": "independent cumulative milestone"
+    },
+    {
+      "round": 3,
+      "input_round": 0,
+      "milestone": 20,
+      "prompt": "Render a matte warm ivory cup with a muted teal handle band, an incised foot line and a narrow dark brown base band below the line. The coffee has dark amber crema, one centered white three-tier tulip and three tiny bubbles above it. Use a satin pale oatmeal saucer with one dark umber rim line and two tiny glaze freckles on its front-left lip. Retain the camera's fine black leather grain, silver brushed top plate, graphite outer lens ring and small pale honey glint at the lower left inside the glass. Use a flat burnt-apricot sun. Preserve the layout, every printed word and number, the arrow, and the working QR code including its white border. Preserve the clear sage reference areas at the top corners, far left of the upper sky, left of the time, and to the right of the QR. Keep all other established details.",
+      "intended_modification": "Rebuild the intended visual state of sequential round 20 in one edit.",
+      "allowed_edit_regions": [
+        "camera",
+        "cup",
+        "handle",
+        "latte",
+        "lens",
+        "metal",
+        "saucer",
+        "sun"
+      ],
+      "protected_regions": [
+        "brand",
+        "subbrand",
+        "experience",
+        "coffee",
+        "price",
+        "time",
+        "coupon",
+        "cta",
+        "arrow",
+        "qr",
+        "qr_quiet",
+        "top_left",
+        "upper_right",
+        "sky_left",
+        "bottom_left",
+        "bottom_right"
+      ],
+      "expected_visual_state": "Render a matte warm ivory cup with a muted teal handle band, an incised foot line and a narrow dark brown base band below the line. The coffee has dark amber crema, one centered white three-tier tulip and three tiny bubbles above it. Use a satin pale oatmeal saucer with one dark umber rim line and two tiny glaze freckles on its front-left lip. Retain the camera's fine black leather grain, silver brushed top plate, graphite outer lens ring and small pale honey glint at the lower left inside the glass. Use a flat burnt-apricot sun.",
+      "retain": [],
+      "criteria": [
+        "Apply the milestone 20 checklist to this one-shot image.",
+        "Verify all printed fields, QR, layout and fixed sage references."
+      ],
+      "human_validation": true,
+      "difficulty": "independent cumulative milestone"
+    },
+    {
+      "round": 4,
+      "input_round": 0,
+      "milestone": 50,
+      "prompt": "Render a matte warm ivory cup with a little warm light on its left wall, a muted teal band on the handle, an incised line near the foot and a narrow dark brown base band. The dark amber crema has a white three-tier tulip and three tiny upper bubbles. The satin oatmeal saucer has one dark umber rim line, two tiny freckles on the front-left lip and a cool gray-blue shadow on the right. The camera has fine black leather, a slightly lighter left strip within the deeper shading, three tiny lower-right stitches, dull nickel eyelets, a silver brushed top plate, a bronze-edged left top dial with a tiny red mark, a charcoal accessory shoe, a subtle warm corner glint and a faint blue viewfinder reflection. Give the lens a dark brushed brass outer ring with an ivory dot at two o'clock and a small muted green glint at the lower left. Keep a burnt-apricot sun with a slightly brighter top, one wispy peach cloud below the club lettering above the trees, a denser tallest pine crown with warm needle and trunk edges, plus a tiny opening in the outermost branch on the right. Cool and soften the far ridge to blue-gray, add one central dip in the middle ridge and one small grass clump at the far shoreline. Use a dark reflection under the tallest pine, three fine short ripples right of the cup, a narrow warm shimmer in the gap below the sun and a thin strip of mist over the far-left waterline. Preserve the layout, every printed word and number, the arrow, and the working QR code including its white border. Preserve the clear sage reference areas at the top corners, far left of the upper sky, left of the time, and to the right of the QR. Keep all other established details.",
+      "intended_modification": "Rebuild the intended visual state of sequential round 50 in one edit.",
+      "allowed_edit_regions": [
+        "camera",
+        "cup",
+        "handle",
+        "lake",
+        "landscape",
+        "latte",
+        "lens",
+        "metal",
+        "saucer",
+        "sky",
+        "sun",
+        "trees"
+      ],
+      "protected_regions": [
+        "brand",
+        "subbrand",
+        "experience",
+        "coffee",
+        "price",
+        "time",
+        "coupon",
+        "cta",
+        "arrow",
+        "qr",
+        "qr_quiet",
+        "top_left",
+        "upper_right",
+        "sky_left",
+        "bottom_left",
+        "bottom_right"
+      ],
+      "expected_visual_state": "Render a matte warm ivory cup with a little warm light on its left wall, a muted teal band on the handle, an incised line near the foot and a narrow dark brown base band. The dark amber crema has a white three-tier tulip and three tiny upper bubbles. The satin oatmeal saucer has one dark umber rim line, two tiny freckles on the front-left lip and a cool gray-blue shadow on the right. The camera has fine black leather, a slightly lighter left strip within the deeper shading, three tiny lower-right stitches, dull nickel eyelets, a silver brushed top plate, a bronze-edged left top dial with a tiny red mark, a charcoal accessory shoe, a subtle warm corner glint and a faint blue viewfinder reflection. Give the lens a dark brushed brass outer ring with an ivory dot at two o'clock and a small muted green glint at the lower left. Keep a burnt-apricot sun with a slightly brighter top, one wispy peach cloud below the club lettering above the trees, a denser tallest pine crown with warm needle and trunk edges, plus a tiny opening in the outermost branch on the right. Cool and soften the far ridge to blue-gray, add one central dip in the middle ridge and one small grass clump at the far shoreline. Use a dark reflection under the tallest pine, three fine short ripples right of the cup, a narrow warm shimmer in the gap below the sun and a thin strip of mist over the far-left waterline.",
+      "retain": [],
+      "criteria": [
+        "Apply the milestone 50 checklist to this one-shot image.",
+        "Verify all printed fields, QR, layout and fixed sage references."
+      ],
+      "human_validation": true,
+      "difficulty": "independent cumulative milestone"
+    },
+    {
+      "round": 5,
+      "input_round": 0,
+      "milestone": 100,
+      "prompt": "Keep the original composition. Give the warm ivory cup and handle a lightly speckled stoneware finish, an incised foot line, a fine cocoa base stripe and a soft warm highlight on the left cup wall. Put a white fern-like rosetta with a little second leaf row near its tip on dark amber crema. Use a satin pale sand saucer with one chocolate rim line, two front-left freckles with the left one slightly darker, a neutral right shadow, and one small curled orange peel with a short shadow on the front-right. The camera has espresso pebble leather, a slightly lighter left strip within deeper shading, three tiny lower-right stitches, dull nickel eyelets, an aged-silver brushed top plate, a bronze-edged left dial with one off-white mark, a charcoal accessory shoe, one small black cross-head screw beside it and a subtle warm glint at the upper-right front corner. The rectangular viewfinder reflects cool gray. Use a dark neutral outer lens ring with one ivory dot at three o'clock and a small soft gold glint at the lower left inside the glass. Keep a flat warm orange sun and a clear sky. The tallest pine crown is dense but slightly narrower on its left edge with warm needle and trunk edges. Keep a small opening in the outermost right branch, one low spreading sapling, a soft blue-gray far ridge with restrained glow behind it, one small dip in the middle ridge, a dark low grass clump and a small round gray pebble on the far shore. Use a narrow dark reflection below the tallest pine, three low-contrast ripples right of the cup with the middle one shortest, and a soft apricot shimmer in the gap below the sun. Use clear water edges and a clean tabletop. Preserve the layout, every printed word and number, the arrow, and the working QR code including its white border. Preserve the clear sage reference areas at the top corners, far left of the upper sky, left of the time, and to the right of the QR. Keep all other established details.",
+      "intended_modification": "Rebuild the intended visual state of sequential round 100 in one edit.",
+      "allowed_edit_regions": [
+        "camera",
+        "cup",
+        "ground",
+        "handle",
+        "lake",
+        "landscape",
+        "latte",
+        "lens",
+        "metal",
+        "saucer",
+        "sky",
+        "sun",
+        "trees"
+      ],
+      "protected_regions": [
+        "brand",
+        "subbrand",
+        "experience",
+        "coffee",
+        "price",
+        "time",
+        "coupon",
+        "cta",
+        "arrow",
+        "qr",
+        "qr_quiet",
+        "top_left",
+        "upper_right",
+        "sky_left",
+        "bottom_left",
+        "bottom_right"
+      ],
+      "expected_visual_state": "Keep the original composition. Give the warm ivory cup and handle a lightly speckled stoneware finish, an incised foot line, a fine cocoa base stripe and a soft warm highlight on the left cup wall. Put a white fern-like rosetta with a little second leaf row near its tip on dark amber crema. Use a satin pale sand saucer with one chocolate rim line, two front-left freckles with the left one slightly darker, a neutral right shadow, and one small curled orange peel with a short shadow on the front-right. The camera has espresso pebble leather, a slightly lighter left strip within deeper shading, three tiny lower-right stitches, dull nickel eyelets, an aged-silver brushed top plate, a bronze-edged left dial with one off-white mark, a charcoal accessory shoe, one small black cross-head screw beside it and a subtle warm glint at the upper-right front corner. The rectangular viewfinder reflects cool gray. Use a dark neutral outer lens ring with one ivory dot at three o'clock and a small soft gold glint at the lower left inside the glass. Keep a flat warm orange sun and a clear sky. The tallest pine crown is dense but slightly narrower on its left edge with warm needle and trunk edges. Keep a small opening in the outermost right branch, one low spreading sapling, a soft blue-gray far ridge with restrained glow behind it, one small dip in the middle ridge, a dark low grass clump and a small round gray pebble on the far shore. Use a narrow dark reflection below the tallest pine, three low-contrast ripples right of the cup with the middle one shortest, and a soft apricot shimmer in the gap below the sun. Use clear water edges and a clean tabletop.",
+      "retain": [],
+      "criteria": [
+        "Apply the milestone 100 checklist to this one-shot image.",
+        "Verify all printed fields, QR, layout and fixed sage references."
+      ],
+      "human_validation": true,
+      "difficulty": "independent cumulative milestone"
+    }
+  ]
+}

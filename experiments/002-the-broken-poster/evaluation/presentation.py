@@ -44,6 +44,13 @@ def comparison(images, labels, heading, descriptor, *, columns=None):
         x = margin + column * (tile + gap)
         dy = row * row_stride
         draw.text((x + tile // 2, 215 + dy), label, fill=INK, anchor="mm", font=fit_label(draw, label, tile - 8, 52))
+        if image is None:
+            top = panel_top + dy
+            draw.rectangle((x, top, x + tile - 1, top + height - 1), fill="#e4dfd5")
+            draw.text((x + tile // 2, top + height // 2), "No completed image", fill=INK,
+                      anchor="mm", font=font(29))
+            boxes.append((x, top, x + tile, top + height))
+            continue
         frame = image.convert("RGB")
         frame.thumbnail((tile, height), Image.Resampling.LANCZOS)
         # Upscale smaller model outputs using the same aspect ratio in this presentation copy.

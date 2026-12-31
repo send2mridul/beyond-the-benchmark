@@ -1,0 +1,19 @@
+{
+  "version": "pilot-v1",
+  "track": "sequential",
+  "fixture_sha256": "469cc0bd11fc71199d6b676cc256b1ef09a5c997141134476c010520775fceea",
+  "protocol_rows_sha256": "8c13923c906b3faae3527fdd2f1d856834da2e218fdae1e4e35733fc4f4bb2c9",
+  "models": {
+    "qwen-image-3.5": [
+      1,
+      2,
+      3
+    ],
+    "gpt-image-2": [
+      1,
+      2,
+      3
+    ]
+  },
+  "members": "Each model directory pairs the native image with a round JSON containing its SHA-256, lineage and evaluation."
+}

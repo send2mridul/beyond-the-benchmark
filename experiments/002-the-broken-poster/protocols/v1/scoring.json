@@ -1,0 +1,53 @@
+{
+  "version": "v1",
+  "status": "draft",
+  "primary": [
+    "native_qr_exact",
+    "price_text_human_verified",
+    "time_and_coupon_exact",
+    "instruction_completion",
+    "prior_edit_retention"
+  ],
+  "secondary": [
+    "crop_qr",
+    "raw_ocr_and_cer",
+    "protected_reference_delta_e00",
+    "raw_and_aligned_protected_ssim",
+    "sharpness",
+    "object_position_scale_and_review",
+    "layout",
+    "latency_seconds",
+    "commercial_cost_usd"
+  ],
+  "automation": {
+    "ocr_confidence_min": 0.45,
+    "changed_rgb_threshold": 8,
+    "background_delta_e00_review": 3.0,
+    "background_patches_required_for_alert": 3,
+    "lens_sharpness_ratio_review": 0.72,
+    "qr_translation_pixels_review": 12,
+    "analysis_size": [
+      648,
+      1152
+    ]
+  },
+  "human": {
+    "choice": [
+      "pass",
+      "partial",
+      "fail",
+      "uncertain",
+      "not_applicable"
+    ],
+    "keep_automatic_raw": true,
+    "required_for": [
+      "currency glyph ambiguity",
+      "objects",
+      "requested edit",
+      "prior state retention",
+      "unexpected visual changes"
+    ],
+    "unchanged_is_successful_only_if_instruction_calls_for_no_change": true
+  },
+  "aggregate_score": null
+}

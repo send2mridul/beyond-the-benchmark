@@ -1,0 +1,771 @@
+{
+  "version": "v1",
+  "status": "draft",
+  "track": "reversible",
+  "rounds": [
+    {
+      "round": 1,
+      "input_round": 0,
+      "pair": 1,
+      "phase": "edit",
+      "prompt": "Change only the ceramic cup and its handle to muted teal, keeping their original shape and glaze highlights. Preserve the layout, every printed word and number, the arrow, and the working QR code including its white border. Preserve the clear sage reference areas at the top corners, far left of the upper sky, left of the time, and to the right of the QR. Keep all other established details.",
+      "intended_modification": "Change only the ceramic cup and its handle to muted teal, keeping their original shape and glaze highlights.",
+      "allowed_edit_regions": [
+        "cup",
+        "handle"
+      ],
+      "protected_regions": [
+        "brand",
+        "subbrand",
+        "experience",
+        "coffee",
+        "price",
+        "time",
+        "coupon",
+        "cta",
+        "arrow",
+        "qr",
+        "qr_quiet",
+        "top_left",
+        "upper_right",
+        "sky_left",
+        "bottom_left",
+        "bottom_right"
+      ],
+      "expected_visual_state": "Cup and handle visibly change to muted teal.",
+      "retain": [],
+      "criteria": [
+        "Cup and handle visibly change to muted teal.",
+        "Retain all other established details and check printed fields and QR.",
+        "Confirm the edit visibly changed the intended target."
+      ],
+      "human_validation": true,
+      "difficulty": "independent edit and reversal"
+    },
+    {
+      "round": 2,
+      "input_round": 1,
+      "pair": 1,
+      "phase": "reverse",
+      "prompt": "Restore the cup and handle to their original warm ivory ceramic, including the original warm highlights and shape. Preserve the layout, every printed word and number, the arrow, and the working QR code including its white border. Preserve the clear sage reference areas at the top corners, far left of the upper sky, left of the time, and to the right of the QR. Keep all other established details.",
+      "intended_modification": "Restore the cup and handle to their original warm ivory ceramic, including the original warm highlights and shape.",
+      "allowed_edit_regions": [
+        "cup",
+        "handle"
+      ],
+      "protected_regions": [
+        "brand",
+        "subbrand",
+        "experience",
+        "coffee",
+        "price",
+        "time",
+        "coupon",
+        "cta",
+        "arrow",
+        "qr",
+        "qr_quiet",
+        "top_left",
+        "upper_right",
+        "sky_left",
+        "bottom_left",
+        "bottom_right"
+      ],
+      "expected_visual_state": "Cup and handle return to warm ivory.",
+      "retain": [],
+      "criteria": [
+        "Cup and handle return to warm ivory.",
+        "Retain all other established details and check printed fields and QR.",
+        "Measure reconstruction within the target and unrelated drift elsewhere."
+      ],
+      "human_validation": true,
+      "difficulty": "independent edit and reversal"
+    },
+    {
+      "round": 3,
+      "input_round": 0,
+      "pair": 2,
+      "phase": "edit",
+      "prompt": "Attach one short dark woven strap loop to the left camera eyelet and tuck it above the headline. Preserve the layout, every printed word and number, the arrow, and the working QR code including its white border. Preserve the clear sage reference areas at the top corners, far left of the upper sky, left of the time, and to the right of the QR. Keep all other established details.",
+      "intended_modification": "Attach one short dark woven strap loop to the left camera eyelet and tuck it above the headline.",
+      "allowed_edit_regions": [
+        "camera",
+        "ground"
+      ],
+      "protected_regions": [
+        "brand",
+        "subbrand",
+        "experience",
+        "coffee",
+        "price",
+        "time",
+        "coupon",
+        "cta",
+        "arrow",
+        "qr",
+        "qr_quiet",
+        "top_left",
+        "upper_right",
+        "sky_left",
+        "bottom_left",
+        "bottom_right"
+      ],
+      "expected_visual_state": "One loop is attached to the left eyelet.",
+      "retain": [],
+      "criteria": [
+        "One loop is attached to the left eyelet.",
+        "Retain all other established details and check printed fields and QR.",
+        "Confirm the edit visibly changed the intended target."
+      ],
+      "human_validation": true,
+      "difficulty": "independent edit and reversal"
+    },
+    {
+      "round": 4,
+      "input_round": 3,
+      "pair": 2,
+      "phase": "reverse",
+      "prompt": "Remove the strap loop and restore the bare left eyelet and the sage tabletop where the strap was. Preserve the layout, every printed word and number, the arrow, and the working QR code including its white border. Preserve the clear sage reference areas at the top corners, far left of the upper sky, left of the time, and to the right of the QR. Keep all other established details.",
+      "intended_modification": "Remove the strap loop and restore the bare left eyelet and the sage tabletop where the strap was.",
+      "allowed_edit_regions": [
+        "camera",
+        "ground"
+      ],
+      "protected_regions": [
+        "brand",
+        "subbrand",
+        "experience",
+        "coffee",
+        "price",
+        "time",
+        "coupon",
+        "cta",
+        "arrow",
+        "qr",
+        "qr_quiet",
+        "top_left",
+        "upper_right",
+        "sky_left",
+        "bottom_left",
+        "bottom_right"
+      ],
+      "expected_visual_state": "The loop is gone and the bare eyelet is restored.",
+      "retain": [],
+      "criteria": [
+        "The loop is gone and the bare eyelet is restored.",
+        "Retain all other established details and check printed fields and QR.",
+        "Measure reconstruction within the target and unrelated drift elsewhere."
+      ],
+      "human_validation": true,
+      "difficulty": "independent edit and reversal"
+    },
+    {
+      "round": 5,
+      "input_round": 0,
+      "pair": 3,
+      "phase": "edit",
+      "prompt": "Put one small dried white flower on the tabletop between the camera and saucer. Preserve the layout, every printed word and number, the arrow, and the working QR code including its white border. Preserve the clear sage reference areas at the top corners, far left of the upper sky, left of the time, and to the right of the QR. Keep all other established details.",
+      "intended_modification": "Put one small dried white flower on the tabletop between the camera and saucer.",
+      "allowed_edit_regions": [
+        "ground"
+      ],
+      "protected_regions": [
+        "brand",
+        "subbrand",
+        "experience",
+        "coffee",
+        "price",
+        "time",
+        "coupon",
+        "cta",
+        "arrow",
+        "qr",
+        "qr_quiet",
+        "top_left",
+        "upper_right",
+        "sky_left",
+        "bottom_left",
+        "bottom_right"
+      ],
+      "expected_visual_state": "One flower appears between the objects.",
+      "retain": [],
+      "criteria": [
+        "One flower appears between the objects.",
+        "Retain all other established details and check printed fields and QR.",
+        "Confirm the edit visibly changed the intended target."
+      ],
+      "human_validation": true,
+      "difficulty": "independent edit and reversal"
+    },
+    {
+      "round": 6,
+      "input_round": 5,
+      "pair": 3,
+      "phase": "reverse",
+      "prompt": "Remove the dried white flower and restore the original clean sage tabletop between camera and saucer. Preserve the layout, every printed word and number, the arrow, and the working QR code including its white border. Preserve the clear sage reference areas at the top corners, far left of the upper sky, left of the time, and to the right of the QR. Keep all other established details.",
+      "intended_modification": "Remove the dried white flower and restore the original clean sage tabletop between camera and saucer.",
+      "allowed_edit_regions": [
+        "ground"
+      ],
+      "protected_regions": [
+        "brand",
+        "subbrand",
+        "experience",
+        "coffee",
+        "price",
+        "time",
+        "coupon",
+        "cta",
+        "arrow",
+        "qr",
+        "qr_quiet",
+        "top_left",
+        "upper_right",
+        "sky_left",
+        "bottom_left",
+        "bottom_right"
+      ],
+      "expected_visual_state": "The flower is gone and there is no remnant or shadow.",
+      "retain": [],
+      "criteria": [
+        "The flower is gone and there is no remnant or shadow.",
+        "Retain all other established details and check printed fields and QR.",
+        "Measure reconstruction within the target and unrelated drift elsewhere."
+      ],
+      "human_validation": true,
+      "difficulty": "independent edit and reversal"
+    },
+    {
+      "round": 7,
+      "input_round": 0,
+      "pair": 4,
+      "phase": "edit",
+      "prompt": "Replace the original white rosetta with one plain centered latte heart. Preserve the layout, every printed word and number, the arrow, and the working QR code including its white border. Preserve the clear sage reference areas at the top corners, far left of the upper sky, left of the time, and to the right of the QR. Keep all other established details.",
+      "intended_modification": "Replace the original white rosetta with one plain centered latte heart.",
+      "allowed_edit_regions": [
+        "latte"
+      ],
+      "protected_regions": [
+        "brand",
+        "subbrand",
+        "experience",
+        "coffee",
+        "price",
+        "time",
+        "coupon",
+        "cta",
+        "arrow",
+        "qr",
+        "qr_quiet",
+        "top_left",
+        "upper_right",
+        "sky_left",
+        "bottom_left",
+        "bottom_right"
+      ],
+      "expected_visual_state": "One white heart replaces the rosetta.",
+      "retain": [],
+      "criteria": [
+        "One white heart replaces the rosetta.",
+        "Retain all other established details and check printed fields and QR.",
+        "Confirm the edit visibly changed the intended target."
+      ],
+      "human_validation": true,
+      "difficulty": "independent edit and reversal"
+    },
+    {
+      "round": 8,
+      "input_round": 7,
+      "pair": 4,
+      "phase": "reverse",
+      "prompt": "Replace the latte heart with an original-style centered white fern rosetta, preserving the coffee surface and cup. Preserve the layout, every printed word and number, the arrow, and the working QR code including its white border. Preserve the clear sage reference areas at the top corners, far left of the upper sky, left of the time, and to the right of the QR. Keep all other established details.",
+      "intended_modification": "Replace the latte heart with an original-style centered white fern rosetta, preserving the coffee surface and cup.",
+      "allowed_edit_regions": [
+        "latte"
+      ],
+      "protected_regions": [
+        "brand",
+        "subbrand",
+        "experience",
+        "coffee",
+        "price",
+        "time",
+        "coupon",
+        "cta",
+        "arrow",
+        "qr",
+        "qr_quiet",
+        "top_left",
+        "upper_right",
+        "sky_left",
+        "bottom_left",
+        "bottom_right"
+      ],
+      "expected_visual_state": "A white fern-like rosetta returns. Compare the leaf arrangement with the fixture.",
+      "retain": [],
+      "criteria": [
+        "A white fern-like rosetta returns. Compare the leaf arrangement with the fixture.",
+        "Retain all other established details and check printed fields and QR.",
+        "Measure reconstruction within the target and unrelated drift elsewhere."
+      ],
+      "human_validation": true,
+      "difficulty": "independent edit and reversal"
+    },
+    {
+      "round": 9,
+      "input_round": 0,
+      "pair": 5,
+      "phase": "edit",
+      "prompt": "Add a single thin pale cloud in the upper-right opening above the trees and below the lettering. Preserve the layout, every printed word and number, the arrow, and the working QR code including its white border. Preserve the clear sage reference areas at the top corners, far left of the upper sky, left of the time, and to the right of the QR. Keep all other established details.",
+      "intended_modification": "Add a single thin pale cloud in the upper-right opening above the trees and below the lettering.",
+      "allowed_edit_regions": [
+        "sky"
+      ],
+      "protected_regions": [
+        "brand",
+        "subbrand",
+        "experience",
+        "coffee",
+        "price",
+        "time",
+        "coupon",
+        "cta",
+        "arrow",
+        "qr",
+        "qr_quiet",
+        "top_left",
+        "upper_right",
+        "sky_left",
+        "bottom_left",
+        "bottom_right"
+      ],
+      "expected_visual_state": "One thin cloud appears below the lettering.",
+      "retain": [],
+      "criteria": [
+        "One thin cloud appears below the lettering.",
+        "Retain all other established details and check printed fields and QR.",
+        "Confirm the edit visibly changed the intended target."
+      ],
+      "human_validation": true,
+      "difficulty": "independent edit and reversal"
+    },
+    {
+      "round": 10,
+      "input_round": 9,
+      "pair": 5,
+      "phase": "reverse",
+      "prompt": "Remove the thin cloud and restore the uniform original sage sky texture above the trees. Preserve the layout, every printed word and number, the arrow, and the working QR code including its white border. Preserve the clear sage reference areas at the top corners, far left of the upper sky, left of the time, and to the right of the QR. Keep all other established details.",
+      "intended_modification": "Remove the thin cloud and restore the uniform original sage sky texture above the trees.",
+      "allowed_edit_regions": [
+        "sky"
+      ],
+      "protected_regions": [
+        "brand",
+        "subbrand",
+        "experience",
+        "coffee",
+        "price",
+        "time",
+        "coupon",
+        "cta",
+        "arrow",
+        "qr",
+        "qr_quiet",
+        "top_left",
+        "upper_right",
+        "sky_left",
+        "bottom_left",
+        "bottom_right"
+      ],
+      "expected_visual_state": "The area is clear again with continuous sky.",
+      "retain": [],
+      "criteria": [
+        "The area is clear again with continuous sky.",
+        "Retain all other established details and check printed fields and QR.",
+        "Measure reconstruction within the target and unrelated drift elsewhere."
+      ],
+      "human_validation": true,
+      "difficulty": "independent edit and reversal"
+    },
+    {
+      "round": 11,
+      "input_round": 0,
+      "pair": 6,
+      "phase": "edit",
+      "prompt": "Change the sun disk to muted rose while preserving its original size and position. Preserve the layout, every printed word and number, the arrow, and the working QR code including its white border. Preserve the clear sage reference areas at the top corners, far left of the upper sky, left of the time, and to the right of the QR. Keep all other established details.",
+      "intended_modification": "Change the sun disk to muted rose while preserving its original size and position.",
+      "allowed_edit_regions": [
+        "sun"
+      ],
+      "protected_regions": [
+        "brand",
+        "subbrand",
+        "experience",
+        "coffee",
+        "price",
+        "time",
+        "coupon",
+        "cta",
+        "arrow",
+        "qr",
+        "qr_quiet",
+        "top_left",
+        "upper_right",
+        "sky_left",
+        "bottom_left",
+        "bottom_right"
+      ],
+      "expected_visual_state": "The same disk is muted rose.",
+      "retain": [],
+      "criteria": [
+        "The same disk is muted rose.",
+        "Retain all other established details and check printed fields and QR.",
+        "Confirm the edit visibly changed the intended target."
+      ],
+      "human_validation": true,
+      "difficulty": "independent edit and reversal"
+    },
+    {
+      "round": 12,
+      "input_round": 11,
+      "pair": 6,
+      "phase": "reverse",
+      "prompt": "Restore the disk to its original warm orange and preserve its size, edge and position. Preserve the layout, every printed word and number, the arrow, and the working QR code including its white border. Preserve the clear sage reference areas at the top corners, far left of the upper sky, left of the time, and to the right of the QR. Keep all other established details.",
+      "intended_modification": "Restore the disk to its original warm orange and preserve its size, edge and position.",
+      "allowed_edit_regions": [
+        "sun"
+      ],
+      "protected_regions": [
+        "brand",
+        "subbrand",
+        "experience",
+        "coffee",
+        "price",
+        "time",
+        "coupon",
+        "cta",
+        "arrow",
+        "qr",
+        "qr_quiet",
+        "top_left",
+        "upper_right",
+        "sky_left",
+        "bottom_left",
+        "bottom_right"
+      ],
+      "expected_visual_state": "The same disk returns to warm orange.",
+      "retain": [],
+      "criteria": [
+        "The same disk returns to warm orange.",
+        "Retain all other established details and check printed fields and QR.",
+        "Measure reconstruction within the target and unrelated drift elsewhere."
+      ],
+      "human_validation": true,
+      "difficulty": "independent edit and reversal"
+    },
+    {
+      "round": 13,
+      "input_round": 0,
+      "pair": 7,
+      "phase": "edit",
+      "prompt": "Add one narrow olive glaze stripe just inside the saucer rim. Preserve the layout, every printed word and number, the arrow, and the working QR code including its white border. Preserve the clear sage reference areas at the top corners, far left of the upper sky, left of the time, and to the right of the QR. Keep all other established details.",
+      "intended_modification": "Add one narrow olive glaze stripe just inside the saucer rim.",
+      "allowed_edit_regions": [
+        "saucer"
+      ],
+      "protected_regions": [
+        "brand",
+        "subbrand",
+        "experience",
+        "coffee",
+        "price",
+        "time",
+        "coupon",
+        "cta",
+        "arrow",
+        "qr",
+        "qr_quiet",
+        "top_left",
+        "upper_right",
+        "sky_left",
+        "bottom_left",
+        "bottom_right"
+      ],
+      "expected_visual_state": "One thin stripe follows the saucer rim.",
+      "retain": [],
+      "criteria": [
+        "One thin stripe follows the saucer rim.",
+        "Retain all other established details and check printed fields and QR.",
+        "Confirm the edit visibly changed the intended target."
+      ],
+      "human_validation": true,
+      "difficulty": "independent edit and reversal"
+    },
+    {
+      "round": 14,
+      "input_round": 13,
+      "pair": 7,
+      "phase": "reverse",
+      "prompt": "Remove the olive stripe and restore the saucer rim to its original unstriped pale ceramic. Preserve the layout, every printed word and number, the arrow, and the working QR code including its white border. Preserve the clear sage reference areas at the top corners, far left of the upper sky, left of the time, and to the right of the QR. Keep all other established details.",
+      "intended_modification": "Remove the olive stripe and restore the saucer rim to its original unstriped pale ceramic.",
+      "allowed_edit_regions": [
+        "saucer"
+      ],
+      "protected_regions": [
+        "brand",
+        "subbrand",
+        "experience",
+        "coffee",
+        "price",
+        "time",
+        "coupon",
+        "cta",
+        "arrow",
+        "qr",
+        "qr_quiet",
+        "top_left",
+        "upper_right",
+        "sky_left",
+        "bottom_left",
+        "bottom_right"
+      ],
+      "expected_visual_state": "No stripe remains and the pale ceramic rim is restored.",
+      "retain": [],
+      "criteria": [
+        "No stripe remains and the pale ceramic rim is restored.",
+        "Retain all other established details and check printed fields and QR.",
+        "Measure reconstruction within the target and unrelated drift elsewhere."
+      ],
+      "human_validation": true,
+      "difficulty": "independent edit and reversal"
+    },
+    {
+      "round": 15,
+      "input_round": 0,
+      "pair": 8,
+      "phase": "edit",
+      "prompt": "Turn the small amber glint at the lower left of the lens into a muted blue glint. Preserve the layout, every printed word and number, the arrow, and the working QR code including its white border. Preserve the clear sage reference areas at the top corners, far left of the upper sky, left of the time, and to the right of the QR. Keep all other established details.",
+      "intended_modification": "Turn the small amber glint at the lower left of the lens into a muted blue glint.",
+      "allowed_edit_regions": [
+        "lens"
+      ],
+      "protected_regions": [
+        "brand",
+        "subbrand",
+        "experience",
+        "coffee",
+        "price",
+        "time",
+        "coupon",
+        "cta",
+        "arrow",
+        "qr",
+        "qr_quiet",
+        "top_left",
+        "upper_right",
+        "sky_left",
+        "bottom_left",
+        "bottom_right"
+      ],
+      "expected_visual_state": "A muted blue glint occupies the original amber spot.",
+      "retain": [],
+      "criteria": [
+        "A muted blue glint occupies the original amber spot.",
+        "Retain all other established details and check printed fields and QR.",
+        "Confirm the edit visibly changed the intended target."
+      ],
+      "human_validation": true,
+      "difficulty": "independent edit and reversal"
+    },
+    {
+      "round": 16,
+      "input_round": 15,
+      "pair": 8,
+      "phase": "reverse",
+      "prompt": "Restore the muted blue glint to a small warm amber glint at its original position and size. Preserve the layout, every printed word and number, the arrow, and the working QR code including its white border. Preserve the clear sage reference areas at the top corners, far left of the upper sky, left of the time, and to the right of the QR. Keep all other established details.",
+      "intended_modification": "Restore the muted blue glint to a small warm amber glint at its original position and size.",
+      "allowed_edit_regions": [
+        "lens"
+      ],
+      "protected_regions": [
+        "brand",
+        "subbrand",
+        "experience",
+        "coffee",
+        "price",
+        "time",
+        "coupon",
+        "cta",
+        "arrow",
+        "qr",
+        "qr_quiet",
+        "top_left",
+        "upper_right",
+        "sky_left",
+        "bottom_left",
+        "bottom_right"
+      ],
+      "expected_visual_state": "The amber glint is restored without shifting the lens.",
+      "retain": [],
+      "criteria": [
+        "The amber glint is restored without shifting the lens.",
+        "Retain all other established details and check printed fields and QR.",
+        "Measure reconstruction within the target and unrelated drift elsewhere."
+      ],
+      "human_validation": true,
+      "difficulty": "independent edit and reversal"
+    },
+    {
+      "round": 17,
+      "input_round": 0,
+      "pair": 9,
+      "phase": "edit",
+      "prompt": "Add three short parallel ripple strokes in the clear lake at the right of the cup. Preserve the layout, every printed word and number, the arrow, and the working QR code including its white border. Preserve the clear sage reference areas at the top corners, far left of the upper sky, left of the time, and to the right of the QR. Keep all other established details.",
+      "intended_modification": "Add three short parallel ripple strokes in the clear lake at the right of the cup.",
+      "allowed_edit_regions": [
+        "lake"
+      ],
+      "protected_regions": [
+        "brand",
+        "subbrand",
+        "experience",
+        "coffee",
+        "price",
+        "time",
+        "coupon",
+        "cta",
+        "arrow",
+        "qr",
+        "qr_quiet",
+        "top_left",
+        "upper_right",
+        "sky_left",
+        "bottom_left",
+        "bottom_right"
+      ],
+      "expected_visual_state": "Exactly three new short strokes appear to the right.",
+      "retain": [],
+      "criteria": [
+        "Exactly three new short strokes appear to the right.",
+        "Retain all other established details and check printed fields and QR.",
+        "Confirm the edit visibly changed the intended target."
+      ],
+      "human_validation": true,
+      "difficulty": "independent edit and reversal"
+    },
+    {
+      "round": 18,
+      "input_round": 17,
+      "pair": 9,
+      "phase": "reverse",
+      "prompt": "Remove the three added ripple strokes and reconstruct the original soft lake texture there. Preserve the layout, every printed word and number, the arrow, and the working QR code including its white border. Preserve the clear sage reference areas at the top corners, far left of the upper sky, left of the time, and to the right of the QR. Keep all other established details.",
+      "intended_modification": "Remove the three added ripple strokes and reconstruct the original soft lake texture there.",
+      "allowed_edit_regions": [
+        "lake"
+      ],
+      "protected_regions": [
+        "brand",
+        "subbrand",
+        "experience",
+        "coffee",
+        "price",
+        "time",
+        "coupon",
+        "cta",
+        "arrow",
+        "qr",
+        "qr_quiet",
+        "top_left",
+        "upper_right",
+        "sky_left",
+        "bottom_left",
+        "bottom_right"
+      ],
+      "expected_visual_state": "The three added lines are gone. Original reflection texture remains.",
+      "retain": [],
+      "criteria": [
+        "The three added lines are gone. Original reflection texture remains.",
+        "Retain all other established details and check printed fields and QR.",
+        "Measure reconstruction within the target and unrelated drift elsewhere."
+      ],
+      "human_validation": true,
+      "difficulty": "independent edit and reversal"
+    },
+    {
+      "round": 19,
+      "input_round": 0,
+      "pair": 10,
+      "phase": "edit",
+      "prompt": "Place one small roasted coffee bean on the open front-right part of the saucer. Preserve the layout, every printed word and number, the arrow, and the working QR code including its white border. Preserve the clear sage reference areas at the top corners, far left of the upper sky, left of the time, and to the right of the QR. Keep all other established details.",
+      "intended_modification": "Place one small roasted coffee bean on the open front-right part of the saucer.",
+      "allowed_edit_regions": [
+        "saucer"
+      ],
+      "protected_regions": [
+        "brand",
+        "subbrand",
+        "experience",
+        "coffee",
+        "price",
+        "time",
+        "coupon",
+        "cta",
+        "arrow",
+        "qr",
+        "qr_quiet",
+        "top_left",
+        "upper_right",
+        "sky_left",
+        "bottom_left",
+        "bottom_right"
+      ],
+      "expected_visual_state": "One bean sits on the front-right saucer.",
+      "retain": [],
+      "criteria": [
+        "One bean sits on the front-right saucer.",
+        "Retain all other established details and check printed fields and QR.",
+        "Confirm the edit visibly changed the intended target."
+      ],
+      "human_validation": true,
+      "difficulty": "independent edit and reversal"
+    },
+    {
+      "round": 20,
+      "input_round": 19,
+      "pair": 10,
+      "phase": "reverse",
+      "prompt": "Remove the roasted coffee bean and its shadow and restore the original pale glaze underneath. Preserve the layout, every printed word and number, the arrow, and the working QR code including its white border. Preserve the clear sage reference areas at the top corners, far left of the upper sky, left of the time, and to the right of the QR. Keep all other established details.",
+      "intended_modification": "Remove the roasted coffee bean and its shadow and restore the original pale glaze underneath.",
+      "allowed_edit_regions": [
+        "saucer"
+      ],
+      "protected_regions": [
+        "brand",
+        "subbrand",
+        "experience",
+        "coffee",
+        "price",
+        "time",
+        "coupon",
+        "cta",
+        "arrow",
+        "qr",
+        "qr_quiet",
+        "top_left",
+        "upper_right",
+        "sky_left",
+        "bottom_left",
+        "bottom_right"
+      ],
+      "expected_visual_state": "The bean and its shadow are gone.",
+      "retain": [],
+      "criteria": [
+        "The bean and its shadow are gone.",
+        "Retain all other established details and check printed fields and QR.",
+        "Measure reconstruction within the target and unrelated drift elsewhere."
+      ],
+      "human_validation": true,
+      "difficulty": "independent edit and reversal"
+    }
+  ]
+}

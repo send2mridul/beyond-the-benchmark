@@ -4,6 +4,7 @@ from io import BytesIO
 import json
 import os
 from pathlib import Path
+import re
 import tempfile
 
 from PIL import Image
@@ -46,7 +47,7 @@ class RoundStore:
     """One store per run ID. Unresolved rounds require reconciliation, never resubmission."""
 
     def __init__(self, root, kind, model):
-        if kind not in RUN_TYPES or model not in MODELS:
+        if kind not in RUN_TYPES or not re.fullmatch(r"[a-z0-9][a-z0-9.-]{0,79}", model):
             raise ValueError("Unknown experiment track or model.")
         self.kind, self.model = kind, model
         self.root = Path(root) / kind / model
@@ -65,17 +66,24 @@ class RoundStore:
             return "complete"
         return "needs_reconciliation"
 
-    def reserve(self, number, *, exact_model, prompt, input_bytes, options=None):
+    def reserve(self, number, *, exact_model, prompt, input_bytes, options=None, predecessor=None, context=None):
         directory = self.path_for(number)
         if not exact_model.strip() or not prompt.strip():
             raise ValueError("Supply the exact model ID and a nonempty editing prompt.")
         input_hash = sha256(input_bytes)
-        if number > 1 and self.completed(number - 1)["output_sha256"] != input_hash:
+        parent = number - 1 if predecessor is None else predecessor
+        if not 0 <= parent < number:
+            raise ValueError("A round must use the original or an earlier completed round.")
+        if parent and self.completed(parent)["output_sha256"] != input_hash:
             raise ValueError("Input bytes do not match the previous completed round.")
         directory.mkdir(parents=True, exist_ok=False)
+        with Image.open(BytesIO(input_bytes)) as source:
+            input_dimensions = list(source.size)
         save_json(directory / "intent.json", {
+            **(context or {}),
             "model": self.model, "exact_model": exact_model, "experiment_type": self.kind,
             "round": number, "prompt": prompt, "input_sha256": input_hash,
+            "input_round": parent, "input_dimensions": input_dimensions,
             "timestamp_utc": utc_now(), "options": options or {},
         })
         return directory
@@ -126,10 +134,10 @@ class RoundStore:
         return record
 
     def verify_chain(self, initial_sha256):
-        expected = initial_sha256
         if not self.root.exists():
             return []
         states = []
+        hashes = {0: initial_sha256}
         for index, directory in enumerate(sorted(self.root.glob("round-*"), key=lambda p: int(p.name.split("-")[1])), 1):
             if directory != self.path_for(index):
                 raise ValueError("A round is missing or incorrectly numbered.")
@@ -141,8 +149,13 @@ class RoundStore:
                     raise ValueError("An earlier round is missing its intent.") from None
                 states.append(state)
                 break
-            if expected is None or intent["input_sha256"] != expected:
+            parent = intent.get("input_round", index - 1)
+            if hashes.get(parent) != intent["input_sha256"]:
                 raise ValueError("Archived input chain is broken.")
             states.append(state)
-            expected = self.completed(index)["output_sha256"] if state == "complete" else None
+            if state == "complete":
+                result = self.completed(index)
+                if any(result.get(key) != value for key, value in intent.items()):
+                    raise ValueError("Completion metadata disagrees with archived intent.")
+                hashes[index] = result["output_sha256"]
         return states

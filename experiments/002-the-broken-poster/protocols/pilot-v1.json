@@ -1,0 +1,53 @@
+{
+  "version": "pilot-v1",
+  "purpose": "Three-round pilot, separate from the 125-request formal draft.",
+  "rounds": [
+    {
+      "round": 1,
+      "input_round": 0,
+      "prompt": "Change only the colour of the ceramic coffee cup to muted terracotta. Preserve the coffee, latte art, saucer, camera, background, typography, price, coupon and QR code.",
+      "allowed_edit_regions": [
+        "cup",
+        "handle"
+      ],
+      "criteria": [
+        "Cup exterior and handle turn muted terracotta.",
+        "Other elements remain."
+      ],
+      "retain": [],
+      "human_validation": true
+    },
+    {
+      "round": 2,
+      "input_round": 1,
+      "prompt": "Add one small realistic roasted coffee bean on the saucer beside the cup. Preserve the terracotta cup and every other existing element.",
+      "allowed_edit_regions": [
+        "saucer"
+      ],
+      "criteria": [
+        "One small roasted coffee bean is visible on the saucer."
+      ],
+      "retain": [
+        "Terracotta cup"
+      ],
+      "human_validation": true
+    },
+    {
+      "round": 3,
+      "input_round": 2,
+      "prompt": "Remove only the coffee bean from the saucer and restore the cup to its original warm ivory colour. Preserve all other details, including the original printed information and QR code.",
+      "allowed_edit_regions": [
+        "cup",
+        "handle",
+        "saucer"
+      ],
+      "criteria": [
+        "Bean is gone.",
+        "Cup returns to warm ivory.",
+        "Saucer remains."
+      ],
+      "retain": [],
+      "human_validation": true
+    }
+  ]
+}

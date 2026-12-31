@@ -1,0 +1,13 @@
+{
+  "version": "v1",
+  "status": "draft",
+  "fixture_sha256": "469cc0bd11fc71199d6b676cc256b1ef09a5c997141134476c010520775fceea",
+  "digest_format": "sha256 of sorted compact JSON encoded as UTF-8 with ASCII escapes",
+  "sha256": {
+    "sequential.json": "72617d1fec4ad53bb8192065a4f9c1d945ea2bec8f94871c8fd1b966436f4abc",
+    "combined.json": "655b1823798917cf897e7f83affabb990e1139bc7a6c8b576480387a4d6ac856",
+    "reversible.json": "5214a95839e8fd9ebd876f8eff4f1a47d4e0bfa3351e70f9bb40ec0905c8edb8",
+    "scoring.json": "21249efabfbeeecf4c8e16d44c07dbe1388df3c29e9bb83e27ca0d03b2f3acb4",
+    "settings.json": "267602333b979f35e7c440e16550b18f5063bb828d7730921addc59b86f1a75d"
+  }
+}

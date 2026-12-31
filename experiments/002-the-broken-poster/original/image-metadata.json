@@ -1,0 +1,21 @@
+{
+  "canonical_path": "fixtures/original.png",
+  "sha256": "469cc0bd11fc71199d6b676cc256b1ef09a5c997141134476c010520775fceea",
+  "bytes": 770851,
+  "width": 648,
+  "height": 1152,
+  "aspect_ratio": "9:16",
+  "mode": "RGB",
+  "format": "PNG",
+  "icc_profile": null,
+  "chromaticity": [
+    0.3127,
+    0.329,
+    0.64,
+    0.33,
+    0.3,
+    0.6,
+    0.15,
+    0.06
+  ]
+}

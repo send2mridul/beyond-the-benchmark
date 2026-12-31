@@ -1,0 +1,774 @@
+{
+  "generation": {
+    "provider": "OpenAI",
+    "version": "pilot-v1",
+    "run_id": "pilot-v1",
+    "protocol_sha256": "8c13923c906b3faae3527fdd2f1d856834da2e218fdae1e4e35733fc4f4bb2c9",
+    "registry_sha256": "0c7fa9d332e30734b1f1e59f430fd8095e22440a3a50f7aecf2e48e67614cd5b",
+    "model": "gpt-image-2",
+    "exact_model": "gpt-image-2",
+    "experiment_type": "sequential",
+    "round": 1,
+    "prompt": "Change only the colour of the ceramic coffee cup to muted terracotta. Preserve the coffee, latte art, saucer, camera, background, typography, price, coupon and QR code.",
+    "input_sha256": "469cc0bd11fc71199d6b676cc256b1ef09a5c997141134476c010520775fceea",
+    "input_round": 0,
+    "input_dimensions": [
+      648,
+      1152
+    ],
+    "timestamp_utc": "2026-12-31T15:05:23.948711+00:00",
+    "options": {
+      "size": "720x1280",
+      "quality": "medium",
+      "output_format": "png",
+      "edited_regions": [
+        "cup",
+        "handle"
+      ]
+    },
+    "output": "round-001.png",
+    "output_sha256": "f195a17eed0899e448838a324929a25b8d9d7cf315c71ccdbdc9f0a68f52c1f5",
+    "dimensions": [
+      720,
+      1280
+    ],
+    "model_version": null,
+    "generation_duration_seconds": 26.606,
+    "saved_at_utc": "2026-12-31T15:05:50.568847+00:00",
+    "usage": {
+      "input_tokens": 799,
+      "input_tokens_details": {
+        "image_tokens": 756,
+        "text_tokens": 43
+      },
+      "output_tokens": 947,
+      "output_tokens_details": {
+        "image_tokens": 947,
+        "text_tokens": 0
+      },
+      "total_tokens": 1746
+    },
+    "estimated_cost": {
+      "usd": 0.034673,
+      "basis": "published_estimate",
+      "credit_debit_usd": null
+    }
+  },
+  "automatic": {
+    "native_size": [
+      720,
+      1280
+    ],
+    "analysis_size": [
+      648,
+      1152
+    ],
+    "content_box": [
+      0,
+      0,
+      648,
+      1152
+    ],
+    "protected_exclusions": [
+      "cup",
+      "handle"
+    ],
+    "normalization": {
+      "method": "contain_lanczos",
+      "cropped_pixels": 0,
+      "padding_ltrb": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "qr": {
+      "full": {
+        "opencv": [
+          "https://github.com/send2mridul/beyond-the-benchmark/blob/main/MENU.md"
+        ],
+        "zxing_cpp": [
+          "https://github.com/send2mridul/beyond-the-benchmark/blob/main/MENU.md"
+        ]
+      },
+      "diagnostic_crop": {
+        "opencv": [
+          "https://github.com/send2mridul/beyond-the-benchmark/blob/main/MENU.md"
+        ],
+        "zxing_cpp": [
+          "https://github.com/send2mridul/beyond-the-benchmark/blob/main/MENU.md"
+        ]
+      },
+      "full_exact": true,
+      "full_both_exact": true,
+      "native_full_status": "exact",
+      "native_crop_status": "exact",
+      "decoders_disagree": false,
+      "full_zxing_top_left": [
+        [
+          438,
+          1080
+        ]
+      ],
+      "status": "exact",
+      "native_crop_box": [
+        412,
+        1059,
+        630,
+        1263
+      ],
+      "registered_crop": {
+        "opencv": [
+          "https://github.com/send2mridul/beyond-the-benchmark/blob/main/MENU.md"
+        ],
+        "zxing_cpp": [
+          "https://github.com/send2mridul/beyond-the-benchmark/blob/main/MENU.md"
+        ]
+      },
+      "registered_decode_status": "exact"
+    },
+    "fields": {
+      "brand": {
+        "expected": "PIXEL PIER",
+        "ocr": "PIXEL PIER",
+        "confidence": 0.8379,
+        "status": "exact",
+        "cer": 0.0,
+        "numbers_match": null,
+        "unexpected_numbers": []
+      },
+      "subbrand": {
+        "expected": "COFFEE CLUB",
+        "ocr": "COFFEECLUB",
+        "confidence": 0.8228,
+        "status": "exact",
+        "cer": 0.0,
+        "numbers_match": null,
+        "unexpected_numbers": []
+      },
+      "experience": {
+        "expected": "PHOTO WALK",
+        "ocr": "PHOTO WALK",
+        "confidence": 0.8642,
+        "status": "exact",
+        "cer": 0.0,
+        "numbers_match": null,
+        "unexpected_numbers": []
+      },
+      "coffee": {
+        "expected": "+ COFFEE",
+        "ocr": "+ COFFEE",
+        "confidence": 0.8791,
+        "status": "exact",
+        "cer": 0.0,
+        "numbers_match": null,
+        "unexpected_numbers": []
+      },
+      "price": {
+        "expected": "₹199",
+        "ocr": "R199",
+        "confidence": 0.487,
+        "status": "review_currency_glyph",
+        "cer": 0.25,
+        "numbers_match": true,
+        "unexpected_numbers": []
+      },
+      "time": {
+        "expected": "9 AM",
+        "ocr": "9 AM",
+        "confidence": 0.7722,
+        "status": "exact",
+        "cer": 0.0,
+        "numbers_match": true,
+        "unexpected_numbers": []
+      },
+      "coupon": {
+        "expected": "SAVE20",
+        "ocr": "SAVE20",
+        "confidence": 0.8478,
+        "status": "exact",
+        "cer": 0.0,
+        "numbers_match": true,
+        "unexpected_numbers": []
+      },
+      "cta": {
+        "expected": "SCAN MENU",
+        "ocr": "SCAN MENU",
+        "confidence": 0.8733,
+        "status": "exact",
+        "cer": 0.0,
+        "numbers_match": null,
+        "unexpected_numbers": []
+      }
+    },
+    "global_ocr": [
+      {
+        "text": "PIXEL PIER",
+        "confidence": 0.8549,
+        "polygon": [
+          [
+            40.0,
+            9.0
+          ],
+          [
+            610.0,
+            6.0
+          ],
+          [
+            611.0,
+            256.0
+          ],
+          [
+            42.0,
+            259.0
+          ]
+        ]
+      },
+      {
+        "text": "FFEECLU",
+        "confidence": 0.7358,
+        "polygon": [
+          [
+            190.0,
+            238.0
+          ],
+          [
+            511.0,
+            238.0
+          ],
+          [
+            511.0,
+            261.0
+          ],
+          [
+            190.0,
+            261.0
+          ]
+        ]
+      },
+      {
+        "text": "PHOTO WALK",
+        "confidence": 0.8303,
+        "polygon": [
+          [
+            91.0,
+            690.0
+          ],
+          [
+            566.0,
+            688.0
+          ],
+          [
+            566.0,
+            761.0
+          ],
+          [
+            91.0,
+            763.0
+          ]
+        ]
+      },
+      {
+        "text": "COFFEE",
+        "confidence": 0.751,
+        "polygon": [
+          [
+            216.0,
+            775.0
+          ],
+          [
+            486.0,
+            775.0
+          ],
+          [
+            486.0,
+            834.0
+          ],
+          [
+            216.0,
+            834.0
+          ]
+        ]
+      },
+      {
+        "text": "199",
+        "confidence": 0.7362,
+        "polygon": [
+          [
+            182.0,
+            849.0
+          ],
+          [
+            466.0,
+            849.0
+          ],
+          [
+            466.0,
+            937.0
+          ],
+          [
+            182.0,
+            937.0
+          ]
+        ]
+      },
+      {
+        "text": "9 AM",
+        "confidence": 0.7688,
+        "polygon": [
+          [
+            77.0,
+            967.0
+          ],
+          [
+            185.0,
+            967.0
+          ],
+          [
+            185.0,
+            1011.0
+          ],
+          [
+            77.0,
+            1011.0
+          ]
+        ]
+      },
+      {
+        "text": "SAVE20",
+        "confidence": 0.8085,
+        "polygon": [
+          [
+            78.0,
+            1024.0
+          ],
+          [
+            230.0,
+            1022.0
+          ],
+          [
+            231.0,
+            1061.0
+          ],
+          [
+            79.0,
+            1063.0
+          ]
+        ]
+      },
+      {
+        "text": "SCANMENU-→",
+        "confidence": 0.7475,
+        "polygon": [
+          [
+            80.0,
+            1080.0
+          ],
+          [
+            337.0,
+            1080.0
+          ],
+          [
+            337.0,
+            1115.0
+          ],
+          [
+            80.0,
+            1115.0
+          ]
+        ]
+      }
+    ],
+    "regions": {
+      "top_left": {
+        "mean_ciede2000": 0.715,
+        "mean_absolute_rgb": 1.391,
+        "candidate_rgb_median": [
+          178.0,
+          190.0,
+          155.0
+        ]
+      },
+      "upper_right": {
+        "mean_ciede2000": 0.749,
+        "mean_absolute_rgb": 1.701,
+        "candidate_rgb_median": [
+          176.0,
+          189.0,
+          154.0
+        ]
+      },
+      "sky_left": {
+        "mean_ciede2000": 0.79,
+        "mean_absolute_rgb": 1.816,
+        "candidate_rgb_median": [
+          177.0,
+          190.0,
+          155.0
+        ]
+      },
+      "bottom_left": {
+        "mean_ciede2000": 1.004,
+        "mean_absolute_rgb": 2.352,
+        "candidate_rgb_median": [
+          173.0,
+          189.0,
+          154.0
+        ]
+      },
+      "bottom_right": {
+        "mean_ciede2000": 1.105,
+        "mean_absolute_rgb": 2.403,
+        "candidate_rgb_median": [
+          172.0,
+          189.0,
+          153.0
+        ]
+      },
+      "brand": {
+        "ssim": 0.9034,
+        "mean_absolute_rgb": 6.084,
+        "changed_pixel_pct": 12.46,
+        "mean_ciede2000": 2.332,
+        "laplacian_variance_original": 1388.849,
+        "laplacian_variance_candidate": 1389.441,
+        "sharpness_ratio": 1.0
+      },
+      "subbrand": {
+        "ssim": 0.9071,
+        "mean_absolute_rgb": 7.035,
+        "changed_pixel_pct": 17.119,
+        "mean_ciede2000": 2.619,
+        "laplacian_variance_original": 2728.12,
+        "laplacian_variance_candidate": 2476.886,
+        "sharpness_ratio": 0.908
+      },
+      "experience": {
+        "ssim": 0.8706,
+        "mean_absolute_rgb": 7.281,
+        "changed_pixel_pct": 17.833,
+        "mean_ciede2000": 2.663,
+        "laplacian_variance_original": 2102.164,
+        "laplacian_variance_candidate": 2020.329,
+        "sharpness_ratio": 0.961
+      },
+      "coffee": {
+        "ssim": 0.8836,
+        "mean_absolute_rgb": 7.305,
+        "changed_pixel_pct": 19.206,
+        "mean_ciede2000": 2.784,
+        "laplacian_variance_original": 2256.964,
+        "laplacian_variance_candidate": 2095.769,
+        "sharpness_ratio": 0.929
+      },
+      "price": {
+        "ssim": 0.8997,
+        "mean_absolute_rgb": 5.872,
+        "changed_pixel_pct": 13.405,
+        "mean_ciede2000": 2.483,
+        "laplacian_variance_original": 2121.656,
+        "laplacian_variance_candidate": 1957.995,
+        "sharpness_ratio": 0.923
+      },
+      "time": {
+        "ssim": 0.8831,
+        "mean_absolute_rgb": 10.722,
+        "changed_pixel_pct": 29.027,
+        "mean_ciede2000": 4.065,
+        "laplacian_variance_original": 4158.913,
+        "laplacian_variance_candidate": 3910.376,
+        "sharpness_ratio": 0.94
+      },
+      "coupon": {
+        "ssim": 0.8608,
+        "mean_absolute_rgb": 11.755,
+        "changed_pixel_pct": 29.729,
+        "mean_ciede2000": 4.513,
+        "laplacian_variance_original": 4763.471,
+        "laplacian_variance_candidate": 4600.757,
+        "sharpness_ratio": 0.966
+      },
+      "cta": {
+        "ssim": 0.8521,
+        "mean_absolute_rgb": 10.331,
+        "changed_pixel_pct": 27.744,
+        "mean_ciede2000": 3.991,
+        "laplacian_variance_original": 4247.501,
+        "laplacian_variance_candidate": 4097.934,
+        "sharpness_ratio": 0.965
+      },
+      "sky": {
+        "ssim": 0.9881,
+        "mean_absolute_rgb": 1.666,
+        "changed_pixel_pct": 0.34,
+        "mean_ciede2000": 0.757,
+        "laplacian_variance_original": 4.742,
+        "laplacian_variance_candidate": 7.318,
+        "sharpness_ratio": 1.543
+      },
+      "sun": {
+        "ssim": 0.9553,
+        "mean_absolute_rgb": 3.867,
+        "changed_pixel_pct": 8.036,
+        "mean_ciede2000": 1.604,
+        "laplacian_variance_original": 192.308,
+        "laplacian_variance_candidate": 158.45,
+        "sharpness_ratio": 0.824
+      },
+      "trees": {
+        "ssim": 0.7396,
+        "mean_absolute_rgb": 11.399,
+        "changed_pixel_pct": 33.042,
+        "mean_ciede2000": 4.515,
+        "laplacian_variance_original": 2964.908,
+        "laplacian_variance_candidate": 2597.601,
+        "sharpness_ratio": 0.876
+      },
+      "landscape": {
+        "ssim": 0.8778,
+        "mean_absolute_rgb": 6.625,
+        "changed_pixel_pct": 24.113,
+        "mean_ciede2000": 2.813,
+        "laplacian_variance_original": 2738.728,
+        "laplacian_variance_candidate": 2271.274,
+        "sharpness_ratio": 0.829
+      },
+      "camera": {
+        "ssim": 0.7387,
+        "mean_absolute_rgb": 10.237,
+        "changed_pixel_pct": 40.562,
+        "mean_ciede2000": 4.157,
+        "laplacian_variance_original": 5144.269,
+        "laplacian_variance_candidate": 4292.474,
+        "sharpness_ratio": 0.834
+      },
+      "metal": {
+        "ssim": 0.8404,
+        "mean_absolute_rgb": 10.242,
+        "changed_pixel_pct": 39.739,
+        "mean_ciede2000": 4.031,
+        "laplacian_variance_original": 4718.826,
+        "laplacian_variance_candidate": 4017.682,
+        "sharpness_ratio": 0.851
+      },
+      "lens": {
+        "ssim": 0.8494,
+        "mean_absolute_rgb": 10.139,
+        "changed_pixel_pct": 39.295,
+        "mean_ciede2000": 4.142,
+        "laplacian_variance_original": 6524.119,
+        "laplacian_variance_candidate": 6093.027,
+        "sharpness_ratio": 0.934
+      },
+      "cup": {
+        "ssim": 0.79,
+        "mean_absolute_rgb": 41.02,
+        "changed_pixel_pct": 93.611,
+        "mean_ciede2000": 19.979,
+        "laplacian_variance_original": 402.013,
+        "laplacian_variance_candidate": 376.52,
+        "sharpness_ratio": 0.937
+      },
+      "handle": {
+        "ssim": 0.6424,
+        "mean_absolute_rgb": 37.916,
+        "changed_pixel_pct": 75.893,
+        "mean_ciede2000": 18.024,
+        "laplacian_variance_original": 390.965,
+        "laplacian_variance_candidate": 1030.056,
+        "sharpness_ratio": 2.635
+      },
+      "latte": {
+        "ssim": 0.7695,
+        "mean_absolute_rgb": 19.888,
+        "changed_pixel_pct": 78.459,
+        "mean_ciede2000": 8.845,
+        "laplacian_variance_original": 1094.74,
+        "laplacian_variance_candidate": 995.564,
+        "sharpness_ratio": 0.909
+      },
+      "saucer": {
+        "ssim": 0.9194,
+        "mean_absolute_rgb": 8.015,
+        "changed_pixel_pct": 38.65,
+        "mean_ciede2000": 3.844,
+        "laplacian_variance_original": 689.477,
+        "laplacian_variance_candidate": 666.013,
+        "sharpness_ratio": 0.966
+      },
+      "ground": {
+        "ssim": 0.9887,
+        "mean_absolute_rgb": 1.931,
+        "changed_pixel_pct": 0.443,
+        "mean_ciede2000": 0.895,
+        "laplacian_variance_original": 5.512,
+        "laplacian_variance_candidate": 8.655,
+        "sharpness_ratio": 1.57
+      },
+      "arrow": {
+        "ssim": 0.764,
+        "mean_absolute_rgb": 24.112,
+        "changed_pixel_pct": 49.545,
+        "mean_ciede2000": 8.993,
+        "laplacian_variance_original": 8556.041,
+        "laplacian_variance_candidate": 9347.278,
+        "sharpness_ratio": 1.092
+      },
+      "qr_quiet": {
+        "ssim": 0.6907,
+        "mean_absolute_rgb": 33.366,
+        "changed_pixel_pct": 36.109,
+        "mean_ciede2000": 10.833,
+        "laplacian_variance_original": 26017.026,
+        "laplacian_variance_candidate": 9308.259,
+        "sharpness_ratio": 0.358
+      },
+      "qr": {
+        "ssim": 0.5899,
+        "mean_absolute_rgb": 51.436,
+        "changed_pixel_pct": 52.493,
+        "mean_ciede2000": 16.825,
+        "laplacian_variance_original": 39785.094,
+        "laplacian_variance_candidate": 14306.308,
+        "sharpness_ratio": 0.36
+      },
+      "lake": {
+        "ssim": 0.897,
+        "mean_absolute_rgb": 3.916,
+        "changed_pixel_pct": 12.858,
+        "mean_ciede2000": 1.626,
+        "laplacian_variance_original": 294.278,
+        "laplacian_variance_candidate": 246.361,
+        "sharpness_ratio": 0.837
+      },
+      "protected": {
+        "ssim": 0.8997,
+        "mean_absolute_rgb": 6.477,
+        "changed_pixel_pct": 13.54,
+        "mean_ciede2000": 2.497,
+        "laplacian_variance_original": 2470.244,
+        "laplacian_variance_candidate": 1553.824,
+        "sharpness_ratio": 0.629
+      }
+    },
+    "functional": {
+      "price_digits_match": true,
+      "time_status": "exact",
+      "coupon_status": "exact",
+      "discount_expected": null,
+      "unexpected_discount_candidates": []
+    },
+    "object_geometry": {
+      "camera": {
+        "status": "matched_features",
+        "reference_features": 45,
+        "inliers": 9,
+        "shift_xy_px": [
+          0.0,
+          0.3
+        ],
+        "scale": 0.9967
+      },
+      "lens": {
+        "status": "human_review",
+        "reference_features": 12
+      },
+      "metal": {
+        "status": "human_review",
+        "reference_features": 25
+      },
+      "cup": {
+        "status": "human_review",
+        "reference_features": 1
+      },
+      "handle": {
+        "status": "human_review",
+        "reference_features": 0
+      },
+      "saucer": {
+        "status": "human_review",
+        "reference_features": 1
+      },
+      "latte": {
+        "status": "human_review",
+        "reference_features": 0
+      },
+      "sun": {
+        "status": "human_review",
+        "reference_features": 1
+      },
+      "trees": {
+        "status": "human_review",
+        "reference_features": 97
+      },
+      "landscape": {
+        "status": "human_review",
+        "reference_features": 14
+      },
+      "lake": {
+        "status": "human_review",
+        "reference_features": 2
+      }
+    },
+    "aligned_visual": {
+      "status": "aligned",
+      "protected_ssim": 0.9028,
+      "protected_overlap_pct": 98.42,
+      "candidate_to_reference_affine": [
+        [
+          1.00022,
+          0.00038,
+          0.11836
+        ],
+        [
+          -0.00038,
+          1.00022,
+          -0.83279
+        ]
+      ],
+      "matched_inliers": 908
+    },
+    "human_review": {
+      "status": "pending",
+      "currency_sign": null,
+      "missing_objects": [],
+      "additional_objects": [],
+      "shape_or_fine_detail_changes": [],
+      "instruction_completion": null,
+      "earlier_edits_retained": null,
+      "unrelated_changes": null,
+      "notes": []
+    },
+    "versus_input": {
+      "input_round": 0,
+      "protected": {
+        "ssim": 0.8997,
+        "mean_absolute_rgb": 6.477,
+        "changed_pixel_pct": 13.54,
+        "mean_ciede2000": 2.497,
+        "laplacian_variance_original": 2470.244,
+        "laplacian_variance_candidate": 1553.824,
+        "sharpness_ratio": 0.629
+      }
+    },
+    "scoring_sha256": null
+  },
+  "human_review": {
+    "status": "reviewed",
+    "review_count": 1,
+    "currency_sign": "₹",
+    "price": "₹199",
+    "time": "9 AM",
+    "coupon": "SAVE20",
+    "other_printed_fields": "preserved",
+    "instruction_completion": "pass",
+    "previous_instruction_retention": "not_applicable",
+    "notes": [
+      "The cup and handle are terracotta and the saucer remains pale. The full poster retains the same printed information."
+    ],
+    "confirmed_failures": [],
+    "uncertain_findings": [],
+    "scope": "Single visual review of native images and the aligned comparison."
+  }
+}
