@@ -1,0 +1,10 @@
+google-genai==3.12.0
+requests==2.34.2
+Pillow==13.0.0
+numpy==2.6.0
+opencv-python==5.1.0.95
+zxing-cpp==3.2.3
+scikit-image==0.26.0
+rapidocr-onnxruntime==1.2.3
+qrcode==8.3.1
+rich==15.0.0

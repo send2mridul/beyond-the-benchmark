@@ -35,3 +35,11 @@ Or open `docs/index.html` locally for two rounds in a browser. No installation o
 In the [equal-line-count model run](experiments/001-missing-line/MODEL-RESULTS.md#v2--equal-line-counts-within-each-view), D3.1 Nano went from 24/36 to 27/36 correct diagnoses after message-ID filtering. Its unsupported guesses on missing evidence fell from 7/12 to 0/12. It still picked a single cause in all 12 conflicting cases in each view. A Python rule that matched IDs before checking phrases got 30/36 clean cases right and abstained on all 12 missing and all 12 conflicting cases. These counts describe synthetic fixtures. The practical rule is to follow the message ID, then check that the matching outcomes agree before assigning one cause.
 
 In the separate [001-F1 follow-up](experiments/001-missing-line/CONFLICT-FOLLOWUP.md), adding an explicit conflict instruction changed 0 of 18 paired decisions. Both prompts chose a cause on all six new unresolved conflicts.
+
+## 002 · The Broken Poster
+
+**In preparation.** A coffee club advertises a photo walk for ₹199. If an AI editor changes the color of the coffee cup, will the price, coupon, time, and QR code still work? Can earlier changes survive repeated edits?
+
+<img src="experiments/002-the-broken-poster/fixtures/original.png" alt="Pixel Pier Coffee Club photo walk poster" width="235">
+
+The comparison uses Qwen-Image-3.5, Nano Banana 2, and GPT Image 2. [Experiment setup](experiments/002-the-broken-poster/) · [Digital menu](MENU.md)
