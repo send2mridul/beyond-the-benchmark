@@ -1,0 +1,42 @@
+{
+  "model": "gpt-image-2",
+  "route": {
+    "n": 125,
+    "duration_s": {
+      "median": 25.787,
+      "p95": 29.8186,
+      "min": 21.328,
+      "max": 33.445
+    },
+    "actual_usd": "4.51",
+    "mean_usd": "0.03608",
+    "token_estimate_usd": "4.515678",
+    "inside_median_pct": 56.90568047410564,
+    "outside_median_pct": 24.9654975924501,
+    "inside_area_range": [
+      336,
+      33639
+    ],
+    "outside_area_range": [
+      712857,
+      746160
+    ],
+    "native_qr_sequential": 7,
+    "native_qr_first_sequential_fail": 8,
+    "native_qr_combined": 5,
+    "native_qr_matched_chain": 1,
+    "protected_combined_improved": 5,
+    "reverse_whole_improved": 2,
+    "reverse_native_qr": 10,
+    "reverse_forward_median_mae": 16.86109012417124,
+    "reverse_reverse_median_mae": 26.092193617469707
+  },
+  "threshold": "max(abs(output_rgb - input_rgb)) > 8",
+  "rgb_canvas": [
+    648,
+    1152
+  ],
+  "normalization": "centered contain, Lanczos, RGB 127 padding",
+  "cost_basis": "isolated direct-API prepaid-wallet decrease at displayed cent precision",
+  "recorded_utc_day": "2026-12-31"
+}

@@ -1,0 +1,6 @@
+model,milestone,same_mask_pixels,combined_protected_mae,chained_protected_mae,combined_protected_lower,combined_native_qr,chained_native_qr
+gpt-image-2,5,689261,15.518483806086035,40.48933374536883,True,True,True
+gpt-image-2,10,658803,11.370289752778904,51.2367060664063,True,True,False
+gpt-image-2,20,654922,16.87591601239028,55.1176542142932,True,True,False
+gpt-image-2,50,594681,26.459936223510308,71.1799188696685,True,True,False
+gpt-image-2,100,627962,28.645797038674313,77.59497708460066,True,True,False

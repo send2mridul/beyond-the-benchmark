@@ -38,8 +38,8 @@ In the separate [001-F1 follow-up](experiments/001-missing-line/CONFLICT-FOLLOWU
 
 ## 002 · The Broken Poster
 
-**In preparation.** A coffee club advertises a photo walk for ₹199. If an AI editor changes the color of the coffee cup, will the price, coupon, time, and QR code still work? Can earlier changes survive repeated edits?
+A fictional coffee club advertises a photo walk for ₹199. I asked three AI editors to change the scene a hundred times and checked whether the price, coupon and QR code survived.
 
 <img src="experiments/002-the-broken-poster/fixtures/original.png" alt="Pixel Pier Coffee Club photo walk poster" width="235">
 
-The comparison uses Qwen-Image-3.5, Nano Banana 2, and GPT Image 2. [Experiment setup](experiments/002-the-broken-poster/) · [Digital menu](MENU.md)
+The full protocol and prompt audit are public, together with a standalone GPT Image 2 evidence sample. [Study and methodology](experiments/002-the-broken-poster/) · [Selected results](experiments/002-the-broken-poster/results/v2/) · [Digital menu](MENU.md)

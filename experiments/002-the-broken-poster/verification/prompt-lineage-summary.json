@@ -1,0 +1,51 @@
+{
+  "original_sha256": "469cc0bd11fc71199d6b676cc256b1ef09a5c997141134476c010520775fceea",
+  "counts": {
+    "sequential": {
+      "matched_three_route_slots": 100,
+      "mismatched_three_route_slots": 0,
+      "expected_request_count": 300,
+      "prompt_records_match": 300,
+      "preservation_exact": 300,
+      "lineage_match": 300,
+      "protocol_order_match": 300,
+      "offline_prepared_request_match": 300,
+      "terminal_prompt_matches": 300,
+      "terminal_prompt_mismatches": 0,
+      "original_wire_body_available": 0,
+      "original_wire_body_unverifiable": 300,
+      "origin_input_count": 3
+    },
+    "combined": {
+      "matched_three_route_slots": 5,
+      "mismatched_three_route_slots": 0,
+      "expected_request_count": 15,
+      "prompt_records_match": 15,
+      "preservation_exact": 15,
+      "lineage_match": 15,
+      "protocol_order_match": 15,
+      "offline_prepared_request_match": 15,
+      "terminal_prompt_matches": 15,
+      "terminal_prompt_mismatches": 0,
+      "original_wire_body_available": 0,
+      "original_wire_body_unverifiable": 15,
+      "origin_input_count": 15
+    },
+    "reversible": {
+      "matched_three_route_slots": 20,
+      "mismatched_three_route_slots": 0,
+      "expected_request_count": 60,
+      "prompt_records_match": 60,
+      "preservation_exact": 60,
+      "lineage_match": 60,
+      "protocol_order_match": 60,
+      "offline_prepared_request_match": 60,
+      "terminal_prompt_matches": 60,
+      "terminal_prompt_mismatches": 0,
+      "original_wire_body_available": 0,
+      "original_wire_body_unverifiable": 60,
+      "origin_input_count": 30
+    }
+  },
+  "common_preservation": "Preserve the layout, every printed word and number, the arrow, and the working QR code including its white border. Preserve the clear sage reference areas at the top corners, far left of the upper sky, left of the time, and to the right of the QR. Keep all other established details."
+}
