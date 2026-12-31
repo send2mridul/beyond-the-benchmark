@@ -33,6 +33,23 @@
       "cap_micro_usd": 0
     },
     {
+      "slug": "nano-banana-2-wavespeed",
+      "name": "Nano Banana 2",
+      "provider": "WaveSpeedAI",
+      "adapter": "wavespeed-nano-banana",
+      "model": "google/nano-banana-2/edit",
+      "credential": "WAVESPEED_API_KEY",
+      "settings": {
+        "resolution": "1k",
+        "aspect_ratio": "9:16",
+        "enable_web_search": false,
+        "enable_image_search": false,
+        "output_format": "png"
+      },
+      "reserve_micro_usd": 100000,
+      "cap_micro_usd": 300000
+    },
+    {
       "slug": "gpt-image-2",
       "name": "GPT Image 2",
       "provider": "OpenAI",

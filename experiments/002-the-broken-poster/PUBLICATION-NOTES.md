@@ -1,0 +1,24 @@
+# Experiment 002 · Publication and provider terms
+
+Public terms checked December 31, 2026. This repository update publishes the authored protocol, canonical fixture and offline method. It adds no generated output, paid-results archive, article or social post.
+
+| Route | Conduct of this test | Results and output reuse |
+|---|---|---|
+| WaveSpeedAI to Alibaba Qwen-Image-3.5 | WaveSpeed's public Terms §§8–9 require compliance with upstream terms and acceptable use. The exact route's FAQ points to Alibaba. The public WaveSpeed terms reviewed contain no express general ban on independent benchmarking. Alibaba Model Studio §4.48 limits specified competitive-model uses and abusive use. The exact upstream agreement and its application to a customer-run automated comparison remain unverified. | WaveSpeed §11.1 recognizes rights in customer data as between the parties. §§8–9 and 13 leave rights verification with the customer. Alibaba §4.48 conditions output use on law and applicable rights, and §1.1 discusses resold products. The public sources do not settle downloadable or sublicensed distribution for this hosted route. |
+| WaveSpeedAI to Google Nano Banana 2 | The route's FAQ points to Google for rights. Google Cloud General Service Terms §7 permits the customer itself to run benchmarks and restricts permitting third parties to conduct them. Benchmarking on behalf of a hyperscale cloud provider needs prior written consent. Whether that section or another upstream contract governs this hosted route, and what operator arrangement qualifies under it, remain unresolved. | If §7 applies, public results need all information necessary to replicate the test, and the customer must allow reciprocal Google benchmarking and publication for its public products or services. Google AI/ML §20 treats generated output as customer data, and General §14 describes applicability for resold customers. This public material does not establish downstream rights to images, platform sublicensing or public archives for the WaveSpeed route. |
+| Direct OpenAI GPT Image 2 | Services Agreement §3.3 permits use subject to policies and usage limits and prohibits reverse engineering, competition-related output use subject to its listed exceptions, and circumvention. No general restriction on independent API output measurement was identified in the reviewed public API agreement. This comparison uses ordinary authorized API calls for evaluation. | Services Agreement §4 assigns output rights as between OpenAI and its customer to the extent permitted by law, with customer responsibility for inputs and suitable use. Review public results and AI disclosure under the sharing policy, and each platform's grants and obligations. |
+
+Official sources:
+
+- [WaveSpeed Terms §§8, 9, 11 and 13](https://wavespeed.ai/static/terms) · [Qwen model and FAQ](https://wavespeed.ai/models/alibaba/qwen-image-3.5/edit) · [Nano Banana 2 model and FAQ](https://wavespeed.ai/models/google/nano-banana-2/edit) · [WaveSpeed commercial use policy](https://wavespeed.ai/docs/commercial-use-policy)
+- [Alibaba Cloud terms §§1 and 4.48](https://www.alibabacloud.com/help/en/legal/latest/alibaba-cloud-international-website-product-terms-of-service-v-3-8-0)
+- [Google Cloud Service Specific Terms, General §§7 and 14, AI/ML §§17 and 20](https://cloud.google.com/terms/service-terms)
+- [OpenAI API Services Agreement §§3 and 4](https://openai.com/policies/services-agreement/) · [Sharing and Publication Policy](https://openai.com/policies/sharing-publication-policy/)
+
+Before releasing results, evaluate both the upstream route terms and the publication format. GitHub's service licenses under D.4–D.6 include hosting, public forking and specified AI uses. Downloadable byte-exact archives permit further redistribution. LinkedIn grants a platform license under §3.1. Medium asks for AI-image disclosure in captions. A timelapse is a derivative compilation of the underlying frames. Attach the route, exact settings, dates, prompts, source digest, failures, scoring methodology and reproduction instructions to published comparisons when cleared. Keep model labels and provenance. The code license, if applicable, does not grant image or archive rights. This public review records uncertainty. It does not settle the upstream agreements.
+
+- [GitHub Terms D.4–D.6](https://docs.github.com/en/site-policy/github-terms/github-terms-of-service#d-user-generated-content)
+- [LinkedIn User Agreement §3.1](https://www.linkedin.com/legal/user-agreement)
+- [Medium AI content policy](https://help.medium.com/hc/en-us/articles/22576852947223-Artificial-Intelligence-AI-content-policy)
+
+The existing public pilot has six native images and matching records across Qwen and GPT Image 2, plus three comparisons using those images. Those files are preserved. Express Mode and the WaveSpeed Nano Banana 2 pilot material stay separate. This note covers the methodology-only v2 release.

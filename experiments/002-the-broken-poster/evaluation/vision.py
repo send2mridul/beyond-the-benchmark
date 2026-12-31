@@ -26,16 +26,20 @@ def qr_decode(image, expected, crop=None):
     def both(view):
         gray = np.asarray(view.convert("L"))
         try:
-            opencv = cv2.QRCodeDetector().detectAndDecode(gray)[0]
+            opencv, corners, _ = cv2.QRCodeDetector().detectAndDecode(gray)
+            points = None if corners is None else np.asarray(corners).reshape(-1, 2).tolist()
         except cv2.error:
-            opencv = ""
+            opencv, points = "", None
         matches = zxingcpp.read_barcodes(gray, formats=zxingcpp.BarcodeFormat.QRCode)
         return {"opencv": [opencv] if opencv else [], "zxing_cpp": [item.text for item in matches]}, [
-            [item.position.top_left.x, item.position.top_left.y] for item in matches
-        ]
+            {"payload": item.text, "corners": [[corner.x, corner.y] for corner in (
+                item.position.top_left, item.position.top_right,
+                item.position.bottom_right, item.position.bottom_left)]}
+            for item in matches
+        ], points
 
-    read, positions = both(image)
-    crop_read = both(image.crop(crop))[0] if crop is not None else None
+    read, positions, opencv_points = both(image)
+    crop_read, crop_positions, crop_opencv_points = both(image.crop(crop)) if crop is not None else (None, [], None)
     values = set(value for engine in read.values() for value in engine)
     crop_values = set(value for engine in (crop_read or {}).values() for value in engine)
     discovered = values | crop_values
@@ -54,9 +58,53 @@ def qr_decode(image, expected, crop=None):
         "native_full_status": interpretation(values),
         "native_crop_status": interpretation(crop_values) if crop_read is not None else None,
         "decoders_disagree": set(read["opencv"]) != set(read["zxing_cpp"]),
-        "full_zxing_top_left": positions,
+        "full_zxing_top_left": [p["corners"][0] for p in positions],
+        "full_zxing_symbols": positions,
+        "full_opencv_corners": opencv_points,
+        "diagnostic_zxing_symbols": crop_positions,
+        "diagnostic_opencv_corners": crop_opencv_points,
         "status": interpretation(discovered),
     }
+
+
+def qr_layout(image, qr, expected, symbol_box, candidate_box, content_box, threshold=12):
+    """Locate the decoded symbol independently of the original crop."""
+    symbols = qr["full_zxing_symbols"]
+    opencv = qr["full_opencv_corners"]
+    source = "native_full_image"
+    if not qr["full"]["opencv"] and not symbols and qr["diagnostic_crop"] is not None:
+        symbols = qr["diagnostic_zxing_symbols"]
+        opencv = qr["diagnostic_opencv_corners"]
+        source = "native_reference_crop"
+
+    points = next((symbol["corners"] for symbol in symbols if symbol["payload"] == expected), None)
+    payloads = qr["full"] if source == "native_full_image" else qr["diagnostic_crop"]
+    if points is None and opencv is not None and payloads["opencv"] == [expected]:
+        points = opencv
+    offset = candidate_box[:2] if source == "native_reference_crop" else (0, 0)
+    if points is None:
+        geometry, detected = None, opencv is not None or qr["diagnostic_opencv_corners"] is not None
+    else:
+        native_center = np.asarray(points).mean(axis=0) + offset
+        geometry = {"native_center_px": native_center.round(1).tolist(), "source": source}
+        detected = True
+    status = qr["status"]
+    if status != "exact":
+        label = {"destination_changed": "wrong_destination", "conflict": "conflicting_payloads"}.get(
+            status, "unreadable_symbol_detected" if detected else "no_decodable_symbol")
+        return {"status": label, "geometry": geometry, "visual_confirmation_needed": status == "unreadable"}
+    if geometry is None:
+        return {"status": "working_position_unknown", "geometry": None, "visual_confirmation_needed": False}
+    origin = np.array(content_box[:2])
+    scale = (np.array(content_box[2:]) - origin) / np.array(image.size)
+    normalized_center = origin + native_center * scale
+    reference_center = (np.array(symbol_box[:2]) + np.array(symbol_box[2:])) / 2
+    delta = normalized_center - reference_center
+    geometry.update(analysis_center_px=normalized_center.round(1).tolist(),
+                    displacement_xy_px=delta.round(1).tolist(),
+                    distance_px=round(float(np.linalg.norm(delta)), 1))
+    return {"status": "working_moved" if np.linalg.norm(delta) >= threshold else "working_in_place",
+            "geometry": geometry, "visual_confirmation_needed": False}
 
 
 @lru_cache(maxsize=2)
@@ -210,9 +258,96 @@ def aligned_similarity(reference, candidate, content_box, protected):
         return {"status": "no_valid_protected_overlap"}
     warp = cv2.warpAffine(b, matrix, (width, height), flags=cv2.INTER_LINEAR)
     _, ssim = structural_similarity(a, warp, data_range=255, full=True)
+    centre = np.array([width / 2, height / 2])
+    displacement = float(np.linalg.norm(matrix @ np.append(centre, 1) - centre))
     return {"status": "aligned", "protected_ssim": round(float(ssim[scoring].mean()), 4),
             "protected_overlap_pct": round(100 * float(scoring.sum() / protected.sum()), 2),
+            "image_center_displacement_px": round(displacement, 2),
             "candidate_to_reference_affine": matrix.round(5).tolist(), "matched_inliers": int(inliers.sum())}
+
+
+def text_layout(candidate, truth, fixed_fields, lines, alignment, confidence_min):
+    """Read text again from registered crops and located lines without replacing the fixed reads."""
+    affine = alignment.get("candidate_to_reference_affine")
+    registered = {}
+    inverse = None
+    if affine is not None:
+        matrix = np.array(affine)
+        inverse = cv2.invertAffineTransform(matrix)
+        view = Image.fromarray(cv2.warpAffine(np.asarray(candidate), matrix, candidate.size,
+                                              flags=cv2.INTER_LINEAR, borderValue=(127, 127, 127)))
+        registered = field_ocr(view, truth["fields"], confidence_min)
+
+    result = {}
+    for field in truth["fields"]:
+        name, wording = field["id"], field["text"]
+        expected = normalized(wording, name)
+        left, top, right, bottom = field["box"]
+        center = np.array([(left + right) / 2, (top + bottom) / 2])
+        predicted = inverse @ np.append(center, 1) if inverse is not None else center
+        # The search remains spatial. A matching word elsewhere on the poster is not the same field.
+        tolerance = np.array([max(45, (right - left) * 0.52), max(44, (bottom - top) * 1.05)])
+        candidates = []
+        for line in lines:
+            text = normalized(line["text"], name)
+            points = np.array(line["polygon"])
+            if not text or points.shape[0] < 3:
+                continue
+            line_center = (points.min(axis=0) + points.max(axis=0)) / 2
+            location = (line_center - predicted) / tolerance
+            if np.abs(location).max() > 1:
+                continue
+            edit_distance = cer(expected, text)
+            if edit_distance > 0.65:
+                continue
+            candidates.append((edit_distance + 0.22 * float(np.linalg.norm(location)), line, line_center))
+        best = min(candidates, default=None, key=lambda item: item[0])
+        found = best[1] if best else None
+        found_text = normalized(found["text"], name) if found else ""
+        aligned = registered.get(name)
+        aligned_text = normalized(aligned["ocr"], name) if aligned else ""
+        fixed = fixed_fields[name]
+        # Registration estimates the field geometry. The OCR polygon provides independent evidence.
+        delta = predicted - center if inverse is not None else best[2] - center if best else None
+        moved = delta is not None and float(np.linalg.norm(delta)) >= max(12, 0.20 * (bottom - top))
+        matched = found_text == expected or (aligned_text == expected and aligned["confidence"] >= confidence_min)
+        if fixed["status"] == "exact":
+            status = "fixed_position_match"
+        elif matched:
+            status = "layout_displacement" if moved else "recovered_by_additional_read"
+        elif name == "price" and any(
+                reading and reading["confidence"] >= confidence_min
+                and re.findall(r"[0-9]+", reading.get("ocr", reading.get("text", ""))) == re.findall(r"[0-9]+", wording)
+                for reading in (fixed, aligned, found)):
+            status = "price_digits_match_glyph_review"
+        elif (aligned and found and aligned["confidence"] >= confidence_min and found["confidence"] >= confidence_min
+              and found_text == aligned_text and found_text != expected):
+            status = "corroborated_text_difference"
+        else:
+            status = "unresolved"
+        result[name] = {
+            "status": status, "expected": wording, "registered_read": aligned, "located_line": found,
+            "layout_displaced": bool(moved),
+            "displacement_xy_px": delta.round(1).tolist() if delta is not None else None,
+            "visual_confirmation_needed": status in {
+                "price_digits_match_glyph_review", "corroborated_text_difference", "unresolved"},
+        }
+    return result
+
+
+def text_adjudication(truth, review):
+    """Keep the reviewer as the source of confirmed text changes."""
+    if review.get("status") != "reviewed":
+        return {}
+    findings = {}
+    for field in truth["fields"]:
+        name, expected = field["id"], field["text"]
+        observed = review.get(name)
+        if not isinstance(observed, str) or not observed.strip():
+            continue
+        status = "confirmed_exact" if normalized(observed, name) == normalized(expected, name) else "confirmed_corruption"
+        findings[name] = {"status": status, "expected": expected, "observed": observed}
+    return findings
 
 
 def object_alignment(reference, candidate, truth):
@@ -261,8 +396,11 @@ def evaluate(reference, candidate, truth, protected_exclusions=(), with_objects=
     qr = qr_decode(candidate, target, crop)
     diagnostic = qr_decode(norm, target, tuple(truth["qr"]["quiet_box"]))
     qr["native_crop_box"] = list(crop) if crop else None
+    qr["normalized_full"] = diagnostic["full"]
+    qr["normalized_full_status"] = diagnostic["native_full_status"]
     qr["registered_crop"] = diagnostic["diagnostic_crop"]
     qr["registered_decode_status"] = diagnostic["status"]
+    alignment = aligned_similarity(reference, norm, content_box, protected) if with_objects else {}
     discount = [line["text"] for line in old_symbols if re.search(r"\b[0-9]+\s*%\s*(?:OFF)?", line["text"], re.I)]
     report = {
         "native_size": list(candidate.size), "analysis_size": list(reference.size),
@@ -274,7 +412,12 @@ def evaluate(reference, candidate, truth, protected_exclusions=(), with_objects=
                        "time_status": fields["time"]["status"], "coupon_status": fields["coupon"]["status"],
                        "discount_expected": None, "unexpected_discount_candidates": discount},
         "object_geometry": object_alignment(reference, norm, truth) if with_objects else {},
-        "aligned_visual": aligned_similarity(reference, norm, content_box, protected) if with_objects else {},
+        "aligned_visual": alignment,
+        "layout_aware": {
+            "qr": qr_layout(candidate, qr, target, truth["qr"]["symbol_box"], crop, content_box,
+                            scoring.get("qr_translation_pixels_review", 12)),
+            "text": text_layout(norm, truth, fields, old_symbols, alignment, confidence_min) if with_objects else {},
+        },
         "human_review": {
             "status": "pending", "currency_sign": None, "missing_objects": [],
             "additional_objects": [], "shape_or_fine_detail_changes": [],

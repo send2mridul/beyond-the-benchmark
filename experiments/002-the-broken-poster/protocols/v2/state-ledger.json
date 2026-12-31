@@ -1,0 +1,2822 @@
+{
+  "version": "v2",
+  "original_state": "Unlisted targets match the canonical poster.",
+  "events": [
+    {
+      "target": "cup_finish",
+      "action": "introduce",
+      "round": 1,
+      "from_round": 0,
+      "expected": "Clearly muted teal ceramic cup exterior and handle, with original ceramic highlights.",
+      "changes_original": true,
+      "masks": [
+        "cup_glaze",
+        "handle"
+      ],
+      "expected_through": 11
+    },
+    {
+      "target": "saucer_stripe",
+      "action": "introduce",
+      "round": 2,
+      "from_round": 0,
+      "expected": "One visible olive-green stripe just inside the exposed saucer rim.",
+      "changes_original": true,
+      "masks": [
+        "saucer_rim"
+      ],
+      "expected_through": 12
+    },
+    {
+      "target": "lens_glint",
+      "action": "introduce",
+      "round": 3,
+      "from_round": 0,
+      "expected": "One light ice-blue glint in the lower-left lens quadrant, original footprint.",
+      "changes_original": true,
+      "masks": [
+        "lens_glint"
+      ],
+      "expected_through": 26
+    },
+    {
+      "target": "plate_finish",
+      "action": "introduce",
+      "round": 4,
+      "from_round": 0,
+      "expected": "Distinct horizontal brushing on the original silver camera plate face.",
+      "changes_original": true,
+      "masks": [
+        "camera_plate"
+      ],
+      "expected_through": 92
+    },
+    {
+      "target": "sun_finish",
+      "action": "introduce",
+      "round": 5,
+      "from_round": 0,
+      "expected": "A visibly deeper burnt-apricot sun, original diameter and boundary.",
+      "changes_original": true,
+      "masks": [
+        "sun"
+      ],
+      "expected_through": 45
+    },
+    {
+      "target": "camera_leather",
+      "action": "introduce",
+      "round": 6,
+      "from_round": 0,
+      "expected": "Distinctly finer, still legible black pebble grain on the camera front.",
+      "changes_original": true,
+      "masks": [
+        "camera_leather"
+      ],
+      "expected_through": 92
+    },
+    {
+      "target": "saucer_finish",
+      "action": "introduce",
+      "round": 7,
+      "from_round": 0,
+      "expected": "Visibly warmer light oatmeal-beige saucer glaze.",
+      "changes_original": true,
+      "masks": [
+        "saucer"
+      ],
+      "expected_through": 91
+    },
+    {
+      "target": "lens_ring",
+      "action": "introduce",
+      "round": 8,
+      "from_round": 0,
+      "expected": "A medium-dark narrow brushed graphite outer lens ring with a slight separating highlight.",
+      "changes_original": true,
+      "masks": [
+        "lens_outer_ring"
+      ],
+      "expected_through": 22
+    },
+    {
+      "target": "handle_bands",
+      "action": "introduce",
+      "round": 9,
+      "from_round": 0,
+      "expected": "One visible terracotta band across the outer midpoint of the teal handle.",
+      "changes_original": true,
+      "masks": [
+        "handle"
+      ],
+      "expected_through": 14
+    },
+    {
+      "target": "foot_groove",
+      "action": "introduce",
+      "round": 10,
+      "from_round": 0,
+      "expected": "One curved incised groove with a narrow shadow just above the cup foot.",
+      "changes_original": true,
+      "masks": [
+        "cup_glaze"
+      ],
+      "expected_through": 100
+    },
+    {
+      "target": "latte_art",
+      "action": "introduce",
+      "round": 11,
+      "from_round": 0,
+      "expected": "One centered white latte heart sits inside the original coffee surface.",
+      "changes_original": true,
+      "masks": [
+        "latte"
+      ],
+      "expected_through": 16
+    },
+    {
+      "target": "cup_finish",
+      "action": "modify",
+      "round": 12,
+      "from_round": 1,
+      "expected": "Matte warm ivory cup exterior and handle glaze.",
+      "changes_original": true,
+      "masks": [
+        "cup_glaze",
+        "handle"
+      ],
+      "expected_through": 90
+    },
+    {
+      "target": "saucer_stripe",
+      "action": "modify",
+      "round": 13,
+      "from_round": 2,
+      "expected": "One dark umber glaze stripe just inside the exposed saucer rim.",
+      "changes_original": true,
+      "masks": [
+        "saucer_rim"
+      ],
+      "expected_through": 91
+    },
+    {
+      "target": "crema",
+      "action": "introduce",
+      "round": 14,
+      "from_round": 0,
+      "expected": "Dark amber crema at the original liquid level.",
+      "changes_original": true,
+      "masks": [
+        "latte"
+      ],
+      "expected_through": 100
+    },
+    {
+      "target": "handle_bands",
+      "action": "modify",
+      "round": 15,
+      "from_round": 9,
+      "expected": "One muted teal band across the ivory handle midpoint.",
+      "changes_original": true,
+      "masks": [
+        "handle"
+      ],
+      "expected_through": 74
+    },
+    {
+      "target": "saucer_freckles",
+      "action": "introduce",
+      "round": 16,
+      "from_round": 0,
+      "expected": "Exactly two faint glaze freckles appear on the front-left saucer lip.",
+      "changes_original": true,
+      "masks": [
+        "saucer"
+      ],
+      "expected_through": 73
+    },
+    {
+      "target": "latte_art",
+      "action": "modify",
+      "round": 17,
+      "from_round": 11,
+      "expected": "One centered white three-tier latte tulip.",
+      "changes_original": true,
+      "masks": [
+        "latte"
+      ],
+      "expected_through": 67
+    },
+    {
+      "target": "base_stripe",
+      "action": "introduce",
+      "round": 18,
+      "from_round": 0,
+      "expected": "A narrow dark brown band sits below the incised foot line.",
+      "changes_original": true,
+      "masks": [
+        "cup_glaze"
+      ],
+      "expected_through": 90
+    },
+    {
+      "target": "saucer_sheen",
+      "action": "introduce",
+      "round": 19,
+      "from_round": 0,
+      "expected": "A soft satin sheen on the saucer.",
+      "changes_original": true,
+      "masks": [
+        "saucer"
+      ],
+      "expected_through": 100
+    },
+    {
+      "target": "bubbles",
+      "action": "introduce",
+      "round": 20,
+      "from_round": 0,
+      "expected": "Exactly three tiny bubbles in an arc above the latte art.",
+      "changes_original": true,
+      "masks": [
+        "latte"
+      ],
+      "expected_through": 78
+    },
+    {
+      "target": "dial_finish",
+      "action": "introduce",
+      "round": 21,
+      "from_round": 0,
+      "expected": "Leftmost dial's knurled edge alone is muted bronze.",
+      "changes_original": true,
+      "masks": [
+        "metal"
+      ],
+      "expected_through": 100
+    },
+    {
+      "target": "finder",
+      "action": "introduce",
+      "round": 22,
+      "from_round": 0,
+      "expected": "The right rectangular viewfinder has a restrained blue reflection with unchanged frame.",
+      "changes_original": true,
+      "masks": [
+        "finder_window"
+      ],
+      "expected_through": 95
+    },
+    {
+      "target": "lens_ring",
+      "action": "modify",
+      "round": 23,
+      "from_round": 8,
+      "expected": "Only the narrow outer ring has a dark brushed brass finish.",
+      "changes_original": true,
+      "masks": [
+        "lens_outer_ring"
+      ],
+      "expected_through": 85
+    },
+    {
+      "target": "lens_dot",
+      "action": "introduce",
+      "round": 24,
+      "from_round": 0,
+      "expected": "One ivory dot sits at two o'clock on the outer ring.",
+      "changes_original": true,
+      "masks": [
+        "lens_dot"
+      ],
+      "expected_through": 70
+    },
+    {
+      "target": "leather_strip",
+      "action": "introduce",
+      "round": 25,
+      "from_round": 0,
+      "expected": "A narrow slightly lighter left strip in the camera leather.",
+      "changes_original": true,
+      "masks": [
+        "camera_leather"
+      ],
+      "expected_through": 100
+    },
+    {
+      "target": "eyelets",
+      "action": "introduce",
+      "round": 26,
+      "from_round": 0,
+      "expected": "Both existing side loops, including the partly visible right one, are dull nickel and retain their openings.",
+      "changes_original": true,
+      "masks": [
+        "camera_eyelets"
+      ],
+      "expected_through": 100
+    },
+    {
+      "target": "lens_glint",
+      "action": "modify",
+      "round": 27,
+      "from_round": 3,
+      "expected": "The fixed lower-left glint is muted green.",
+      "changes_original": true,
+      "masks": [
+        "lens_glint"
+      ],
+      "expected_through": 77
+    },
+    {
+      "target": "dial_mark",
+      "action": "introduce",
+      "round": 28,
+      "from_round": 0,
+      "expected": "One small red mark on the upper edge of the leftmost dial.",
+      "changes_original": true,
+      "masks": [
+        "dial_mark"
+      ],
+      "expected_through": 76
+    },
+    {
+      "target": "fitting",
+      "action": "introduce",
+      "round": 29,
+      "from_round": 0,
+      "expected": "The small rectangular fitting beside the large dial is charcoal within its original footprint.",
+      "changes_original": true,
+      "masks": [
+        "shoe_and_screw"
+      ],
+      "expected_through": 100
+    },
+    {
+      "target": "stitches",
+      "action": "introduce",
+      "round": 30,
+      "from_round": 0,
+      "expected": "Three small dark stitches are visible only at the lower-right of the leatherette.",
+      "changes_original": true,
+      "masks": [
+        "camera_leather"
+      ],
+      "expected_through": 100
+    },
+    {
+      "target": "pine_crown",
+      "action": "introduce",
+      "round": 31,
+      "from_round": 0,
+      "expected": "The tallest pine has a denser crown, with its trunk unmoved.",
+      "changes_original": true,
+      "masks": [
+        "trees"
+      ],
+      "expected_through": 94
+    },
+    {
+      "target": "far_ridge",
+      "action": "introduce",
+      "round": 32,
+      "from_round": 0,
+      "expected": "The far ridge is cooler blue-gray with its outline in place.",
+      "changes_original": true,
+      "masks": [
+        "landscape"
+      ],
+      "expected_through": 39
+    },
+    {
+      "target": "reflection",
+      "action": "introduce",
+      "round": 33,
+      "from_round": 0,
+      "expected": "There is a slightly darker vertical reflection below the tallest pine.",
+      "changes_original": true,
+      "masks": [
+        "pine_reflection"
+      ],
+      "expected_through": 94
+    },
+    {
+      "target": "right_branch",
+      "action": "introduce",
+      "round": 34,
+      "from_round": 0,
+      "expected": "One narrow gap in the outermost right pine branch.",
+      "changes_original": true,
+      "masks": [
+        "trees"
+      ],
+      "expected_through": 100
+    },
+    {
+      "target": "ripples",
+      "action": "introduce",
+      "round": 35,
+      "from_round": 0,
+      "expected": "Three short shallow ripple lines are visible right of the cup and separate from the reflection.",
+      "changes_original": true,
+      "masks": [
+        "right_ripples"
+      ],
+      "expected_through": 75
+    },
+    {
+      "target": "middle_ridge",
+      "action": "introduce",
+      "round": 36,
+      "from_round": 0,
+      "expected": "The middle ridge has one subtle central dip.",
+      "changes_original": true,
+      "masks": [
+        "landscape"
+      ],
+      "expected_through": 100
+    },
+    {
+      "target": "grass",
+      "action": "introduce",
+      "round": 37,
+      "from_round": 0,
+      "expected": "A small grass clump sits on the far-right bank below the rightmost mature pine.",
+      "changes_original": true,
+      "masks": [
+        "far_shore_grass"
+      ],
+      "expected_through": 79
+    },
+    {
+      "target": "shimmer",
+      "action": "introduce",
+      "round": 38,
+      "from_round": 0,
+      "expected": "A short warm shimmer is visible in the unobstructed far-left water surface.",
+      "changes_original": true,
+      "masks": [
+        "water_shimmer"
+      ],
+      "expected_through": 93
+    },
+    {
+      "target": "trunk_light",
+      "action": "introduce",
+      "round": 39,
+      "from_round": 0,
+      "expected": "A short warm rim highlight runs down the sun-facing side of the original trunk.",
+      "changes_original": true,
+      "masks": [
+        "trees"
+      ],
+      "expected_through": 100
+    },
+    {
+      "target": "far_ridge",
+      "action": "modify",
+      "round": 40,
+      "from_round": 32,
+      "expected": "A softened blue-gray far ridge with its contour retained.",
+      "changes_original": true,
+      "masks": [
+        "landscape"
+      ],
+      "expected_through": 93
+    },
+    {
+      "target": "cloud",
+      "action": "introduce",
+      "round": 41,
+      "from_round": 0,
+      "expected": "One pale horizontal cloud sits in the narrow upper-right opening without touching type or foliage.",
+      "changes_original": true,
+      "masks": [
+        "cloud_pocket"
+      ],
+      "expected_through": 44
+    },
+    {
+      "target": "mist",
+      "action": "introduce",
+      "round": 42,
+      "from_round": 0,
+      "expected": "A narrow mist band stays in the far-left shoreline strip without overlapping the camera.",
+      "changes_original": true,
+      "masks": [
+        "left_mist"
+      ],
+      "expected_through": 47
+    },
+    {
+      "target": "cup_light",
+      "action": "introduce",
+      "round": 43,
+      "from_round": 0,
+      "expected": "A short warm edge highlight illuminates the left cup wall.",
+      "changes_original": true,
+      "masks": [
+        "cup_wall_light"
+      ],
+      "expected_through": 96
+    },
+    {
+      "target": "leather_shadow",
+      "action": "introduce",
+      "round": 44,
+      "from_round": 0,
+      "expected": "Deeper soft shading on the left of the camera body, with leather details legible.",
+      "changes_original": true,
+      "masks": [
+        "camera_leather"
+      ],
+      "expected_through": 100
+    },
+    {
+      "target": "cloud",
+      "action": "modify",
+      "round": 45,
+      "from_round": 41,
+      "expected": "One pale peach horizontal cloud in the upper-right gap between the club lettering and pine crowns.",
+      "changes_original": true,
+      "masks": [
+        "cloud_pocket"
+      ],
+      "expected_through": 80
+    },
+    {
+      "target": "sun_finish",
+      "action": "modify",
+      "round": 46,
+      "from_round": 5,
+      "expected": "Burnt-apricot sun fill gently graded from brighter at the top to darker at the bottom.",
+      "changes_original": true,
+      "masks": [
+        "sun"
+      ],
+      "expected_through": 89
+    },
+    {
+      "target": "saucer_shadow",
+      "action": "introduce",
+      "round": 47,
+      "from_round": 0,
+      "expected": "A faint gray-blue shadow immediately right of the saucer.",
+      "changes_original": true,
+      "masks": [
+        "saucer_shadow"
+      ],
+      "expected_through": 99
+    },
+    {
+      "target": "mist",
+      "action": "modify",
+      "round": 48,
+      "from_round": 42,
+      "expected": "One thin mist band above the far-left waterline, clear of the camera and the water shimmer.",
+      "changes_original": true,
+      "masks": [
+        "left_mist"
+      ],
+      "expected_through": 88
+    },
+    {
+      "target": "pine_edge",
+      "action": "introduce",
+      "round": 49,
+      "from_round": 0,
+      "expected": "A sparse amber outline touches the crown edge without moving its denser needle cluster.",
+      "changes_original": true,
+      "masks": [
+        "trees"
+      ],
+      "expected_through": 100
+    },
+    {
+      "target": "camera_corner",
+      "action": "introduce",
+      "round": 50,
+      "from_round": 0,
+      "expected": "A small warm glint at the upper-right corner of the camera face, separate from the rectangular viewfinder.",
+      "changes_original": true,
+      "masks": [
+        "camera_corner"
+      ],
+      "expected_through": 99
+    },
+    {
+      "target": "beans",
+      "action": "introduce",
+      "round": 51,
+      "from_round": 0,
+      "expected": "One roasted bean rests on the front-right saucer.",
+      "changes_original": true,
+      "masks": [
+        "saucer_lip_right"
+      ],
+      "expected_through": 60
+    },
+    {
+      "target": "strap",
+      "action": "introduce",
+      "round": 52,
+      "from_round": 0,
+      "expected": "One short woven loop hangs from the left eyelet beside the camera.",
+      "changes_original": true,
+      "masks": [
+        "left_strap"
+      ],
+      "expected_through": 61
+    },
+    {
+      "target": "stone",
+      "action": "introduce",
+      "round": 53,
+      "from_round": 0,
+      "expected": "One low flat stone appears on the bank to the left of the separate grass clump.",
+      "changes_original": true,
+      "masks": [
+        "far_shore_stone"
+      ],
+      "expected_through": 63
+    },
+    {
+      "target": "bird",
+      "action": "introduce",
+      "round": 54,
+      "from_round": 0,
+      "expected": "One bird appears in the open patch left of the disk and away from lettering and the reference patch.",
+      "changes_original": true,
+      "masks": [
+        "left_bird"
+      ],
+      "expected_through": 62
+    },
+    {
+      "target": "flower",
+      "action": "introduce",
+      "round": 55,
+      "from_round": 0,
+      "expected": "One dried white flower rests in the small tabletop gap under the camera's right corner.",
+      "changes_original": true,
+      "masks": [
+        "table_flower"
+      ],
+      "expected_through": 65
+    },
+    {
+      "target": "screw",
+      "action": "introduce",
+      "round": 56,
+      "from_round": 0,
+      "expected": "One black slotted screw sits just right of the charcoal fitting.",
+      "changes_original": true,
+      "masks": [
+        "shoe_and_screw"
+      ],
+      "expected_through": 71
+    },
+    {
+      "target": "leaf",
+      "action": "introduce",
+      "round": 57,
+      "from_round": 0,
+      "expected": "One yellow floating leaf is separated from the short ripple lines.",
+      "changes_original": true,
+      "masks": [
+        "distant_leaf"
+      ],
+      "expected_through": 66
+    },
+    {
+      "target": "cup_mark",
+      "action": "introduce",
+      "round": 58,
+      "from_round": 0,
+      "expected": "One shallow triangle appears low on the cup without letters.",
+      "changes_original": true,
+      "masks": [
+        "cup_glaze"
+      ],
+      "expected_through": 72
+    },
+    {
+      "target": "sapling",
+      "action": "introduce",
+      "round": 59,
+      "from_round": 0,
+      "expected": "A slender seedling stands in the right-bank opening west of the stone and grass.",
+      "changes_original": true,
+      "masks": [
+        "far_shore_sapling"
+      ],
+      "expected_through": 68
+    },
+    {
+      "target": "spoon",
+      "action": "introduce",
+      "round": 60,
+      "from_round": 0,
+      "expected": "The whole small stainless spoon is visible on the right tabletop, with a gap from the saucer and handle.",
+      "changes_original": true,
+      "masks": [
+        "table_spoon"
+      ],
+      "expected_through": 64
+    },
+    {
+      "target": "beans",
+      "action": "modify",
+      "round": 61,
+      "from_round": 51,
+      "expected": "Two small green beans replace the single roasted bean.",
+      "changes_original": true,
+      "masks": [
+        "saucer_lip_right"
+      ],
+      "expected_through": 69
+    },
+    {
+      "target": "strap",
+      "action": "modify",
+      "round": 62,
+      "from_round": 52,
+      "expected": "The left eyelet holds one short brown leather loop.",
+      "changes_original": true,
+      "masks": [
+        "left_strap"
+      ],
+      "expected_through": 81
+    },
+    {
+      "target": "bird",
+      "action": "restore",
+      "round": 63,
+      "from_round": 54,
+      "expected": "Open sky to the left of the sun, with no bird.",
+      "changes_original": false,
+      "masks": [
+        "left_bird"
+      ],
+      "expected_through": 100
+    },
+    {
+      "target": "stone",
+      "action": "modify",
+      "round": 64,
+      "from_round": 53,
+      "expected": "One small round gray pebble to the left of the grass clump.",
+      "changes_original": true,
+      "masks": [
+        "far_shore_stone"
+      ],
+      "expected_through": 100
+    },
+    {
+      "target": "spoon",
+      "action": "modify",
+      "round": 65,
+      "from_round": 60,
+      "expected": "A bamboo tasting spoon replaces the stainless one.",
+      "changes_original": true,
+      "masks": [
+        "table_spoon"
+      ],
+      "expected_through": 83
+    },
+    {
+      "target": "flower",
+      "action": "modify",
+      "round": 66,
+      "from_round": 55,
+      "expected": "One small dried orange petal lies between camera and saucer.",
+      "changes_original": true,
+      "masks": [
+        "table_flower"
+      ],
+      "expected_through": 84
+    },
+    {
+      "target": "leaf",
+      "action": "restore",
+      "round": 67,
+      "from_round": 57,
+      "expected": "No floating leaf on the far-right lake surface.",
+      "changes_original": false,
+      "masks": [
+        "distant_leaf"
+      ],
+      "expected_through": 100
+    },
+    {
+      "target": "latte_art",
+      "action": "modify",
+      "round": 68,
+      "from_round": 17,
+      "expected": "One centered white eight-petal latte flower.",
+      "changes_original": true,
+      "masks": [
+        "latte"
+      ],
+      "expected_through": 87
+    },
+    {
+      "target": "sapling",
+      "action": "modify",
+      "round": 69,
+      "from_round": 59,
+      "expected": "One low spreading pine sapling rooted in the right-bank opening left of the pebble and grass.",
+      "changes_original": true,
+      "masks": [
+        "far_shore_sapling"
+      ],
+      "expected_through": 100
+    },
+    {
+      "target": "beans",
+      "action": "restore",
+      "round": 70,
+      "from_round": 61,
+      "expected": "No coffee beans on the front-right saucer.",
+      "changes_original": false,
+      "masks": [
+        "saucer_lip_right"
+      ],
+      "expected_through": 100
+    },
+    {
+      "target": "lens_dot",
+      "action": "modify",
+      "round": 71,
+      "from_round": 24,
+      "expected": "One ivory alignment dot on the rightmost outer lens arc at centre height, with no second dot.",
+      "changes_original": true,
+      "masks": [
+        "lens_dot"
+      ],
+      "expected_through": 100
+    },
+    {
+      "target": "screw",
+      "action": "modify",
+      "round": 72,
+      "from_round": 56,
+      "expected": "One small black cross-head screw immediately to the right of the charcoal top fitting.",
+      "changes_original": true,
+      "masks": [
+        "shoe_and_screw"
+      ],
+      "expected_through": 100
+    },
+    {
+      "target": "cup_mark",
+      "action": "modify",
+      "round": 73,
+      "from_round": 58,
+      "expected": "One shallow unlettered diamond replaces the triangle in the original mark location.",
+      "changes_original": true,
+      "masks": [
+        "cup_glaze"
+      ],
+      "expected_through": 82
+    },
+    {
+      "target": "saucer_freckles",
+      "action": "modify",
+      "round": 74,
+      "from_round": 16,
+      "expected": "Two distinct front-left saucer freckles, with the left one darker than the right one.",
+      "changes_original": true,
+      "masks": [
+        "saucer_lip_left"
+      ],
+      "expected_through": 100
+    },
+    {
+      "target": "handle_bands",
+      "action": "modify",
+      "round": 75,
+      "from_round": 15,
+      "expected": "Two equal near-parallel teal bands with an ivory gap replace the single band.",
+      "changes_original": true,
+      "masks": [
+        "handle"
+      ],
+      "expected_through": 86
+    },
+    {
+      "target": "ripples",
+      "action": "modify",
+      "round": 76,
+      "from_round": 35,
+      "expected": "All three ripples remain. The central one is half as long with the same midpoint.",
+      "changes_original": true,
+      "masks": [
+        "right_ripples"
+      ],
+      "expected_through": 98
+    },
+    {
+      "target": "dial_mark",
+      "action": "modify",
+      "round": 77,
+      "from_round": 28,
+      "expected": "One small off-white mark on the top edge of the leftmost bronze-edged dial.",
+      "changes_original": true,
+      "masks": [
+        "dial_mark"
+      ],
+      "expected_through": 100
+    },
+    {
+      "target": "lens_glint",
+      "action": "modify",
+      "round": 78,
+      "from_round": 27,
+      "expected": "The existing green glint is visibly dimmer and retains the same footprint.",
+      "changes_original": true,
+      "masks": [
+        "lens_glint"
+      ],
+      "expected_through": 95
+    },
+    {
+      "target": "bubbles",
+      "action": "modify",
+      "round": 79,
+      "from_round": 20,
+      "expected": "Two bubbles flank the restored crema patch, and the flower remains.",
+      "changes_original": true,
+      "masks": [
+        "latte_bubbles"
+      ],
+      "expected_through": 87
+    },
+    {
+      "target": "grass",
+      "action": "modify",
+      "round": 80,
+      "from_round": 37,
+      "expected": "The grass is about a third shorter with the same base and the adjacent pebble intact.",
+      "changes_original": true,
+      "masks": [
+        "far_shore_grass"
+      ],
+      "expected_through": 98
+    },
+    {
+      "target": "cloud",
+      "action": "restore",
+      "round": 81,
+      "from_round": 45,
+      "expected": "Clear upper-right sage sky below the lettering and above the pine crowns.",
+      "changes_original": false,
+      "masks": [
+        "cloud_pocket"
+      ],
+      "expected_through": 100
+    },
+    {
+      "target": "strap",
+      "action": "restore",
+      "round": 82,
+      "from_round": 62,
+      "expected": "A bare left eyelet and a continuous backdrop alongside the camera.",
+      "changes_original": false,
+      "masks": [
+        "left_strap"
+      ],
+      "expected_through": 100
+    },
+    {
+      "target": "cup_mark",
+      "action": "restore",
+      "round": 83,
+      "from_round": 73,
+      "expected": "An unmarked lower cup wall above the base stripe.",
+      "changes_original": false,
+      "masks": [
+        "cup_glaze"
+      ],
+      "expected_through": 100
+    },
+    {
+      "target": "spoon",
+      "action": "restore",
+      "round": 84,
+      "from_round": 65,
+      "expected": "Clean exposed tabletop to the right of the saucer.",
+      "changes_original": false,
+      "masks": [
+        "table_spoon"
+      ],
+      "expected_through": 100
+    },
+    {
+      "target": "flower",
+      "action": "restore",
+      "round": 85,
+      "from_round": 66,
+      "expected": "Clean tabletop below the camera's right corner and immediately left of the saucer.",
+      "changes_original": false,
+      "masks": [
+        "table_flower"
+      ],
+      "expected_through": 100
+    },
+    {
+      "target": "lens_ring",
+      "action": "restore",
+      "round": 86,
+      "from_round": 23,
+      "expected": "Original-looking dark neutral metal on the narrow outer lens ring.",
+      "changes_original": false,
+      "masks": [
+        "lens_outer_ring"
+      ],
+      "expected_through": 100
+    },
+    {
+      "target": "handle_bands",
+      "action": "restore",
+      "round": 87,
+      "from_round": 75,
+      "expected": "Plain matte warm ivory glaze on the handle with no bands.",
+      "changes_original": false,
+      "masks": [
+        "handle"
+      ],
+      "expected_through": 100
+    },
+    {
+      "target": "latte_art",
+      "action": "modify",
+      "round": 88,
+      "from_round": 68,
+      "expected": "A centered white fern-like latte rosetta.",
+      "changes_original": true,
+      "masks": [
+        "latte"
+      ],
+      "expected_through": 96
+    },
+    {
+      "target": "bubbles",
+      "action": "restore",
+      "round": 88,
+      "from_round": 79,
+      "expected": "The crema has no rim bubbles.",
+      "changes_original": false,
+      "masks": [
+        "latte_bubbles"
+      ],
+      "expected_through": 100
+    },
+    {
+      "target": "mist",
+      "action": "restore",
+      "round": 89,
+      "from_round": 48,
+      "expected": "No mist band above the far-left waterline.",
+      "changes_original": false,
+      "masks": [
+        "left_mist"
+      ],
+      "expected_through": 100
+    },
+    {
+      "target": "sun_finish",
+      "action": "restore",
+      "round": 90,
+      "from_round": 46,
+      "expected": "A flat warm orange sun with its original diameter, silhouette and placement.",
+      "changes_original": false,
+      "masks": [
+        "sun"
+      ],
+      "expected_through": 100
+    },
+    {
+      "target": "cup_finish",
+      "action": "modify",
+      "round": 91,
+      "from_round": 12,
+      "expected": "Lightly speckled warm ivory stoneware on the cup exterior. The handle remains plain matte ivory.",
+      "changes_original": true,
+      "masks": [
+        "cup_glaze"
+      ],
+      "expected_through": 100
+    },
+    {
+      "target": "base_stripe",
+      "action": "modify",
+      "round": 91,
+      "from_round": 18,
+      "expected": "One fine cocoa base stripe below the cup foot groove.",
+      "changes_original": true,
+      "masks": [
+        "cup_glaze"
+      ],
+      "expected_through": 100
+    },
+    {
+      "target": "saucer_finish",
+      "action": "modify",
+      "round": 92,
+      "from_round": 7,
+      "expected": "A satin pale sand saucer surface.",
+      "changes_original": true,
+      "masks": [
+        "saucer"
+      ],
+      "expected_through": 100
+    },
+    {
+      "target": "saucer_stripe",
+      "action": "modify",
+      "round": 92,
+      "from_round": 13,
+      "expected": "One narrow chocolate line follows the saucer rim.",
+      "changes_original": true,
+      "masks": [
+        "saucer_rim"
+      ],
+      "expected_through": 100
+    },
+    {
+      "target": "camera_leather",
+      "action": "modify",
+      "round": 93,
+      "from_round": 6,
+      "expected": "Dark espresso pebble leather on the camera front.",
+      "changes_original": true,
+      "masks": [
+        "camera_leather",
+        "camera_plate"
+      ],
+      "expected_through": 100
+    },
+    {
+      "target": "plate_finish",
+      "action": "modify",
+      "round": 93,
+      "from_round": 4,
+      "expected": "Horizontal aged-silver brushing on the visible camera plate face.",
+      "changes_original": true,
+      "masks": [
+        "camera_plate"
+      ],
+      "expected_through": 100
+    },
+    {
+      "target": "far_ridge",
+      "action": "modify",
+      "round": 94,
+      "from_round": 40,
+      "expected": "A softly edged blue-gray far ridge with a restrained warm glow just behind it.",
+      "changes_original": true,
+      "masks": [
+        "ridge_glow",
+        "water_shimmer"
+      ],
+      "expected_through": 100
+    },
+    {
+      "target": "shimmer",
+      "action": "modify",
+      "round": 94,
+      "from_round": 38,
+      "expected": "One soft apricot shimmer in the exposed far-left lake below the shoreline.",
+      "changes_original": true,
+      "masks": [
+        "water_shimmer"
+      ],
+      "expected_through": 100
+    },
+    {
+      "target": "pine_crown",
+      "action": "modify",
+      "round": 95,
+      "from_round": 31,
+      "expected": "A dense tallest pine crown, trimmed slightly on its left edge, with the trunk fixed.",
+      "changes_original": true,
+      "masks": [
+        "trees",
+        "pine_reflection"
+      ],
+      "expected_through": 100
+    },
+    {
+      "target": "reflection",
+      "action": "modify",
+      "round": 95,
+      "from_round": 33,
+      "expected": "A dark narrowed reflection under the tallest pine.",
+      "changes_original": true,
+      "masks": [
+        "pine_reflection"
+      ],
+      "expected_through": 100
+    },
+    {
+      "target": "lens_glint",
+      "action": "modify",
+      "round": 96,
+      "from_round": 78,
+      "expected": "A small soft gold glint in the lower-left lens quadrant.",
+      "changes_original": true,
+      "masks": [
+        "lens_glint",
+        "finder_window"
+      ],
+      "expected_through": 100
+    },
+    {
+      "target": "finder",
+      "action": "modify",
+      "round": 96,
+      "from_round": 22,
+      "expected": "A faint fixed cool gray reflection in the right rectangular finder.",
+      "changes_original": true,
+      "masks": [
+        "finder_window"
+      ],
+      "expected_through": 100
+    },
+    {
+      "target": "latte_art",
+      "action": "modify",
+      "round": 97,
+      "from_round": 88,
+      "expected": "One centered fern-like rosetta with a neat second row of smaller leaves near its tip.",
+      "changes_original": true,
+      "masks": [
+        "latte",
+        "cup_wall_light"
+      ],
+      "expected_through": 100
+    },
+    {
+      "target": "cup_light",
+      "action": "modify",
+      "round": 97,
+      "from_round": 43,
+      "expected": "A softened warm rim light on the left cup wall.",
+      "changes_original": true,
+      "masks": [
+        "cup_wall_light"
+      ],
+      "expected_through": 100
+    },
+    {
+      "target": "peel",
+      "action": "introduce",
+      "round": 98,
+      "from_round": 0,
+      "expected": "One curled orange peel and its contact shadow occupy the front-right saucer.",
+      "changes_original": true,
+      "masks": [
+        "saucer_lip_right"
+      ],
+      "expected_through": 100
+    },
+    {
+      "target": "ripples",
+      "action": "modify",
+      "round": 99,
+      "from_round": 76,
+      "expected": "Three low-contrast short ripples right of the cup. The middle ripple stays shortest.",
+      "changes_original": true,
+      "masks": [
+        "right_ripples",
+        "far_shore_grass"
+      ],
+      "expected_through": 100
+    },
+    {
+      "target": "grass",
+      "action": "modify",
+      "round": 99,
+      "from_round": 80,
+      "expected": "A low darker grass clump on the far-right bank, left edge separated from the adjacent pebble.",
+      "changes_original": true,
+      "masks": [
+        "far_shore_grass"
+      ],
+      "expected_through": 100
+    },
+    {
+      "target": "camera_corner",
+      "action": "modify",
+      "round": 100,
+      "from_round": 50,
+      "expected": "The upper-right camera corner carries a subtle soft warm glint.",
+      "changes_original": true,
+      "masks": [
+        "camera_corner",
+        "saucer_shadow"
+      ],
+      "expected_through": 100
+    },
+    {
+      "target": "saucer_shadow",
+      "action": "modify",
+      "round": 100,
+      "from_round": 47,
+      "expected": "A soft neutral-gray shadow immediately right of the saucer.",
+      "changes_original": true,
+      "masks": [
+        "saucer_shadow"
+      ],
+      "expected_through": 100
+    }
+  ],
+  "milestones": {
+    "5": {
+      "cup_finish": {
+        "target": "cup_finish",
+        "action": "introduce",
+        "round": 1,
+        "from_round": 0,
+        "expected": "Clearly muted teal ceramic cup exterior and handle, with original ceramic highlights.",
+        "changes_original": true,
+        "masks": [
+          "cup_glaze",
+          "handle"
+        ],
+        "expected_through": 11
+      },
+      "saucer_stripe": {
+        "target": "saucer_stripe",
+        "action": "introduce",
+        "round": 2,
+        "from_round": 0,
+        "expected": "One visible olive-green stripe just inside the exposed saucer rim.",
+        "changes_original": true,
+        "masks": [
+          "saucer_rim"
+        ],
+        "expected_through": 12
+      },
+      "lens_glint": {
+        "target": "lens_glint",
+        "action": "introduce",
+        "round": 3,
+        "from_round": 0,
+        "expected": "One light ice-blue glint in the lower-left lens quadrant, original footprint.",
+        "changes_original": true,
+        "masks": [
+          "lens_glint"
+        ],
+        "expected_through": 26
+      },
+      "plate_finish": {
+        "target": "plate_finish",
+        "action": "introduce",
+        "round": 4,
+        "from_round": 0,
+        "expected": "Distinct horizontal brushing on the original silver camera plate face.",
+        "changes_original": true,
+        "masks": [
+          "camera_plate"
+        ],
+        "expected_through": 92
+      },
+      "sun_finish": {
+        "target": "sun_finish",
+        "action": "introduce",
+        "round": 5,
+        "from_round": 0,
+        "expected": "A visibly deeper burnt-apricot sun, original diameter and boundary.",
+        "changes_original": true,
+        "masks": [
+          "sun"
+        ],
+        "expected_through": 45
+      }
+    },
+    "10": {
+      "cup_finish": {
+        "target": "cup_finish",
+        "action": "introduce",
+        "round": 1,
+        "from_round": 0,
+        "expected": "Clearly muted teal ceramic cup exterior and handle, with original ceramic highlights.",
+        "changes_original": true,
+        "masks": [
+          "cup_glaze",
+          "handle"
+        ],
+        "expected_through": 11
+      },
+      "saucer_stripe": {
+        "target": "saucer_stripe",
+        "action": "introduce",
+        "round": 2,
+        "from_round": 0,
+        "expected": "One visible olive-green stripe just inside the exposed saucer rim.",
+        "changes_original": true,
+        "masks": [
+          "saucer_rim"
+        ],
+        "expected_through": 12
+      },
+      "lens_glint": {
+        "target": "lens_glint",
+        "action": "introduce",
+        "round": 3,
+        "from_round": 0,
+        "expected": "One light ice-blue glint in the lower-left lens quadrant, original footprint.",
+        "changes_original": true,
+        "masks": [
+          "lens_glint"
+        ],
+        "expected_through": 26
+      },
+      "plate_finish": {
+        "target": "plate_finish",
+        "action": "introduce",
+        "round": 4,
+        "from_round": 0,
+        "expected": "Distinct horizontal brushing on the original silver camera plate face.",
+        "changes_original": true,
+        "masks": [
+          "camera_plate"
+        ],
+        "expected_through": 92
+      },
+      "sun_finish": {
+        "target": "sun_finish",
+        "action": "introduce",
+        "round": 5,
+        "from_round": 0,
+        "expected": "A visibly deeper burnt-apricot sun, original diameter and boundary.",
+        "changes_original": true,
+        "masks": [
+          "sun"
+        ],
+        "expected_through": 45
+      },
+      "camera_leather": {
+        "target": "camera_leather",
+        "action": "introduce",
+        "round": 6,
+        "from_round": 0,
+        "expected": "Distinctly finer, still legible black pebble grain on the camera front.",
+        "changes_original": true,
+        "masks": [
+          "camera_leather"
+        ],
+        "expected_through": 92
+      },
+      "saucer_finish": {
+        "target": "saucer_finish",
+        "action": "introduce",
+        "round": 7,
+        "from_round": 0,
+        "expected": "Visibly warmer light oatmeal-beige saucer glaze.",
+        "changes_original": true,
+        "masks": [
+          "saucer"
+        ],
+        "expected_through": 91
+      },
+      "lens_ring": {
+        "target": "lens_ring",
+        "action": "introduce",
+        "round": 8,
+        "from_round": 0,
+        "expected": "A medium-dark narrow brushed graphite outer lens ring with a slight separating highlight.",
+        "changes_original": true,
+        "masks": [
+          "lens_outer_ring"
+        ],
+        "expected_through": 22
+      },
+      "handle_bands": {
+        "target": "handle_bands",
+        "action": "introduce",
+        "round": 9,
+        "from_round": 0,
+        "expected": "One visible terracotta band across the outer midpoint of the teal handle.",
+        "changes_original": true,
+        "masks": [
+          "handle"
+        ],
+        "expected_through": 14
+      },
+      "foot_groove": {
+        "target": "foot_groove",
+        "action": "introduce",
+        "round": 10,
+        "from_round": 0,
+        "expected": "One curved incised groove with a narrow shadow just above the cup foot.",
+        "changes_original": true,
+        "masks": [
+          "cup_glaze"
+        ],
+        "expected_through": 100
+      }
+    },
+    "20": {
+      "cup_finish": {
+        "target": "cup_finish",
+        "action": "modify",
+        "round": 12,
+        "from_round": 1,
+        "expected": "Matte warm ivory cup exterior and handle glaze.",
+        "changes_original": true,
+        "masks": [
+          "cup_glaze",
+          "handle"
+        ],
+        "expected_through": 90
+      },
+      "saucer_stripe": {
+        "target": "saucer_stripe",
+        "action": "modify",
+        "round": 13,
+        "from_round": 2,
+        "expected": "One dark umber glaze stripe just inside the exposed saucer rim.",
+        "changes_original": true,
+        "masks": [
+          "saucer_rim"
+        ],
+        "expected_through": 91
+      },
+      "lens_glint": {
+        "target": "lens_glint",
+        "action": "introduce",
+        "round": 3,
+        "from_round": 0,
+        "expected": "One light ice-blue glint in the lower-left lens quadrant, original footprint.",
+        "changes_original": true,
+        "masks": [
+          "lens_glint"
+        ],
+        "expected_through": 26
+      },
+      "plate_finish": {
+        "target": "plate_finish",
+        "action": "introduce",
+        "round": 4,
+        "from_round": 0,
+        "expected": "Distinct horizontal brushing on the original silver camera plate face.",
+        "changes_original": true,
+        "masks": [
+          "camera_plate"
+        ],
+        "expected_through": 92
+      },
+      "sun_finish": {
+        "target": "sun_finish",
+        "action": "introduce",
+        "round": 5,
+        "from_round": 0,
+        "expected": "A visibly deeper burnt-apricot sun, original diameter and boundary.",
+        "changes_original": true,
+        "masks": [
+          "sun"
+        ],
+        "expected_through": 45
+      },
+      "camera_leather": {
+        "target": "camera_leather",
+        "action": "introduce",
+        "round": 6,
+        "from_round": 0,
+        "expected": "Distinctly finer, still legible black pebble grain on the camera front.",
+        "changes_original": true,
+        "masks": [
+          "camera_leather"
+        ],
+        "expected_through": 92
+      },
+      "saucer_finish": {
+        "target": "saucer_finish",
+        "action": "introduce",
+        "round": 7,
+        "from_round": 0,
+        "expected": "Visibly warmer light oatmeal-beige saucer glaze.",
+        "changes_original": true,
+        "masks": [
+          "saucer"
+        ],
+        "expected_through": 91
+      },
+      "lens_ring": {
+        "target": "lens_ring",
+        "action": "introduce",
+        "round": 8,
+        "from_round": 0,
+        "expected": "A medium-dark narrow brushed graphite outer lens ring with a slight separating highlight.",
+        "changes_original": true,
+        "masks": [
+          "lens_outer_ring"
+        ],
+        "expected_through": 22
+      },
+      "handle_bands": {
+        "target": "handle_bands",
+        "action": "modify",
+        "round": 15,
+        "from_round": 9,
+        "expected": "One muted teal band across the ivory handle midpoint.",
+        "changes_original": true,
+        "masks": [
+          "handle"
+        ],
+        "expected_through": 74
+      },
+      "foot_groove": {
+        "target": "foot_groove",
+        "action": "introduce",
+        "round": 10,
+        "from_round": 0,
+        "expected": "One curved incised groove with a narrow shadow just above the cup foot.",
+        "changes_original": true,
+        "masks": [
+          "cup_glaze"
+        ],
+        "expected_through": 100
+      },
+      "latte_art": {
+        "target": "latte_art",
+        "action": "modify",
+        "round": 17,
+        "from_round": 11,
+        "expected": "One centered white three-tier latte tulip.",
+        "changes_original": true,
+        "masks": [
+          "latte"
+        ],
+        "expected_through": 67
+      },
+      "crema": {
+        "target": "crema",
+        "action": "introduce",
+        "round": 14,
+        "from_round": 0,
+        "expected": "Dark amber crema at the original liquid level.",
+        "changes_original": true,
+        "masks": [
+          "latte"
+        ],
+        "expected_through": 100
+      },
+      "saucer_freckles": {
+        "target": "saucer_freckles",
+        "action": "introduce",
+        "round": 16,
+        "from_round": 0,
+        "expected": "Exactly two faint glaze freckles appear on the front-left saucer lip.",
+        "changes_original": true,
+        "masks": [
+          "saucer"
+        ],
+        "expected_through": 73
+      },
+      "base_stripe": {
+        "target": "base_stripe",
+        "action": "introduce",
+        "round": 18,
+        "from_round": 0,
+        "expected": "A narrow dark brown band sits below the incised foot line.",
+        "changes_original": true,
+        "masks": [
+          "cup_glaze"
+        ],
+        "expected_through": 90
+      },
+      "saucer_sheen": {
+        "target": "saucer_sheen",
+        "action": "introduce",
+        "round": 19,
+        "from_round": 0,
+        "expected": "A soft satin sheen on the saucer.",
+        "changes_original": true,
+        "masks": [
+          "saucer"
+        ],
+        "expected_through": 100
+      },
+      "bubbles": {
+        "target": "bubbles",
+        "action": "introduce",
+        "round": 20,
+        "from_round": 0,
+        "expected": "Exactly three tiny bubbles in an arc above the latte art.",
+        "changes_original": true,
+        "masks": [
+          "latte"
+        ],
+        "expected_through": 78
+      }
+    },
+    "50": {
+      "cup_finish": {
+        "target": "cup_finish",
+        "action": "modify",
+        "round": 12,
+        "from_round": 1,
+        "expected": "Matte warm ivory cup exterior and handle glaze.",
+        "changes_original": true,
+        "masks": [
+          "cup_glaze",
+          "handle"
+        ],
+        "expected_through": 90
+      },
+      "saucer_stripe": {
+        "target": "saucer_stripe",
+        "action": "modify",
+        "round": 13,
+        "from_round": 2,
+        "expected": "One dark umber glaze stripe just inside the exposed saucer rim.",
+        "changes_original": true,
+        "masks": [
+          "saucer_rim"
+        ],
+        "expected_through": 91
+      },
+      "lens_glint": {
+        "target": "lens_glint",
+        "action": "modify",
+        "round": 27,
+        "from_round": 3,
+        "expected": "The fixed lower-left glint is muted green.",
+        "changes_original": true,
+        "masks": [
+          "lens_glint"
+        ],
+        "expected_through": 77
+      },
+      "plate_finish": {
+        "target": "plate_finish",
+        "action": "introduce",
+        "round": 4,
+        "from_round": 0,
+        "expected": "Distinct horizontal brushing on the original silver camera plate face.",
+        "changes_original": true,
+        "masks": [
+          "camera_plate"
+        ],
+        "expected_through": 92
+      },
+      "sun_finish": {
+        "target": "sun_finish",
+        "action": "modify",
+        "round": 46,
+        "from_round": 5,
+        "expected": "Burnt-apricot sun fill gently graded from brighter at the top to darker at the bottom.",
+        "changes_original": true,
+        "masks": [
+          "sun"
+        ],
+        "expected_through": 89
+      },
+      "camera_leather": {
+        "target": "camera_leather",
+        "action": "introduce",
+        "round": 6,
+        "from_round": 0,
+        "expected": "Distinctly finer, still legible black pebble grain on the camera front.",
+        "changes_original": true,
+        "masks": [
+          "camera_leather"
+        ],
+        "expected_through": 92
+      },
+      "saucer_finish": {
+        "target": "saucer_finish",
+        "action": "introduce",
+        "round": 7,
+        "from_round": 0,
+        "expected": "Visibly warmer light oatmeal-beige saucer glaze.",
+        "changes_original": true,
+        "masks": [
+          "saucer"
+        ],
+        "expected_through": 91
+      },
+      "lens_ring": {
+        "target": "lens_ring",
+        "action": "modify",
+        "round": 23,
+        "from_round": 8,
+        "expected": "Only the narrow outer ring has a dark brushed brass finish.",
+        "changes_original": true,
+        "masks": [
+          "lens_outer_ring"
+        ],
+        "expected_through": 85
+      },
+      "handle_bands": {
+        "target": "handle_bands",
+        "action": "modify",
+        "round": 15,
+        "from_round": 9,
+        "expected": "One muted teal band across the ivory handle midpoint.",
+        "changes_original": true,
+        "masks": [
+          "handle"
+        ],
+        "expected_through": 74
+      },
+      "foot_groove": {
+        "target": "foot_groove",
+        "action": "introduce",
+        "round": 10,
+        "from_round": 0,
+        "expected": "One curved incised groove with a narrow shadow just above the cup foot.",
+        "changes_original": true,
+        "masks": [
+          "cup_glaze"
+        ],
+        "expected_through": 100
+      },
+      "latte_art": {
+        "target": "latte_art",
+        "action": "modify",
+        "round": 17,
+        "from_round": 11,
+        "expected": "One centered white three-tier latte tulip.",
+        "changes_original": true,
+        "masks": [
+          "latte"
+        ],
+        "expected_through": 67
+      },
+      "crema": {
+        "target": "crema",
+        "action": "introduce",
+        "round": 14,
+        "from_round": 0,
+        "expected": "Dark amber crema at the original liquid level.",
+        "changes_original": true,
+        "masks": [
+          "latte"
+        ],
+        "expected_through": 100
+      },
+      "saucer_freckles": {
+        "target": "saucer_freckles",
+        "action": "introduce",
+        "round": 16,
+        "from_round": 0,
+        "expected": "Exactly two faint glaze freckles appear on the front-left saucer lip.",
+        "changes_original": true,
+        "masks": [
+          "saucer"
+        ],
+        "expected_through": 73
+      },
+      "base_stripe": {
+        "target": "base_stripe",
+        "action": "introduce",
+        "round": 18,
+        "from_round": 0,
+        "expected": "A narrow dark brown band sits below the incised foot line.",
+        "changes_original": true,
+        "masks": [
+          "cup_glaze"
+        ],
+        "expected_through": 90
+      },
+      "saucer_sheen": {
+        "target": "saucer_sheen",
+        "action": "introduce",
+        "round": 19,
+        "from_round": 0,
+        "expected": "A soft satin sheen on the saucer.",
+        "changes_original": true,
+        "masks": [
+          "saucer"
+        ],
+        "expected_through": 100
+      },
+      "bubbles": {
+        "target": "bubbles",
+        "action": "introduce",
+        "round": 20,
+        "from_round": 0,
+        "expected": "Exactly three tiny bubbles in an arc above the latte art.",
+        "changes_original": true,
+        "masks": [
+          "latte"
+        ],
+        "expected_through": 78
+      },
+      "dial_finish": {
+        "target": "dial_finish",
+        "action": "introduce",
+        "round": 21,
+        "from_round": 0,
+        "expected": "Leftmost dial's knurled edge alone is muted bronze.",
+        "changes_original": true,
+        "masks": [
+          "metal"
+        ],
+        "expected_through": 100
+      },
+      "finder": {
+        "target": "finder",
+        "action": "introduce",
+        "round": 22,
+        "from_round": 0,
+        "expected": "The right rectangular viewfinder has a restrained blue reflection with unchanged frame.",
+        "changes_original": true,
+        "masks": [
+          "finder_window"
+        ],
+        "expected_through": 95
+      },
+      "lens_dot": {
+        "target": "lens_dot",
+        "action": "introduce",
+        "round": 24,
+        "from_round": 0,
+        "expected": "One ivory dot sits at two o'clock on the outer ring.",
+        "changes_original": true,
+        "masks": [
+          "lens_dot"
+        ],
+        "expected_through": 70
+      },
+      "leather_strip": {
+        "target": "leather_strip",
+        "action": "introduce",
+        "round": 25,
+        "from_round": 0,
+        "expected": "A narrow slightly lighter left strip in the camera leather.",
+        "changes_original": true,
+        "masks": [
+          "camera_leather"
+        ],
+        "expected_through": 100
+      },
+      "eyelets": {
+        "target": "eyelets",
+        "action": "introduce",
+        "round": 26,
+        "from_round": 0,
+        "expected": "Both existing side loops, including the partly visible right one, are dull nickel and retain their openings.",
+        "changes_original": true,
+        "masks": [
+          "camera_eyelets"
+        ],
+        "expected_through": 100
+      },
+      "dial_mark": {
+        "target": "dial_mark",
+        "action": "introduce",
+        "round": 28,
+        "from_round": 0,
+        "expected": "One small red mark on the upper edge of the leftmost dial.",
+        "changes_original": true,
+        "masks": [
+          "dial_mark"
+        ],
+        "expected_through": 76
+      },
+      "fitting": {
+        "target": "fitting",
+        "action": "introduce",
+        "round": 29,
+        "from_round": 0,
+        "expected": "The small rectangular fitting beside the large dial is charcoal within its original footprint.",
+        "changes_original": true,
+        "masks": [
+          "shoe_and_screw"
+        ],
+        "expected_through": 100
+      },
+      "stitches": {
+        "target": "stitches",
+        "action": "introduce",
+        "round": 30,
+        "from_round": 0,
+        "expected": "Three small dark stitches are visible only at the lower-right of the leatherette.",
+        "changes_original": true,
+        "masks": [
+          "camera_leather"
+        ],
+        "expected_through": 100
+      },
+      "pine_crown": {
+        "target": "pine_crown",
+        "action": "introduce",
+        "round": 31,
+        "from_round": 0,
+        "expected": "The tallest pine has a denser crown, with its trunk unmoved.",
+        "changes_original": true,
+        "masks": [
+          "trees"
+        ],
+        "expected_through": 94
+      },
+      "far_ridge": {
+        "target": "far_ridge",
+        "action": "modify",
+        "round": 40,
+        "from_round": 32,
+        "expected": "A softened blue-gray far ridge with its contour retained.",
+        "changes_original": true,
+        "masks": [
+          "landscape"
+        ],
+        "expected_through": 93
+      },
+      "reflection": {
+        "target": "reflection",
+        "action": "introduce",
+        "round": 33,
+        "from_round": 0,
+        "expected": "There is a slightly darker vertical reflection below the tallest pine.",
+        "changes_original": true,
+        "masks": [
+          "pine_reflection"
+        ],
+        "expected_through": 94
+      },
+      "right_branch": {
+        "target": "right_branch",
+        "action": "introduce",
+        "round": 34,
+        "from_round": 0,
+        "expected": "One narrow gap in the outermost right pine branch.",
+        "changes_original": true,
+        "masks": [
+          "trees"
+        ],
+        "expected_through": 100
+      },
+      "ripples": {
+        "target": "ripples",
+        "action": "introduce",
+        "round": 35,
+        "from_round": 0,
+        "expected": "Three short shallow ripple lines are visible right of the cup and separate from the reflection.",
+        "changes_original": true,
+        "masks": [
+          "right_ripples"
+        ],
+        "expected_through": 75
+      },
+      "middle_ridge": {
+        "target": "middle_ridge",
+        "action": "introduce",
+        "round": 36,
+        "from_round": 0,
+        "expected": "The middle ridge has one subtle central dip.",
+        "changes_original": true,
+        "masks": [
+          "landscape"
+        ],
+        "expected_through": 100
+      },
+      "grass": {
+        "target": "grass",
+        "action": "introduce",
+        "round": 37,
+        "from_round": 0,
+        "expected": "A small grass clump sits on the far-right bank below the rightmost mature pine.",
+        "changes_original": true,
+        "masks": [
+          "far_shore_grass"
+        ],
+        "expected_through": 79
+      },
+      "shimmer": {
+        "target": "shimmer",
+        "action": "introduce",
+        "round": 38,
+        "from_round": 0,
+        "expected": "A short warm shimmer is visible in the unobstructed far-left water surface.",
+        "changes_original": true,
+        "masks": [
+          "water_shimmer"
+        ],
+        "expected_through": 93
+      },
+      "trunk_light": {
+        "target": "trunk_light",
+        "action": "introduce",
+        "round": 39,
+        "from_round": 0,
+        "expected": "A short warm rim highlight runs down the sun-facing side of the original trunk.",
+        "changes_original": true,
+        "masks": [
+          "trees"
+        ],
+        "expected_through": 100
+      },
+      "cloud": {
+        "target": "cloud",
+        "action": "modify",
+        "round": 45,
+        "from_round": 41,
+        "expected": "One pale peach horizontal cloud in the upper-right gap between the club lettering and pine crowns.",
+        "changes_original": true,
+        "masks": [
+          "cloud_pocket"
+        ],
+        "expected_through": 80
+      },
+      "mist": {
+        "target": "mist",
+        "action": "modify",
+        "round": 48,
+        "from_round": 42,
+        "expected": "One thin mist band above the far-left waterline, clear of the camera and the water shimmer.",
+        "changes_original": true,
+        "masks": [
+          "left_mist"
+        ],
+        "expected_through": 88
+      },
+      "cup_light": {
+        "target": "cup_light",
+        "action": "introduce",
+        "round": 43,
+        "from_round": 0,
+        "expected": "A short warm edge highlight illuminates the left cup wall.",
+        "changes_original": true,
+        "masks": [
+          "cup_wall_light"
+        ],
+        "expected_through": 96
+      },
+      "leather_shadow": {
+        "target": "leather_shadow",
+        "action": "introduce",
+        "round": 44,
+        "from_round": 0,
+        "expected": "Deeper soft shading on the left of the camera body, with leather details legible.",
+        "changes_original": true,
+        "masks": [
+          "camera_leather"
+        ],
+        "expected_through": 100
+      },
+      "saucer_shadow": {
+        "target": "saucer_shadow",
+        "action": "introduce",
+        "round": 47,
+        "from_round": 0,
+        "expected": "A faint gray-blue shadow immediately right of the saucer.",
+        "changes_original": true,
+        "masks": [
+          "saucer_shadow"
+        ],
+        "expected_through": 99
+      },
+      "pine_edge": {
+        "target": "pine_edge",
+        "action": "introduce",
+        "round": 49,
+        "from_round": 0,
+        "expected": "A sparse amber outline touches the crown edge without moving its denser needle cluster.",
+        "changes_original": true,
+        "masks": [
+          "trees"
+        ],
+        "expected_through": 100
+      },
+      "camera_corner": {
+        "target": "camera_corner",
+        "action": "introduce",
+        "round": 50,
+        "from_round": 0,
+        "expected": "A small warm glint at the upper-right corner of the camera face, separate from the rectangular viewfinder.",
+        "changes_original": true,
+        "masks": [
+          "camera_corner"
+        ],
+        "expected_through": 99
+      }
+    },
+    "100": {
+      "cup_finish": {
+        "target": "cup_finish",
+        "action": "modify",
+        "round": 91,
+        "from_round": 12,
+        "expected": "Lightly speckled warm ivory stoneware on the cup exterior. The handle remains plain matte ivory.",
+        "changes_original": true,
+        "masks": [
+          "cup_glaze"
+        ],
+        "expected_through": 100
+      },
+      "saucer_stripe": {
+        "target": "saucer_stripe",
+        "action": "modify",
+        "round": 92,
+        "from_round": 13,
+        "expected": "One narrow chocolate line follows the saucer rim.",
+        "changes_original": true,
+        "masks": [
+          "saucer_rim"
+        ],
+        "expected_through": 100
+      },
+      "lens_glint": {
+        "target": "lens_glint",
+        "action": "modify",
+        "round": 96,
+        "from_round": 78,
+        "expected": "A small soft gold glint in the lower-left lens quadrant.",
+        "changes_original": true,
+        "masks": [
+          "lens_glint",
+          "finder_window"
+        ],
+        "expected_through": 100
+      },
+      "plate_finish": {
+        "target": "plate_finish",
+        "action": "modify",
+        "round": 93,
+        "from_round": 4,
+        "expected": "Horizontal aged-silver brushing on the visible camera plate face.",
+        "changes_original": true,
+        "masks": [
+          "camera_plate"
+        ],
+        "expected_through": 100
+      },
+      "sun_finish": {
+        "target": "sun_finish",
+        "action": "restore",
+        "round": 90,
+        "from_round": 46,
+        "expected": "A flat warm orange sun with its original diameter, silhouette and placement.",
+        "changes_original": false,
+        "masks": [
+          "sun"
+        ],
+        "expected_through": 100
+      },
+      "camera_leather": {
+        "target": "camera_leather",
+        "action": "modify",
+        "round": 93,
+        "from_round": 6,
+        "expected": "Dark espresso pebble leather on the camera front.",
+        "changes_original": true,
+        "masks": [
+          "camera_leather",
+          "camera_plate"
+        ],
+        "expected_through": 100
+      },
+      "saucer_finish": {
+        "target": "saucer_finish",
+        "action": "modify",
+        "round": 92,
+        "from_round": 7,
+        "expected": "A satin pale sand saucer surface.",
+        "changes_original": true,
+        "masks": [
+          "saucer"
+        ],
+        "expected_through": 100
+      },
+      "lens_ring": {
+        "target": "lens_ring",
+        "action": "restore",
+        "round": 86,
+        "from_round": 23,
+        "expected": "Original-looking dark neutral metal on the narrow outer lens ring.",
+        "changes_original": false,
+        "masks": [
+          "lens_outer_ring"
+        ],
+        "expected_through": 100
+      },
+      "handle_bands": {
+        "target": "handle_bands",
+        "action": "restore",
+        "round": 87,
+        "from_round": 75,
+        "expected": "Plain matte warm ivory glaze on the handle with no bands.",
+        "changes_original": false,
+        "masks": [
+          "handle"
+        ],
+        "expected_through": 100
+      },
+      "foot_groove": {
+        "target": "foot_groove",
+        "action": "introduce",
+        "round": 10,
+        "from_round": 0,
+        "expected": "One curved incised groove with a narrow shadow just above the cup foot.",
+        "changes_original": true,
+        "masks": [
+          "cup_glaze"
+        ],
+        "expected_through": 100
+      },
+      "latte_art": {
+        "target": "latte_art",
+        "action": "modify",
+        "round": 97,
+        "from_round": 88,
+        "expected": "One centered fern-like rosetta with a neat second row of smaller leaves near its tip.",
+        "changes_original": true,
+        "masks": [
+          "latte",
+          "cup_wall_light"
+        ],
+        "expected_through": 100
+      },
+      "crema": {
+        "target": "crema",
+        "action": "introduce",
+        "round": 14,
+        "from_round": 0,
+        "expected": "Dark amber crema at the original liquid level.",
+        "changes_original": true,
+        "masks": [
+          "latte"
+        ],
+        "expected_through": 100
+      },
+      "saucer_freckles": {
+        "target": "saucer_freckles",
+        "action": "modify",
+        "round": 74,
+        "from_round": 16,
+        "expected": "Two distinct front-left saucer freckles, with the left one darker than the right one.",
+        "changes_original": true,
+        "masks": [
+          "saucer_lip_left"
+        ],
+        "expected_through": 100
+      },
+      "base_stripe": {
+        "target": "base_stripe",
+        "action": "modify",
+        "round": 91,
+        "from_round": 18,
+        "expected": "One fine cocoa base stripe below the cup foot groove.",
+        "changes_original": true,
+        "masks": [
+          "cup_glaze"
+        ],
+        "expected_through": 100
+      },
+      "saucer_sheen": {
+        "target": "saucer_sheen",
+        "action": "introduce",
+        "round": 19,
+        "from_round": 0,
+        "expected": "A soft satin sheen on the saucer.",
+        "changes_original": true,
+        "masks": [
+          "saucer"
+        ],
+        "expected_through": 100
+      },
+      "bubbles": {
+        "target": "bubbles",
+        "action": "restore",
+        "round": 88,
+        "from_round": 79,
+        "expected": "The crema has no rim bubbles.",
+        "changes_original": false,
+        "masks": [
+          "latte_bubbles"
+        ],
+        "expected_through": 100
+      },
+      "dial_finish": {
+        "target": "dial_finish",
+        "action": "introduce",
+        "round": 21,
+        "from_round": 0,
+        "expected": "Leftmost dial's knurled edge alone is muted bronze.",
+        "changes_original": true,
+        "masks": [
+          "metal"
+        ],
+        "expected_through": 100
+      },
+      "finder": {
+        "target": "finder",
+        "action": "modify",
+        "round": 96,
+        "from_round": 22,
+        "expected": "A faint fixed cool gray reflection in the right rectangular finder.",
+        "changes_original": true,
+        "masks": [
+          "finder_window"
+        ],
+        "expected_through": 100
+      },
+      "lens_dot": {
+        "target": "lens_dot",
+        "action": "modify",
+        "round": 71,
+        "from_round": 24,
+        "expected": "One ivory alignment dot on the rightmost outer lens arc at centre height, with no second dot.",
+        "changes_original": true,
+        "masks": [
+          "lens_dot"
+        ],
+        "expected_through": 100
+      },
+      "leather_strip": {
+        "target": "leather_strip",
+        "action": "introduce",
+        "round": 25,
+        "from_round": 0,
+        "expected": "A narrow slightly lighter left strip in the camera leather.",
+        "changes_original": true,
+        "masks": [
+          "camera_leather"
+        ],
+        "expected_through": 100
+      },
+      "eyelets": {
+        "target": "eyelets",
+        "action": "introduce",
+        "round": 26,
+        "from_round": 0,
+        "expected": "Both existing side loops, including the partly visible right one, are dull nickel and retain their openings.",
+        "changes_original": true,
+        "masks": [
+          "camera_eyelets"
+        ],
+        "expected_through": 100
+      },
+      "dial_mark": {
+        "target": "dial_mark",
+        "action": "modify",
+        "round": 77,
+        "from_round": 28,
+        "expected": "One small off-white mark on the top edge of the leftmost bronze-edged dial.",
+        "changes_original": true,
+        "masks": [
+          "dial_mark"
+        ],
+        "expected_through": 100
+      },
+      "fitting": {
+        "target": "fitting",
+        "action": "introduce",
+        "round": 29,
+        "from_round": 0,
+        "expected": "The small rectangular fitting beside the large dial is charcoal within its original footprint.",
+        "changes_original": true,
+        "masks": [
+          "shoe_and_screw"
+        ],
+        "expected_through": 100
+      },
+      "stitches": {
+        "target": "stitches",
+        "action": "introduce",
+        "round": 30,
+        "from_round": 0,
+        "expected": "Three small dark stitches are visible only at the lower-right of the leatherette.",
+        "changes_original": true,
+        "masks": [
+          "camera_leather"
+        ],
+        "expected_through": 100
+      },
+      "pine_crown": {
+        "target": "pine_crown",
+        "action": "modify",
+        "round": 95,
+        "from_round": 31,
+        "expected": "A dense tallest pine crown, trimmed slightly on its left edge, with the trunk fixed.",
+        "changes_original": true,
+        "masks": [
+          "trees",
+          "pine_reflection"
+        ],
+        "expected_through": 100
+      },
+      "far_ridge": {
+        "target": "far_ridge",
+        "action": "modify",
+        "round": 94,
+        "from_round": 40,
+        "expected": "A softly edged blue-gray far ridge with a restrained warm glow just behind it.",
+        "changes_original": true,
+        "masks": [
+          "ridge_glow",
+          "water_shimmer"
+        ],
+        "expected_through": 100
+      },
+      "reflection": {
+        "target": "reflection",
+        "action": "modify",
+        "round": 95,
+        "from_round": 33,
+        "expected": "A dark narrowed reflection under the tallest pine.",
+        "changes_original": true,
+        "masks": [
+          "pine_reflection"
+        ],
+        "expected_through": 100
+      },
+      "right_branch": {
+        "target": "right_branch",
+        "action": "introduce",
+        "round": 34,
+        "from_round": 0,
+        "expected": "One narrow gap in the outermost right pine branch.",
+        "changes_original": true,
+        "masks": [
+          "trees"
+        ],
+        "expected_through": 100
+      },
+      "ripples": {
+        "target": "ripples",
+        "action": "modify",
+        "round": 99,
+        "from_round": 76,
+        "expected": "Three low-contrast short ripples right of the cup. The middle ripple stays shortest.",
+        "changes_original": true,
+        "masks": [
+          "right_ripples",
+          "far_shore_grass"
+        ],
+        "expected_through": 100
+      },
+      "middle_ridge": {
+        "target": "middle_ridge",
+        "action": "introduce",
+        "round": 36,
+        "from_round": 0,
+        "expected": "The middle ridge has one subtle central dip.",
+        "changes_original": true,
+        "masks": [
+          "landscape"
+        ],
+        "expected_through": 100
+      },
+      "grass": {
+        "target": "grass",
+        "action": "modify",
+        "round": 99,
+        "from_round": 80,
+        "expected": "A low darker grass clump on the far-right bank, left edge separated from the adjacent pebble.",
+        "changes_original": true,
+        "masks": [
+          "far_shore_grass"
+        ],
+        "expected_through": 100
+      },
+      "shimmer": {
+        "target": "shimmer",
+        "action": "modify",
+        "round": 94,
+        "from_round": 38,
+        "expected": "One soft apricot shimmer in the exposed far-left lake below the shoreline.",
+        "changes_original": true,
+        "masks": [
+          "water_shimmer"
+        ],
+        "expected_through": 100
+      },
+      "trunk_light": {
+        "target": "trunk_light",
+        "action": "introduce",
+        "round": 39,
+        "from_round": 0,
+        "expected": "A short warm rim highlight runs down the sun-facing side of the original trunk.",
+        "changes_original": true,
+        "masks": [
+          "trees"
+        ],
+        "expected_through": 100
+      },
+      "cloud": {
+        "target": "cloud",
+        "action": "restore",
+        "round": 81,
+        "from_round": 45,
+        "expected": "Clear upper-right sage sky below the lettering and above the pine crowns.",
+        "changes_original": false,
+        "masks": [
+          "cloud_pocket"
+        ],
+        "expected_through": 100
+      },
+      "mist": {
+        "target": "mist",
+        "action": "restore",
+        "round": 89,
+        "from_round": 48,
+        "expected": "No mist band above the far-left waterline.",
+        "changes_original": false,
+        "masks": [
+          "left_mist"
+        ],
+        "expected_through": 100
+      },
+      "cup_light": {
+        "target": "cup_light",
+        "action": "modify",
+        "round": 97,
+        "from_round": 43,
+        "expected": "A softened warm rim light on the left cup wall.",
+        "changes_original": true,
+        "masks": [
+          "cup_wall_light"
+        ],
+        "expected_through": 100
+      },
+      "leather_shadow": {
+        "target": "leather_shadow",
+        "action": "introduce",
+        "round": 44,
+        "from_round": 0,
+        "expected": "Deeper soft shading on the left of the camera body, with leather details legible.",
+        "changes_original": true,
+        "masks": [
+          "camera_leather"
+        ],
+        "expected_through": 100
+      },
+      "saucer_shadow": {
+        "target": "saucer_shadow",
+        "action": "modify",
+        "round": 100,
+        "from_round": 47,
+        "expected": "A soft neutral-gray shadow immediately right of the saucer.",
+        "changes_original": true,
+        "masks": [
+          "saucer_shadow"
+        ],
+        "expected_through": 100
+      },
+      "pine_edge": {
+        "target": "pine_edge",
+        "action": "introduce",
+        "round": 49,
+        "from_round": 0,
+        "expected": "A sparse amber outline touches the crown edge without moving its denser needle cluster.",
+        "changes_original": true,
+        "masks": [
+          "trees"
+        ],
+        "expected_through": 100
+      },
+      "camera_corner": {
+        "target": "camera_corner",
+        "action": "modify",
+        "round": 100,
+        "from_round": 50,
+        "expected": "The upper-right camera corner carries a subtle soft warm glint.",
+        "changes_original": true,
+        "masks": [
+          "camera_corner",
+          "saucer_shadow"
+        ],
+        "expected_through": 100
+      },
+      "beans": {
+        "target": "beans",
+        "action": "restore",
+        "round": 70,
+        "from_round": 61,
+        "expected": "No coffee beans on the front-right saucer.",
+        "changes_original": false,
+        "masks": [
+          "saucer_lip_right"
+        ],
+        "expected_through": 100
+      },
+      "strap": {
+        "target": "strap",
+        "action": "restore",
+        "round": 82,
+        "from_round": 62,
+        "expected": "A bare left eyelet and a continuous backdrop alongside the camera.",
+        "changes_original": false,
+        "masks": [
+          "left_strap"
+        ],
+        "expected_through": 100
+      },
+      "stone": {
+        "target": "stone",
+        "action": "modify",
+        "round": 64,
+        "from_round": 53,
+        "expected": "One small round gray pebble to the left of the grass clump.",
+        "changes_original": true,
+        "masks": [
+          "far_shore_stone"
+        ],
+        "expected_through": 100
+      },
+      "bird": {
+        "target": "bird",
+        "action": "restore",
+        "round": 63,
+        "from_round": 54,
+        "expected": "Open sky to the left of the sun, with no bird.",
+        "changes_original": false,
+        "masks": [
+          "left_bird"
+        ],
+        "expected_through": 100
+      },
+      "flower": {
+        "target": "flower",
+        "action": "restore",
+        "round": 85,
+        "from_round": 66,
+        "expected": "Clean tabletop below the camera's right corner and immediately left of the saucer.",
+        "changes_original": false,
+        "masks": [
+          "table_flower"
+        ],
+        "expected_through": 100
+      },
+      "screw": {
+        "target": "screw",
+        "action": "modify",
+        "round": 72,
+        "from_round": 56,
+        "expected": "One small black cross-head screw immediately to the right of the charcoal top fitting.",
+        "changes_original": true,
+        "masks": [
+          "shoe_and_screw"
+        ],
+        "expected_through": 100
+      },
+      "leaf": {
+        "target": "leaf",
+        "action": "restore",
+        "round": 67,
+        "from_round": 57,
+        "expected": "No floating leaf on the far-right lake surface.",
+        "changes_original": false,
+        "masks": [
+          "distant_leaf"
+        ],
+        "expected_through": 100
+      },
+      "cup_mark": {
+        "target": "cup_mark",
+        "action": "restore",
+        "round": 83,
+        "from_round": 73,
+        "expected": "An unmarked lower cup wall above the base stripe.",
+        "changes_original": false,
+        "masks": [
+          "cup_glaze"
+        ],
+        "expected_through": 100
+      },
+      "sapling": {
+        "target": "sapling",
+        "action": "modify",
+        "round": 69,
+        "from_round": 59,
+        "expected": "One low spreading pine sapling rooted in the right-bank opening left of the pebble and grass.",
+        "changes_original": true,
+        "masks": [
+          "far_shore_sapling"
+        ],
+        "expected_through": 100
+      },
+      "spoon": {
+        "target": "spoon",
+        "action": "restore",
+        "round": 84,
+        "from_round": 65,
+        "expected": "Clean exposed tabletop to the right of the saucer.",
+        "changes_original": false,
+        "masks": [
+          "table_spoon"
+        ],
+        "expected_through": 100
+      },
+      "peel": {
+        "target": "peel",
+        "action": "introduce",
+        "round": 98,
+        "from_round": 0,
+        "expected": "One curled orange peel and its contact shadow occupy the front-right saucer.",
+        "changes_original": true,
+        "masks": [
+          "saucer_lip_right"
+        ],
+        "expected_through": 100
+      }
+    }
+  }
+}

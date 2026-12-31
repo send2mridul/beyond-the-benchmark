@@ -184,7 +184,9 @@ def setup_environment():
 
 
 def main():
-    routed = {"list-models", "validate", "pilot", "run", "compare", "resume"}
+    if not sys.stdout.isatty() and hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")
+    routed = {"list-models", "validate", "pilot", "run", "compare", "resume", "collect-evidence", "pack-private"}
     arguments = sys.argv[1:]
     if arguments and (arguments[0] in routed or (arguments[0] == "evaluate" and (
             not arguments[1:] or arguments[1].startswith("--")))):

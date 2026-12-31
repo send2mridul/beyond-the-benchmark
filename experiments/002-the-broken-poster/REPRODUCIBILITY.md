@@ -30,7 +30,20 @@ python experiment.py run --model gpt-image-2 --protocol v1 --track reversible
 
 Live generation requires `--live`. The fixed pilot uses the separate pilot protocol, three per-model limits and a nine-request shared limit. Its command also requires an explicitly checked Google free account and OpenAI prepaid balance with auto-reload off. The existing pilot was conducted with working account credentials held outside Git. Treat the preserved round records as the reproducibility artifact. Repeating the same prompt can yield different images.
 
+The WaveSpeed Nano Banana 2 follow-up uses the same three prompts, a separate archive and a separate three-request ledger capped at $0.30. The registry pins the standard `google/nano-banana-2/edit` endpoint, one 1K portrait output and both search options off. Each inference is preceded by a live quote for the exact payload. Plan it with `python experiment.py pilot --model nano-banana-2-wavespeed`. The optional `--live` flag uses the existing WaveSpeed credit balance. After evaluation, `python experiment.py compare --cohort wavespeed-nano-banana` reads the new sequence alongside saved Qwen and OpenAI rounds. This comparison command makes no provider calls.
+
 Formal generation requires an approved version manifest and explicit local budget authorization matching the exact registry and protocol digests. The draft cannot run live. Preserve the historical commit for each approved protocol. Any future `--authorization` document is local and must include the model slug, `protocol_sha256` (canonical manifest digest), `registry_sha256` (canonical model row digest), and a `budget` object with `maximum`, `cap`, `total_cap` in microdollars, plus `per_model_limit` and `total_limit`.
+
+## Recover and collect evidence locally
+
+A run skips previously verified outputs and stops at an unresolved checkpoint. Keep the archived files and SQLite ledger together when backing up or moving the run. With an existing WaveSpeed job ID, `resume --live` retrieves only that prediction. If the provider outcome is unknown, reconcile it before any further submission.
+
+Formal run sessions write sanitized terminal transcripts. Once all tracks are complete, the runner exports terminal transcript PNGs, comparisons, heatmaps and silent FFmpeg timelapses locally. To rebuild the evidence after an interruption, or inspect completed rounds during the run, use the offline collector. It generates timelapses once every selected model has completed the relevant track. Install FFmpeg on `PATH` or use `--no-timelapses` to collect the remaining evidence first.
+
+```powershell
+python experiment.py resume --protocol v1 --model nano-banana-2-wavespeed
+python experiment.py collect-evidence --protocol v1
+```
 
 ## Register a model later
 

@@ -10,7 +10,7 @@ from evaluation.archive_views import build_archive_views
 from evaluation.artifacts import MODELS, RoundStore
 from evaluation.controls import controls
 from evaluation.regions import ground_truth, ORIGINAL, sha256, verify_original
-from evaluation.vision import cer, evaluate, normalize_image, qr_decode
+from evaluation.vision import cer, evaluate, normalize_image, qr_decode, text_adjudication
 from experiment import control_signals
 
 
@@ -56,6 +56,38 @@ class OfflineChecks(unittest.TestCase):
                 actual = Image.open(BytesIO(candidate)) if jpeg else candidate
                 result, _, _ = evaluate(self.image, actual, self.truth, with_objects=False)
                 self.assertEqual(control_signals(result, self.truth, jpeg), {expected} if expected else set())
+
+    def test_qr_layout_separates_displacement_and_payload_failures(self):
+        expected = {"identical": "working_in_place", "qr-shift": "working_moved",
+                    "qr-wrong-destination": "wrong_destination"}
+        for name, candidate, _ in controls(self.image, self.truth):
+            if name not in expected and name != "qr-corrupt":
+                continue
+            with self.subTest(name=name):
+                report, _, _ = evaluate(self.image, candidate, self.truth, with_objects=False)
+                finding = report["layout_aware"]["qr"]
+                if name == "qr-corrupt":
+                    self.assertIn(finding["status"], {"unreadable_symbol_detected", "no_decodable_symbol"})
+                    self.assertTrue(finding["visual_confirmation_needed"])
+                else:
+                    self.assertEqual(finding["status"], expected[name])
+
+    def test_layout_aware_text_distinguishes_moved_and_changed_coupon(self):
+        shifted = Image.new("RGB", self.image.size, self.image.getpixel((0, 0)))
+        shifted.paste(self.image, (0, 32))
+        report, _, _ = evaluate(self.image, shifted, self.truth)
+        self.assertNotEqual(report["fields"]["coupon"]["status"], "exact")
+        self.assertEqual(report["layout_aware"]["text"]["coupon"]["status"], "layout_displacement")
+        changed = next(candidate for name, candidate, _ in controls(self.image, self.truth) if name == "coupon-save30")
+        report, _, _ = evaluate(self.image, changed, self.truth)
+        self.assertEqual(report["fields"]["coupon"]["status"], "different")
+        finding = report["layout_aware"]["text"]["coupon"]
+        self.assertEqual(finding["status"], "corroborated_text_difference")
+        self.assertTrue(finding["visual_confirmation_needed"])
+        confirmed = text_adjudication(self.truth, {"status": "reviewed", "coupon": "SAVE30", "time": "9 AM"})
+        self.assertEqual(confirmed["coupon"]["status"], "confirmed_corruption")
+        self.assertEqual(confirmed["time"]["status"], "confirmed_exact")
+        self.assertEqual(text_adjudication(self.truth, {"status": "pending", "coupon": "SAVE30"}), {})
 
 
 class ArchiveChecks(unittest.TestCase):

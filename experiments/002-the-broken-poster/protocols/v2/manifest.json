@@ -1,0 +1,33 @@
+{
+  "version": "v2",
+  "status": "draft",
+  "fixture_sha256": "469cc0bd11fc71199d6b676cc256b1ef09a5c997141134476c010520775fceea",
+  "digest_format": "sha256 of sorted compact JSON encoded as UTF-8 with ASCII escapes",
+  "sha256": {
+    "sequential.json": "87d9c5210a96a587a76f815b13d3b200e56e265a611c1b018de7bbd09c217bca",
+    "combined.json": "4ffe66ae5baa632bb546321fe312535b4fe5030d49eaaa3146361df6e3fe4bb1",
+    "reversible.json": "6d2a4364f19489b812ed774b8e26e6c8ca5ecce5117b145ae1fab3cb0a21de72",
+    "state-ledger.json": "7d1bd762bb1244b6095fa79c4a9bd3bca71a5dbcf20de90ea0bc2f5a03aaf4b1",
+    "masks.json": "efab1ae7782cc93c6138bffcd7a8582c8ad04f20cc2753baa6ab4221e2900bda",
+    "settings.json": "e1ec935a1b7ad6431133439aca4db61ef0d6e384331b7910970bb0f7696b1159",
+    "scoring.json": "1db27d5f5d33d60c9c9d8c945a20635a0f2aad8d65a489bb11d580561730cbd4"
+  },
+  "supersedes": "v1",
+  "cohort": [
+    "qwen-image-3.5",
+    "nano-banana-2-wavespeed",
+    "gpt-image-2"
+  ],
+  "common_preservation": "Preserve the layout, every printed word and number, the arrow, and the working QR code including its white border. Preserve the clear sage reference areas at the top corners, far left of the upper sky, left of the time, and to the right of the QR. Keep all other established details.",
+  "request_counts_per_model": {
+    "sequential": 100,
+    "combined": 5,
+    "reversible": 20
+  },
+  "total_requests": 375,
+  "provider_sha256": {
+    "qwen-image-3.5": "21539631549bf7887b65e629b6de1a7636cdd60d31d3e29f152840c1a5b1c1e6",
+    "nano-banana-2-wavespeed": "da4b3318b7ca0aeac41e61d07d1e211ee00cf83ba83328cbbba753544a9dc02d",
+    "gpt-image-2": "0c7fa9d332e30734b1f1e59f430fd8095e22440a3a50f7aecf2e48e67614cd5b"
+  }
+}

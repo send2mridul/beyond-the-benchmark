@@ -19,6 +19,17 @@ ZOOM_REGIONS = ("price", "coupon", "time", "qr_quiet", "lens", "metal", "latte",
                 "lake", "experience", "sky")
 
 
+def windows_long_path(path):
+    if os.name != "nt":
+        return path
+    absolute = os.path.abspath(path)
+    if absolute.startswith("\\\\?\\"):
+        return Path(absolute)
+    if absolute.startswith("\\\\"):
+        return Path("\\\\?\\UNC\\" + absolute[2:])
+    return Path("\\\\?\\" + absolute)
+
+
 def publish_png(path, image):
     out = BytesIO()
     image.save(out, "PNG")
@@ -30,11 +41,12 @@ def publish_png(path, image):
     immutable_write(path, payload)
 
 
-def prior_image(store, number, reference):
-    if number == 1:
+def prior_image(store, input_round, reference):
+    if input_round == 0:
         return reference
-    prior = store.completed(number - 1)
-    return Image.open(store.path_for(number - 1) / prior["output"]).convert("RGB")
+    prior = store.completed(input_round)
+    with Image.open(store.path_for(input_round) / prior["output"]) as image:
+        return image.convert("RGB")
 
 
 def write_timelapse(path, frames, *, count, seconds):
@@ -79,10 +91,12 @@ def video_frames(stores, reference, labels, rounds):
         yield comparison(images, labels, f"Edit {number:03}", descriptor)[0]
 
 
-def build_archive_views(raw, out, kind, *, timelapses=False, models=None, include_incomplete=False):
+def build_archive_views(raw, out, kind, *, timelapses=False, models=None, include_incomplete=False,
+                        model_archives=None, subtitle="Pixel Pier Coffee Club", version=None):
     """Run repeatedly as rounds complete. Only render genuine, hash-verified outputs."""
+    out = windows_long_path(out)
     source = verify_original()
-    reference, truth = Image.open(ORIGINAL).convert("RGB"), ground_truth()
+    reference, truth = Image.open(ORIGINAL).convert("RGB"), ground_truth(version)
     original_path = raw / "original" / "original.png"
     original_bytes = ORIGINAL.read_bytes()
     if original_path.is_file():
@@ -92,7 +106,8 @@ def build_archive_views(raw, out, kind, *, timelapses=False, models=None, includ
         immutable_write(original_path, original_bytes)
 
     models = models or [{"slug": slug, "name": name} for slug, name in zip(MODELS, MODEL_NAMES)]
-    stores = [RoundStore(raw, kind, spec["slug"]) for spec in models]
+    archives = model_archives or {}
+    stores = [RoundStore(archives.get(spec["slug"], raw), kind, spec["slug"]) for spec in models]
     chains = [store.verify_chain(source["sha256"]) for store in stores]
     completed = [sum(state == "complete" for state in chain) for chain in chains]
     labels = [spec["name"] for spec in models]
@@ -109,7 +124,8 @@ def build_archive_views(raw, out, kind, *, timelapses=False, models=None, includ
                 images_for_progression.append(archive_image)
                 rounds_for_progression.append(f"Edit {number}")
             normalized, _ = normalize_image(archive_image, reference.size)
-            previous, _ = normalize_image(prior_image(store, number, reference), reference.size)
+            previous, _ = normalize_image(prior_image(store, record.get("input_round", number - 1), reference),
+                                          reference.size)
             exclusions = record.get("options", {}).get("edited_regions", [])
             _, delta, protected = visual_metrics(reference, normalized, truth, exclusions)
             _, previous_delta, _ = visual_metrics(previous, normalized, truth)
@@ -163,7 +179,7 @@ def build_archive_views(raw, out, kind, *, timelapses=False, models=None, includ
         for mode, specimens, names in ((plain_mode, images, captions),
                                        (reference_mode, [reference, *images], ["Original", *captions])):
             page, _ = comparison(specimens, names, f'{"Pilot round" if pilot else "Edit"} {number:03}',
-                                 "Pixel Pier Coffee Club")
+                                 subtitle)
             path = out / "comparisons" / kind / cohort_path / f"round-{number:03}-{mode}.png"
             publish_png(path, page)
             if number in MILESTONES or number in confirmed:

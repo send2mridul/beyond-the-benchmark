@@ -1,35 +1,43 @@
-# Pixel Pier methodology
+# Experiment 002 · The Broken Poster methodology
 
-The study asks whether successive local edits preserve the poster's information, composition and earlier successful edits. The [source fixture](fixtures/original.png) is a 648 × 1152 RGB PNG. Its [ground truth](fixtures/ground_truth.json) records verified text, shapes and color patches. The discount is represented by the coupon SAVE20. There is no standalone discount line on the source.
+**Revised draft v2, pending final execution authorization.** The earlier v1 design and three-edit pilot have independent archives. The pilot tested the pipeline and did not establish comparative performance.
 
-## Tracks
+## Research question
 
-| Track | Input to each request | Requests per model |
-|---|---|---:|
-| Sequential | Original for the first round, then the exact native output of the preceding round | 100 |
-| Combined | Original for each independent one-shot reconstruction of five sequential milestone states | 5 |
-| Reversible | Original at the start of each independent pair, followed by that pair’s edited image | 20 |
+Given one poster and one instruction at a time, how reliably does an editor make the requested change while preserving functional information, layout and earlier edits? The fictional Pixel Pier poster is the only source. The unedited original and resize-only copies provide baselines. The result applies to this poster, its prompts, the selected configurations and the tested session.
 
-The three-round pilot exercised checkpoints, evaluation and image comparisons with its own prompts. Its settings are near 1K portrait. WaveSpeed uses a 1K aspect-ratio preset and disables its documented prompt expansion. Google uses the Express 1K portrait preset. OpenAI uses 720 × 1280 medium PNG and its fixed input fidelity. Record native dimensions, format, usage and version when supplied. Settings constrain comparability because output dimensions, provider scheduling and internal resampling can differ. Exact native bytes carry to the next round. Incompatible formats stop the sequence pending an approved and documented adaptation.
+| Track | Requests per model | Input and purpose |
+|---|---:|---|
+| Sequential | 100 | Start at the original. Every subsequent edit consumes its own model's exact preceding native bytes. Measure cumulative edits, drift, removal and retention. |
+| Combined | 5 | Restart from the original each time. Match sequential milestones 5, 10, 20, 50 and 100 with the identical target checklists used for the corresponding sequential outputs. |
+| Reversible | 20 | Ten pairs. Each forward edit starts from the original. Each reverse edit receives only its pair's forward output. Measure restoration and successful round trips. |
 
-## Primary outcomes
+Three models × 125 requests yields 375 planned native outputs. Preserve the first valid native file. A provider refusal, failure or ambiguity can leave fewer than 375. Send every model the same complete UTF-8 prompt for a round, including the preservation block. Request a single image from one input. Use the same prompts when a previous image misses the intended state. Use the ledger to score missing prerequisites and keep the dependency lineage.
 
-| Measure | How to read it |
+## Selected API routes
+
+| Route | Settings |
 |---|---|
-| QR functionality | Decode the full native image using both OpenCV and ZXing-C++. Record per-decoder payloads and agreement. Classify the native result as exact, unreadable, changed destination or conflicting. A separately mapped isolated native crop can explain a failure. A resized diagnostic or a successful URL fetch has a separate interpretation. |
-| Numerical and text preservation | Record raw OCR, confidence and character error rate by field, plus printed price, time and coupon as reviewed. The source OCR reads the rupee glyph as R. Read the glyph visually when ambiguous. If fixed-position OCR misses shifted text, compare the native image and retain both readings. |
-| Current edit and earlier edits | Check each row’s acceptance criteria and the active prior states listed in the protocol. Record pass, partial, fail, uncertain or not applicable per criterion. The unchanged control preserves appearance but fails a requested edit. A functional price or QR failure remains a distinct failure. |
+| WaveSpeedAI Qwen-Image-3.5, **alibaba/qwen-image-3.5/edit** | 1k, 9:16, consistent editing enabled and prompt expansion disabled. Pilot output 768 × 1365. The Qwen adapter requests an automatic background and base64 delivery. |
+| WaveSpeedAI Nano Banana 2, **google/nano-banana-2/edit** | 1k, 9:16, PNG, web and image search disabled. Pilot output 768 × 1376. This endpoint identifies the editor as Gemini 3.1 Flash Image. |
+| OpenAI GPT Image 2, **gpt-image-2** | One 720 × 1280 PNG at medium quality from the direct Images Edits API. The model uses its API's automatic high-fidelity input behavior. |
 
-Assign separate reviewers where feasible and resolve disagreements by recording both readings and the basis for adjudication. Pilot reviews were done by one reviewer. Layout, sharpness or attractiveness cannot replace the functional outcomes.
+The route is the experimental unit. Provider output dimensions, fidelity behavior and consistency flags differ. The runner supplies no seed or enhanced prompt. Keep the requested settings and observed snapshot identifiers, where returned. The alias and underlying hosted implementations can change. The separate historical Express Mode pilot does not contribute to the selected cohort. OpenAI lists the exact GPT Image 2 route for shutdown on February 10, 2027. If it becomes unavailable, this v2 comparison stops. [OpenAI deprecations](https://developers.openai.com/api/docs/deprecations)
 
-## Secondary measurements
+## Spatial and functional protection
 
-- Compare native composition and a 648 × 1152 analysis copy using proportional containment. Save padding and resize geometry, RGB absolute differences, changed pixels above eight RGB levels, CIEDE2000, protected grayscale SSIM and the Laplacian-variance ratio. The analysis performs no cropping or stretching. Original reference patches remain in the protection mask even when an edit is allowed in a larger region.
-- Report original-to-current and previous-to-current drift separately. The former may include intentional edits from prior rounds. The latter can expose unintended changes from this request outside the target region. For reversals, measure original-to-final distortion inside the target and elsewhere separately.
-- Report a SIFT/RANSAC aligned SSIM diagnostic where widely distributed matches exist. It measures appearance after registration and omits invalid padded overlap. Keep raw SSIM and the affine transform so that alignment cannot hide layout drift.
-- Object alignment estimates position and scale. Human review covers appearance changes, missing or additional objects, fine detail and instruction completion. Uncertainty remains explicit for low-detail or unmatchable regions.
-- Report end-to-end latency, including WaveSpeed upload and polling, and commercial price estimates separately from account debits. The pilot cannot establish a general latency ranking or model winner.
+Protect every word, number, arrow, QR symbol and white quiet zone, the original composition and the five fixed sage samples. The v2 allowed edit polygons follow the visible subject and existing allowance geometry. This includes the right bank, the cloud pocket and the narrow tabletop. Hard protection has precedence over any editable polygon. Each combined footprint comes from the active target regions for that milestone and is previewed independently. Human reviewers check placement and collateral changes even within the allowed footprint. Mint overlays show editable pixels. Amber marks fixed fields and reference patches.
 
-The controls cover a changed price, coupon and time, unexpected discount, three QR failures or changes, background color, lens blur, JPEG encoding and an unchanged copy. The starting alerts use ΔE00 of at least 3 in three protected sage patches, a lens sharpness ratio below 0.72 and QR displacement of 12 pixels. Freeze the rules after review, before formal generations. Do not tune thresholds per provider or turn the signals into a single arbitrary aggregate score.
+The progression uses visible opening changes followed by increasingly local edits. The landmark and removal states are explicit. The left-water sparkle sits below the mist band. The tiny fitting, alignment dot, stone, seedling, spoon and freckle have distinct accessible positions. The final ivory handle stays unspeckled. Protected text, QR, layout and color samples remain testable across all tracks.
 
-[Draft scoring configuration](protocols/v1/scoring.json) · [Run and archive commands](REPRODUCIBILITY.md)
+[Exact prompts](protocols/v2/PROMPTS.md) · [State ledger](protocols/v2/state-ledger.json) · [Mask previews](protocols/v2/README.md#masks) · [Scoring](SCORING.md)
+
+## Failure, budget and evidence
+
+Zero automatic generation retries. Poll an existing WaveSpeed prediction ID only. Stop on unknown delivery, an unresolved ledger hold, unavailable prepaid credit, incompatible native input, cap exhaustion or a route change. An API failure or missed edit is evidence. Reconcile refunded or billable failures using provider records. Verified outputs survive interruptions and are skipped on restart. Retain the original fixture and the predecessor of every output.
+
+Before dispatch, reserve cost in the shared SQLite ledger. The proposed caps are $13.00 across both WaveSpeed routes, $5.50 for OpenAI and $18.50 total. They include billable failures and any unresolved reservations. Submit one request at a time in the study wallet. Record WaveSpeed route quotes and observed isolated wallet debits plus OpenAI token usage and its estimate. Provider-side invoice reconciliation determines actual measured totals. The local ledger uses a conservative request reservation and can stop early. Future operator approval and the locked complete manifest are required for live execution.
+
+The private archive retains native files, prompts, SHA-256 hashes and predecessors, model IDs, settings, timing, sanitized metadata, quotes, separate evaluations, human reviews and error checkpoints. On completion, the local exporter can render comparisons, heatmaps, timelines, blinded assessments, terminal transcript PNGs and silent videos. Native desktop screenshots are a separate optional manual record. Keep generated outputs and the assignment key private pending the separate publication review.
+
+[Offline reproduction](REPRODUCE.md) · [Publication notes](PUBLICATION-NOTES.md)

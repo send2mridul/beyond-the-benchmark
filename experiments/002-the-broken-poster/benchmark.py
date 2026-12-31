@@ -11,9 +11,9 @@ from PIL import Image
 
 from evaluation.artifacts import FORMATS, RoundStore, immutable_write, read_json, save_json, utc_now
 from evaluation.regions import ORIGINAL, ROOT, ground_truth, sha256, verify_original
-from evaluation.vision import evaluate, normalize_image, visual_metrics
+from evaluation.vision import evaluate, normalize_image, text_adjudication, visual_metrics
 from providers.transport import (ADAPTERS, MIME, ProviderError, access_openai,
-                                 balance_wavespeed, credential, wavespeed_result)
+                                 balance_wavespeed, credential, wavespeed_credit_evidence, wavespeed_result)
 
 PILOT = "pilot-v1"
 RUNS = ROOT / "runs" / "benchmark"
@@ -25,6 +25,9 @@ PILOT_MODELS = {
     "gpt-image-2": "0c7fa9d332e30734b1f1e59f430fd8095e22440a3a50f7aecf2e48e67614cd5b",
 }
 PILOT_TOTAL_CAP = 550_000
+WAVESPEED_NANO = "nano-banana-2-wavespeed"
+WAVESPEED_NANO_PILOT_DIGEST = "da4b3318b7ca0aeac41e61d07d1e211ee00cf83ba83328cbbba753544a9dc02d"
+WAVESPEED_NANO_COHORT = ("qwen-image-3.5", WAVESPEED_NANO, "gpt-image-2")
 
 
 def document_hash(value):
@@ -70,16 +73,24 @@ def ledger(path):
     return db
 
 
-def reserve_budget(path, model, track, number, *, maximum, cap, total_cap, per_model_limit, total_limit):
+def reserve_budget(path, model, track, number, *, maximum, cap, total_cap, per_model_limit, total_limit,
+                   release_settled=False, wallet_models=None, wallet_cap=None):
     with closing(ledger(path)) as db, db:
         db.execute("BEGIN IMMEDIATE")
+        accounting = "COALESCE(actual, maximum)" if release_settled else "MAX(maximum, COALESCE(actual, 0))"
         count, used = db.execute(
-            "SELECT COUNT(*), COALESCE(SUM(MAX(maximum, COALESCE(actual, 0))), 0) FROM dispatch WHERE model=?",
+            f"SELECT COUNT(*), COALESCE(SUM({accounting}), 0) FROM dispatch WHERE model=?",
             (model,)).fetchone()
         total_count, total_used = db.execute(
-            "SELECT COUNT(*), COALESCE(SUM(MAX(maximum, COALESCE(actual, 0))), 0) FROM dispatch").fetchone()
+            f"SELECT COUNT(*), COALESCE(SUM({accounting}), 0) FROM dispatch").fetchone()
         if count >= per_model_limit or total_count >= total_limit or used + maximum > cap or total_used + maximum > total_cap:
             raise ProviderError("budget_or_request_limit")
+        if wallet_models:
+            slots = ",".join("?" for _ in wallet_models)
+            wallet_used, = db.execute(f"SELECT COALESCE(SUM({accounting}), 0) FROM dispatch WHERE model IN ({slots})",
+                                      wallet_models).fetchone()
+            if wallet_cap is None or wallet_used + maximum > wallet_cap:
+                raise ProviderError("combined_wallet_cap")
         try:
             db.execute("INSERT INTO dispatch VALUES (?, ?, ?, ?, NULL)", (model, track, number, maximum))
         except sqlite3.IntegrityError:
@@ -120,14 +131,15 @@ def image_details(path):
         return image.format, image.size
 
 
-def provider_preflight(spec, rounds, *, google_free=False, openai_credit=False):
+def provider_preflight(spec, rounds, *, google_free=False, openai_credit=False, pilot_live=True):
     key = credential(spec["credential"])
     if not key:
         raise ProviderError("credential_unavailable")
     adapter = spec["adapter"]
-    if adapter == "wavespeed":
+    if adapter in {"wavespeed", "wavespeed-nano-banana"}:
         balance = balance_wavespeed(key)
-        if balance * 1_000_000 < len(rounds) * spec["reserve_micro_usd"]:
+        reservations = len(rounds) if pilot_live else 1
+        if balance * 1_000_000 < reservations * spec["reserve_micro_usd"]:
             raise ProviderError("insufficient_existing_credits")
     if adapter == "gemini" and (not google_free or spec["settings"].get("free_only") is not True):
         raise ProviderError("requires_verified_unbilled_express_account")
@@ -140,19 +152,31 @@ def provider_preflight(spec, rounds, *, google_free=False, openai_credit=False):
 
 def persist_generation(store, spec, number, generation, elapsed, ledger_path):
     estimate = estimated_cost(spec, generation.usage)
-    store.save_output(number, generation.image, model_version=generation.version,
-                      duration=round(elapsed, 3), usage=generation.usage,
-                      estimated_cost={"usd": None if estimate is None else estimate / 1_000_000,
-                                      "basis": "published_estimate",
-                                      "credit_debit_usd": 0 if spec["adapter"] == "gemini" else None})
+    billing = generation.billing
+    cost = {"usd": None if estimate is None else estimate / 1_000_000, "basis": "published_estimate",
+            "credit_debit_usd": 0 if spec["adapter"] == "gemini" else None}
     debit = 0 if spec["adapter"] == "gemini" else estimate
+    if billing is not None:
+        charged = billing["account_balance_debit_micro_usd"]
+        cost = {"usd": billing["discounted_micro_usd"] / 1_000_000, "basis": "live_account_quote",
+                "credit_debit_usd": None if charged is None else charged / 1_000_000,
+                "billing_evidence": billing}
+        debit = charged
+    store.save_output(number, generation.image, model_version=generation.version,
+                      duration=None if elapsed is None else round(elapsed, 3), usage=generation.usage,
+                      estimated_cost=cost)
     settle(ledger_path, spec["slug"], store.kind, number, debit)
-    print(f'{spec["name"]} | round {number:03d} | archived native image | {elapsed:.2f} s', flush=True)
+    timing = f"{elapsed:.2f} s" if elapsed is not None else "recovered; generation duration unknown"
+    print(f'{spec["name"]} | round {number:03d} | archived native image | {timing}', flush=True)
     if debit is not None and debit > spec["reserve_micro_usd"]:
         raise ProviderError("estimate_exceeded_reserved_cost")
+    if (spec["adapter"] == "wavespeed-nano-banana" or billing is not None) and debit is None:
+        raise ProviderError("could_not_verify_credit_debit")
 
 
-def archive_root(version):
+def archive_root(version, model=None):
+    if version == PILOT and model == WAVESPEED_NANO:
+        return RUNS / f"{version}-{WAVESPEED_NANO}"
     return RUNS / version
 
 
@@ -174,20 +198,29 @@ def run_model(spec, version, track, rows, root, *, pilot_live=False, google_free
             raise ProviderError("archived_run_configuration_changed")
         if state != "complete":
             raise ProviderError("unresolved_round_resume_only")
+        if spec["adapter"] == "wavespeed-nano-banana" or (version == "v2" and spec["adapter"] == "wavespeed"):
+            charge = store.completed(number)["estimated_cost"]["credit_debit_usd"]
+            if charge is None or charge * 1_000_000 > spec["reserve_micro_usd"]:
+                raise ProviderError("prior_credit_debit_requires_reconciliation")
     if len(states) == len(rows):
         print(f'{spec["name"]} | {len(rows)} existing rounds verified | zero new requests', flush=True)
         return
     if pilot_live:
-        if version != PILOT or PILOT_MODELS.get(slug) != document_hash(spec):
+        separate = slug == WAVESPEED_NANO
+        digest = WAVESPEED_NANO_PILOT_DIGEST if separate else PILOT_MODELS.get(slug)
+        if version != PILOT or digest != document_hash(spec):
             raise ProviderError("model_or_settings_outside_pilot_authorization")
+        if separate and root.name != archive_root(PILOT, WAVESPEED_NANO).name:
+            raise ProviderError("separate_wavespeed_archive_required")
         maximum, cap = spec["reserve_micro_usd"], spec["cap_micro_usd"]
-        grant = {"maximum": maximum, "cap": cap, "total_cap": PILOT_TOTAL_CAP,
-                 "per_model_limit": 3, "total_limit": 9}
+        grant = {"maximum": maximum, "cap": cap, "total_cap": cap if separate else PILOT_TOTAL_CAP,
+                 "per_model_limit": 3, "total_limit": 3 if separate else 9}
     else:
         if authorization is None:
             raise ProviderError("formal_run_has_no_approved_budget")
         grant = authorization
-    key = provider_preflight(spec, rows[len(states):], google_free=google_free, openai_credit=openai_credit)
+    key = provider_preflight(spec, rows[len(states):], google_free=google_free, openai_credit=openai_credit,
+                             pilot_live=pilot_live)
     print(f'{spec["name"]} | selected {spec["model"]} | read-only preflight passed', flush=True)
     ledger_path = root / "budget.sqlite3"
     for row in rows[len(states):]:
@@ -196,10 +229,13 @@ def run_model(spec, version, track, rows, root, *, pilot_live=False, google_free
         fmt, size = image_details(source)
         if fmt not in MIME:
             raise ProviderError("provider_cannot_reuse_native_input")
-        if pilot_live and spec["adapter"] == "openai" and (size[0] > 720 or size[1] > 1280):
+        if (pilot_live or version == "v2") and spec["adapter"] == "openai" and (size[0] > 720 or size[1] > 1280):
             raise ProviderError("input_dimensions_outside_cost_preflight")
         data = source.read_bytes()
-        reserve_budget(ledger_path, slug, store.kind, number, **grant)
+        if not pilot_live and spec["adapter"] == "wavespeed":
+            if balance_wavespeed(key) * 1_000_000 < grant["maximum"]:
+                raise ProviderError("insufficient_existing_credits")
+        reserve_budget(ledger_path, slug, store.kind, number, release_settled=not pilot_live, **grant)
         store.reserve(number, exact_model=spec["model"], prompt=row["prompt"], input_bytes=data,
                       predecessor=parent, options={**spec["settings"], "edited_regions": row["allowed_edit_regions"]},
                       context={"provider": spec["provider"], "version": version, "run_id": root.name,
@@ -207,13 +243,21 @@ def run_model(spec, version, track, rows, root, *, pilot_live=False, google_free
         print(f'{spec["name"]} | round {number:03d} | budget reserved | {row["prompt"]}', flush=True)
         started = time.perf_counter()
         try:
+            transport_options = {}
+            if spec["adapter"] == "wavespeed-nano-banana" or (version == "v2" and spec["adapter"] == "wavespeed"):
+                def record_quote(quote):
+                    save_json(store.path_for(number) / "provider_quote.json", quote)
+                transport_options["on_quote"] = record_quote
             generation = ADAPTERS[spec["adapter"]](spec, key, data, fmt, row["prompt"],
-                                                  lambda job: store.record_provider_job(number, job))
+                                                  lambda job: store.record_provider_job(number, job),
+                                                  **transport_options)
         except Exception as exc:
+            diagnostic = getattr(exc, "diagnostic", None)
             save_json(store.path_for(number) / "stop.json", {
                 "timestamp_utc": utc_now(), "status": safe_failure(exc),
                 "duration_until_error_seconds": round(time.perf_counter() - started, 3),
                 "automatic_resubmission": False,
+                **({"response": diagnostic} if diagnostic else {}),
             })
             raise
         persist_generation(store, spec, number, generation, time.perf_counter() - started, ledger_path)
@@ -226,7 +270,7 @@ def resume_poll(spec, version, track, root):
         return "No unresolved archived request."
     number = len(states)
     job_path = store.path_for(number) / "provider_job.json"
-    if spec["adapter"] != "wavespeed" or not job_path.is_file():
+    if spec["adapter"] not in {"wavespeed", "wavespeed-nano-banana"} or not job_path.is_file():
         return "Reconcile the unresolved request with the provider. Zero generation requests sent."
     intent = read_json(store.path_for(number) / "intent.json")
     if intent.get("registry_sha256") != document_hash(spec):
@@ -236,14 +280,11 @@ def resume_poll(spec, version, track, root):
         raise ProviderError("credential_unavailable")
     job = read_json(job_path)["provider_job_id"]
     generation = wavespeed_result(key, job)
-    persist_generation(store, spec, number, generation, intent_elapsed(intent), root / "budget.sqlite3")
+    quote_path = store.path_for(number) / "provider_quote.json"
+    if quote_path.is_file():
+        generation.billing = wavespeed_credit_evidence(key, read_json(quote_path))
+    persist_generation(store, spec, number, generation, None, root / "budget.sqlite3")
     return "Recovered the existing prediction. Zero generation requests sent."
-
-
-def intent_elapsed(intent):
-    from datetime import datetime, timezone
-
-    return max(0, (datetime.now(timezone.utc) - datetime.fromisoformat(intent["timestamp_utc"])).total_seconds())
 
 
 def import_publication(public, root, track):
@@ -308,13 +349,14 @@ def import_publication(public, root, track):
 def evaluate_model(spec, version, track, root, out):
     """Recalculate metrics from saved bytes without reading API keys."""
     store = RoundStore(root, TRACKS[track], spec["slug"])
-    truth = ground_truth()
+    truth = ground_truth(version)
     states = store.verify_chain(verify_original()["sha256"])
     reference = Image.open(ORIGINAL).convert("RGB")
     config_path = ROOT / "protocols" / version / "scoring.json"
     config = read_json(config_path) if config_path.is_file() else None
     scoring = config["automation"] if config is not None else {}
     rows = []
+    resize_baselines = {}
     for number, state in enumerate(states, 1):
         if state != "complete":
             continue
@@ -323,6 +365,18 @@ def evaluate_model(spec, version, track, root, out):
         with Image.open(folder / record["output"]) as image:
             automatic, _, _ = evaluate(reference, image, truth, record["options"]["edited_regions"], scoring=scoring)
             candidate, _ = normalize_image(image, reference.size)
+            if version == "v2":
+                if image.size not in resize_baselines:
+                    native_control, _ = normalize_image(reference, image.size)
+                    resized_control, _ = normalize_image(native_control, reference.size)
+                    baseline, _, _ = visual_metrics(reference, resized_control, truth)
+                    resize_baselines[image.size] = baseline["lens"]["sharpness_ratio"]
+                baseline_ratio = resize_baselines[image.size]
+                ratio = automatic["regions"]["lens"]["sharpness_ratio"]
+                automatic["resize_only_comparison"] = {
+                    "native_dimensions": list(image.size), "lens_ratio_vs_original": baseline_ratio,
+                    "output_lens_ratio_vs_resize_only": round(ratio / baseline_ratio, 3) if ratio is not None and baseline_ratio else None,
+                }
         parent = record["input_round"]
         previous = reference
         if parent:
@@ -337,10 +391,18 @@ def evaluate_model(spec, version, track, root, out):
             store.save_evaluation(number, automatic)
         review_path = folder / "human-review.json"
         review = read_json(review_path) if review_path.is_file() else {"status": "pending"}
-        rows.append({"generation": record, "automatic": automatic, "human_review": review})
+        rows.append({"generation": record, "automatic": automatic, "human_review": review,
+                     "text_adjudication": text_adjudication(truth, review)})
     path = out / spec["slug"] / "metrics.json"
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(rows, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    if version == "v2":
+        from evaluation.review_scores import summarize
+
+        reconciled = store.root / "billing-reconciliation.json"
+        cost = read_json(reconciled) if reconciled.is_file() else None
+        summary = summarize(protocol_rows(version, track), rows, scoring, spend=cost)
+        (path.parent / "summary.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
     return rows
 
 

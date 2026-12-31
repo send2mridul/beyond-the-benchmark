@@ -2,6 +2,7 @@
 import hashlib
 import json
 from pathlib import Path
+from graphlib import TopologicalSorter
 
 import numpy as np
 from PIL import Image, ImageChops, ImageDraw, ImageFont
@@ -17,8 +18,13 @@ def sha256(payload):
     return hashlib.sha256(payload).hexdigest()
 
 
-def ground_truth():
-    return json.loads(MANIFEST.read_text(encoding="utf-8"))
+def ground_truth(version=None):
+    truth = json.loads(MANIFEST.read_text(encoding="utf-8"))
+    if version:
+        path = ROOT / "protocols" / version / "masks.json"
+        if path.is_file():
+            truth["edit_scopes"] = json.loads(path.read_text(encoding="utf-8"))["regions"]
+    return truth
 
 
 def verify_original(path=ORIGINAL):
@@ -57,6 +63,21 @@ def make_masks(truth):
     }.items():
         for name in foreground:
             masks[background] = ImageChops.subtract(masks[background], masks[name])
+    scopes = truth.get("edit_scopes", {})
+    order = TopologicalSorter({name: (*region.get("include", ()), *region.get("subtract", ()))
+                               for name, region in scopes.items()})
+    for name in order.static_order():
+        if name in masks:
+            continue
+        region = scopes[name]
+        image = Image.new("L", (source["width"], source["height"]))
+        for polygon in region.get("polygons", []):
+            ImageDraw.Draw(image).polygon([tuple(point) for point in polygon], fill=255)
+        for component in region.get("include", []):
+            image = ImageChops.lighter(image, masks[component])
+        for component in region.get("subtract", []):
+            image = ImageChops.subtract(image, masks[component])
+        masks[name] = image
     yield from masks.items()
 
 

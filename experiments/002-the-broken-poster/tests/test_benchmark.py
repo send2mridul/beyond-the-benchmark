@@ -1,22 +1,123 @@
 """Offline coverage for public archives, new model registration and the live gate."""
 
 from contextlib import redirect_stdout
-from io import StringIO
+import base64
+from io import BytesIO, StringIO
 import json
 from pathlib import Path
 import tempfile
 import unittest
 from unittest.mock import patch
 
+from PIL import Image
+
 import benchmark as b
 from benchmark_cli import command_line, validate_rows
 from evaluation.archive_views import build_archive_views
 from evaluation.artifacts import RoundStore
+from evaluation.archive_views import prior_image
 from evaluation.regions import ORIGINAL, sha256, verify_original
-from providers.transport import Generation, ProviderError
+from providers.transport import Generation, ProviderError, google_error_diagnostic, wavespeed_edit
+from run_evidence import record_terminal, render_transcripts
 
 
 class BenchmarkTests(unittest.TestCase):
+    def test_formal_cap_releases_settled_holds_and_keeps_unknown_ones(self):
+        with tempfile.TemporaryDirectory() as directory:
+            ledger = Path(directory) / "budget.sqlite3"
+            budget = dict(maximum=100, cap=140, total_cap=140, per_model_limit=3, total_limit=3,
+                          release_settled=True)
+            b.reserve_budget(ledger, "fixture", "combined", 1, **budget)
+            b.settle(ledger, "fixture", "combined", 1, 40)
+            b.reserve_budget(ledger, "fixture", "combined", 2, **budget)
+            with self.assertRaisesRegex(ProviderError, "budget_or_request_limit"):
+                b.reserve_budget(ledger, "fixture", "combined", 3, **budget)
+
+    def test_evidence_uses_actual_input_and_renders_sanitized_terminal_output(self):
+        with tempfile.TemporaryDirectory() as directory, redirect_stdout(StringIO()):
+            root = Path(directory)
+            with record_terminal(root, "fixture", "reversible"):
+                print("Local evidence test")
+                print("Bearer mock-token-must-be-hidden")
+            path, = (root / "terminal").rglob("*.txt")
+            self.assertIn("Local evidence test", path.read_text(encoding="utf-8"))
+            self.assertNotIn("mock-token", path.read_text(encoding="utf-8"))
+            self.assertEqual(len(render_transcripts(root / "terminal", root / "renders")), 1)
+            original = Image.new("RGB", (5, 8), "white")
+            before, after = BytesIO(), BytesIO()
+            original.save(before, "PNG")
+            Image.new("RGB", original.size, "black").save(after, "PNG")
+            store = RoundStore(root, "reversible-edits", "fixture")
+            store.reserve(1, exact_model="fixture", prompt="Test", input_bytes=before.getvalue(), predecessor=0)
+            store.save_output(1, after.getvalue(), model_version=None, duration=0, usage={}, estimated_cost=None)
+            self.assertIs(prior_image(store, 0, original), original)
+            self.assertEqual(prior_image(store, 1, original).getpixel((0, 0)), (0, 0, 0))
+
+    def test_wavespeed_nano_uses_exact_settings_and_enforces_quote(self):
+        from types import SimpleNamespace
+
+        spec = b.registry()[b.WAVESPEED_NANO]
+        self.assertEqual(b.document_hash(spec), b.WAVESPEED_NANO_PILOT_DIGEST)
+        self.assertNotIn(b.WAVESPEED_NANO, b.PILOT_MODELS)
+        self.assertNotEqual(b.archive_root(b.PILOT, b.WAVESPEED_NANO), b.archive_root(b.PILOT))
+        raw = ORIGINAL.read_bytes()
+        job_ids = []
+        sent = []
+
+        def mock_request(method, url, **kwargs):
+            sent.append((method, url, kwargs))
+            if url.endswith("/media/uploads"):
+                data = {"data": {"upload": {"url": "https://example.test/upload", "method": "PUT", "headers": {}},
+                                 "download_url": "https://example.test/source"}}
+            elif url.endswith("/model/price"):
+                data = {"code": 200, "data": {"model_id": spec["model"], "currency": "USD",
+                                             "price": list_price, "discounted_price": discounted}}
+            elif url.endswith("/google/nano-banana-2/edit"):
+                data = {"data": {"id": "fixture-job", "status": "completed",
+                                 "outputs": [base64.b64encode(raw).decode("ascii")]}}
+            else:
+                self.assertEqual(method, "PUT")
+                self.assertEqual(kwargs["data"], raw)
+                data = {}
+            return SimpleNamespace(json=lambda: data)
+
+        list_price, discounted = 0.07, 0.063
+        with (patch("providers.transport.request", side_effect=mock_request),
+              patch("providers.transport.balance_wavespeed", side_effect=[6.42, 6.357])):
+            result = wavespeed_edit(spec, "fake-token", raw, "PNG", "Pilot fixture", job_ids.append)
+        self.assertEqual(result.image, raw)
+        self.assertEqual(job_ids, ["fixture-job"])
+        self.assertEqual(result.billing["account_balance_debit_micro_usd"], 63_000)
+        self.assertEqual(sent[-1][2]["json"], {"images": ["https://example.test/source"], "prompt": "Pilot fixture",
+                                              **spec["settings"]})
+        self.assertEqual(sent[-2][2]["json"]["input"], sent[-1][2]["json"])
+        sent.clear()
+        list_price, discounted = 0.11, 0.11
+        with patch("providers.transport.request", side_effect=mock_request):
+            with self.assertRaisesRegex(ProviderError, "live_quote_exceeds_request_reservation"):
+                wavespeed_edit(spec, "fake-token", raw, "PNG", "Pilot fixture", job_ids.append)
+        self.assertEqual(len(sent), 3)
+        self.assertTrue(sent[-1][1].endswith("/model/price"))
+
+    def test_google_error_diagnostic_retains_retry_reason_without_credentials(self):
+        from types import SimpleNamespace
+
+        response = SimpleNamespace(headers={"retry-after": "32", "x-goog-request-id": "test-request",
+                                            "authorization": "Bearer test-key"}, json=lambda: {"error": {"details": [
+            {"@type": "type.googleapis.com/google.rpc.RetryInfo", "retryDelay": "32s"},
+            {"@type": "type.googleapis.com/google.rpc.ErrorInfo", "reason": "RATE_LIMIT_EXCEEDED",
+             "metadata": {"consumer": "projects/123456789", "quota_limit": "GenerateImagesPerMinute"}},
+            {"@type": "type.googleapis.com/google.rpc.QuotaFailure", "violations": [
+                {"subject": "project_number:123456789", "description": "Retry the image request later."}]}]}})
+        exc = SimpleNamespace(code=429, status="RESOURCE_EXHAUSTED",
+                              message="Quota for project_number:123456789; key test-key", response=response)
+        data = google_error_diagnostic(exc, "test-key")
+        self.assertEqual(data["response_headers"], {"retry-after": "32", "x-goog-request-id": "test-request"})
+        self.assertEqual(data["details"][0]["retryDelay"], "32s")
+        self.assertEqual(data["details"][1]["reason"], "RATE_LIMIT_EXCEEDED")
+        self.assertNotIn("123456789", json.dumps(data))
+        self.assertNotIn("test-key", json.dumps(data))
+
     def test_draft_tracks_and_independent_inputs(self):
         for track, count in (("sequential",100), ("combined",5), ("reversible",20)):
             rows = b.protocol_rows("v1", track)
@@ -65,7 +166,8 @@ class BenchmarkTests(unittest.TestCase):
         png = ORIGINAL.read_bytes()
         original_hash = verify_original()["sha256"]
         original_prompts = b.document_hash(b.protocol_rows(b.PILOT, "sequential"))
-        cohort = list(b.registry().values())
+        registered = b.registry()
+        cohort = [registered[slug] for slug in b.PILOT_MODELS]
         mock = {**cohort[0], "slug":"mock-fourth", "name":"Fourth (offline mock)", "model":"test-fixture",
                 "adapter":"mock", "reserve_micro_usd":0, "cap_micro_usd":0}
         calls = []

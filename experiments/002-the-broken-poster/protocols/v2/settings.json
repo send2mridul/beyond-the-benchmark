@@ -1,0 +1,45 @@
+{
+  "version": "v2",
+  "status": "draft",
+  "one_input": true,
+  "one_output": true,
+  "prompt_enhancement_if_supported": false,
+  "request_portrait": "near 1K at 9:16",
+  "native_reuse": true,
+  "adaptation_requires_log_and_approval": true,
+  "analysis": {
+    "canvas": [
+      648,
+      1152
+    ],
+    "fit": "contain",
+    "native_qr_first": true
+  },
+  "generation_retries": 0,
+  "request_counts": {
+    "sequential": 100,
+    "combined": 5,
+    "reversible": 20
+  },
+  "budget_authorization_required": true,
+  "full_run_authorized": false,
+  "wallet_caps_micro_usd": {
+    "WaveSpeedAI": 13000000,
+    "OpenAI": 5500000
+  },
+  "total_cap_micro_usd": 18500000,
+  "pilot_native_resolution": {
+    "qwen-image-3.5": [
+      768,
+      1365
+    ],
+    "nano-banana-2-wavespeed": [
+      768,
+      1376
+    ],
+    "gpt-image-2": [
+      720,
+      1280
+    ]
+  }
+}
